@@ -2,7 +2,7 @@ import './style.css';
 import ORIGINAL from './data/levels.json';
 import {TYPE, TYPE_NAME, PALETTE, colorHex, isRing, normalize, normalizeRing, serialize, serializeFile, compact, parseLevels, analyze, check, statusOf, tally, pname,
   makePiece, placeArm, placeBar, snapToRing, nearestRing, nearestBar, snapToBar, ringsThrough, removePieces, blankLevel, connectorEnds, barPoints, P, dist, angleAt, rad, deg, wrap180, nextId, suggestTime, REVIVE_SECONDS} from './format.js';
-import {RULES, newGame, bombPos, beginMove, turnRing, canTurn, undoMove, won, left, hint, saw, removePiece, botMove, solve, barAxis, barOffset, nextMove, planFrom, keyOf, jarOrder} from './engine.js';
+import {RULES, newGame, bombPos, beginMove, turnRing, canTurn, undoMove, won, left, hint, saw, removePiece, botMove, solve, barAxis, barOffset, nextMove, planFrom, keyOf, jarOrder, jarPiece} from './engine.js';
 import {drawLevel, bounds, shardsAt} from './render.js';
 
 const $ = s => document.querySelector(s);
@@ -407,7 +407,7 @@ function renderPlay() {
   $('#ui').innerHTML = '';
   svg.classList.add('play');
   const rule = RULES[game.rule];
-  $('#pStats').innerHTML = (L().timeLimit > 0 ? `<span>Time <b>${fmtTime(Math.ceil(timer.left))}</b></span>` : '') + `<span>Moves <b>${game.moves}</b></span><span>Score <b>${game.score}</b></span><span>Pieces left <b>${left(game)}</b></span>` + (game.jars ? `<span class="jars">Jars ${game.slots.map(c => c === null ? '<i class="jar"></i>' : `<i class="jar" style="background:${colorHex(c)}"></i>`).join('')} <b>+${game.lv.jars.length - game.next}</b></span>` : '');
+  $('#pStats').innerHTML = (L().timeLimit > 0 ? `<span>Time <b>${fmtTime(Math.ceil(timer.left))}</b></span>` : '') + `<span>Moves <b>${game.moves}</b></span><span>Score <b>${game.score}</b></span><span>Pieces left <b>${left(game)}</b></span>` + (game.jars ? `<span class="jars">Jars ${game.slots.map(j => j === null ? '<i class="jar"></i>' : `<i class="jar" style="background:${colorHex(j.c)}">${j.have}/${j.need}</i>`).join('')} <b>+${game.lv.jars.length - game.next}</b></span>` : '');
 }
 function pieceCenter(i) {
   const r = game.lv.rings[i];
@@ -554,11 +554,12 @@ function renderPane() {
   else p.innerHTML = paneHelp();
 }
 // GDD 1.2: one jar per ring. Says how the queue compares with the rings' colors.
+let jarCap = 1;
 function jarNote(lv) {
   if (!lv.jars.length) return 'No jars: rings shatter when freed';
-  const need = {}, have = {}; lv.rings.forEach(r => { if (isRing(r)) need[r.colorIndex] = (need[r.colorIndex] || 0) + 1; }); lv.jars.forEach(c => have[c] = (have[c] || 0) + 1);
+  const need = {}, have = {}; lv.rings.forEach(r => { if (jarPiece(r)) need[r.colorIndex] = (need[r.colorIndex] || 0) + 1; }); lv.jars.forEach(j => have[j.color] = (have[j.color] || 0) + j.count);
   const off = [...new Set([...Object.keys(need), ...Object.keys(have)])].filter(c => (need[c] || 0) !== (have[c] || 0));
-  return off.length ? `Jars do not match the rings: color ${off.join(', ')}` : `${lv.jars.length} jars, one per ring`;
+  return off.length ? `Jar units do not match the colored rings and bars: color ${off.join(', ')}` : `${lv.jars.length} jars, units match the colored pieces`;
 }
 function paneLevel(lv) {
   const t = tally(lv), rings = lv.rings.map((r, i) => isRing(r) ? `<option value="${i}" ${lv.tutorialRing === i ? 'selected' : ''}>${esc(pname(lv, i))}</option>` : '').join('');
@@ -567,7 +568,7 @@ function paneLevel(lv) {
     ${nfld('Tier <code>tier</code>', 'L.tier', lv.tier, 1)}${nfld('Difficulty <code>difficulty</code>', 'L.difficulty', lv.difficulty, 'any')}
     ${nfld('Seed <code>seed</code>', 'L.seed', lv.seed, 1)}${nfld('Mode <code>mode</code>', 'L.mode', lv.mode, 1)}
     ${nfld('Time limit <code>timeLimit</code> (s, 0 = none)', 'L.timeLimit', lv.timeLimit, 5)}<label class="fld"><span>Suggested from difficulty</span><button class="btn" type="button" data-act="suggestTime">Use ${suggestTime(+lv.difficulty)} s</button></label>
-    ${fld('Color jars <code>jars</code> (colorIndex, in queue order; empty = no jar rule)', 'L.jars', lv.jars.join(', '), '', 'full')}<label class="fld"><span>${jarNote(lv)}</span><button class="btn" type="button" data-act="jarOrder">One jar per ring</button></label><span></span>
+    ${fld('Color jars <code>jars</code> (queue order; colorIndex, or colorIndex x count, e.g. 1, 5x2; empty = no jar rule)', 'L.jars', lv.jars.map(j => j.count > 1 ? `${j.color}x${j.count}` : j.color).join(', '), 'data-jars="1"', 'full')}<label class="fld"><span>${jarNote(lv)}</span><button class="btn" type="button" data-act="jarOrder">Jars from bot order</button></label><label class="fld"><span>Jar size up to</span><select id="jarCap">${[1, 2, 3].map(n => `<option${n === jarCap ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="fld full"><span>Tutorial ring <code>tutorialRing</code> (hand pointer on this ring)</span><select data-k="L.tutorialRing"><option value="-1">None (-1)</option>${rings}</select></label>
     </div>
     <details><summary class="hint">More fields</summary><div class="fields">${nfld('Version <code>version</code>', 'L.version', lv.version, 1)}<span></span>${nfld('liftDirection x', 'L.liftDirection.x', lv.liftDirection.x)}${nfld('liftDirection y', 'L.liftDirection.y', lv.liftDirection.y)}${nfld('liftDirection z', 'L.liftDirection.z', lv.liftDirection.z)}</div></details>
@@ -679,7 +680,7 @@ $('#pane').addEventListener('change', e => {
   const target = root === 'L' ? lv : lv.rings[[...sel][0]];
   if (!target) return;
   const old = getPath(target, path);
-  let v = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? +el.value : typeof old === 'number' ? +el.value : Array.isArray(old) ? el.value.split(/[\s,]+/).filter(Boolean).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 7) : el.value;
+  let v = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? +el.value : typeof old === 'number' ? +el.value : Array.isArray(old) && el.dataset.jars ? el.value.split(/[\s,]+/).filter(Boolean).map(t => t.split(/[x*×]/i).map(Number)).filter(([c, n = 1]) => Number.isInteger(c) && c >= 0 && c <= 7 && Number.isInteger(n) && n >= 1).map(([c, n = 1]) => ({color: c, count: n})) : el.value;
   if (typeof v === 'number' && !isFinite(v)) { renderPane(); return; }
   if (root === 'R' && path === 'shape.radius') { levels[cur] = resizeRing(lv, [...sel][0], Math.max(.05, v)); commit(); renderAll(); return; }
   if (root === 'R' && (path === 'position.x' || path === 'position.y')) { const r = target, dx = path === 'position.x' ? v - r.position.x : 0, dy = path === 'position.y' ? v - r.position.y : 0; levels[cur] = movePieces(lv, [[...sel][0]], dx, dy); commit(); renderAll(); return; }
@@ -711,7 +712,7 @@ $('#pane').addEventListener('click', e => {
   else if (act === 'gapdel') { r.shape.gaps.splice(+b.dataset.g, 1); commit(); renderAll(); }
   else if (act === 'aim') { const {owner, locks} = analyze(lv), lk = locks.find(k => k.piece === i); placeArm(lv, i, owner[i], lk.ring); roundPiece(r); commit(); renderAll(); }
   else if (act === 'suggestTime') { lv.timeLimit = suggestTime(+lv.difficulty); commit(); renderAll(); }
-  else if (act === 'jarOrder') { lv.jars = jarOrder(lv); commit(); renderAll(); toast('One jar per ring, in the order the bot clears them.'); }
+  else if (act === 'jarOrder') { jarCap = +($('#jarCap')?.value || 1); lv.jars = jarOrder(lv, {cap: jarCap}); commit(); renderAll(); toast('Jars in the order the bot clears the colored rings and bars.'); }
   else if (act === 'tut') { lv.tutorialRing = lv.tutorialRing === i ? -1 : i; commit(); renderAll(); }
   else if (act === 'center') { const bb = bounds(lv), cx = r3(bb.x + bb.w / 2), cy = r3(bb.y + bb.h / 2); levels[cur] = movePieces(lv, lv.rings.map((x, j) => j), -cx, -cy); commit(); view = null; renderAll(); }
   else if (act === 'order') { gameOrder(lv); sel = new Set(); commit(); renderAll(); toast('Pieces are in game order with fresh ids.'); }

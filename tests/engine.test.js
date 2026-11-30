@@ -141,7 +141,18 @@ describe('color jars (GDD 1.2, 2026-11-30)', () => {
     const ev = g.events.map(e => e.type + (e.piece ?? ''));
     expect(ev.indexOf('jar0')).toBeGreaterThan(-1);    // A (color 2) goes into its jar, and jar 4 moves up into that slot
     expect(ev.indexOf('jar1')).toBeGreaterThan(ev.indexOf('jar0')); // B (color 4) only goes in after that
-    expect(g.slots).toEqual([null, 3, 3, 3]);
+    expect(g.slots.map(j => j && j.c)).toEqual([null, 3, 3, 3]);
+    expect(won(g)).toBe(true);
+  });
+  it('a jar of 2 takes two pieces of its color, then the next jar comes up', () => {
+    const lv = two([{color: 2, count: 2}, {color: 4, count: 1}]); lv.rings[1].colorIndex = 2; lv.rings[2].colorIndex = 2;
+    const g = newGame(lv); turnRing(g, 0, 180);
+    expect(won(g)).toBe(true);
+    expect(g.slots.map(j => j && j.c + ':' + j.have)).toEqual([null, '4:0']);   // the jar of 2 filled and left; the jar of 4 is still waiting
+  });
+  it('an empty ring (colorIndex -1) needs no jar and clears as before', () => {
+    const lv = two([{color: 2, count: 1}]); lv.rings[1].colorIndex = -1; lv.rings[2].colorIndex = -1;
+    const g = newGame(lv); turnRing(g, 0, 180);
     expect(won(g)).toBe(true);
   });
   it('freed rings with no jar stay on the board, solid and turnable', () => {

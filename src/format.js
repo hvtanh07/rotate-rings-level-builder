@@ -11,10 +11,11 @@ export const PALETTE = [
   {name: 'Red', hex: '#E5484D'}, {name: 'Blue', hex: '#2F80ED'}, {name: 'Green', hex: '#3DBE4A'}, {name: 'Yellow', hex: '#F5C21A'},
   {name: 'Pink', hex: '#F472B6'}, {name: 'Orange', hex: '#F2780F'}, {name: 'Purple', hex: '#8B45DB'}, {name: 'Cyan', hex: '#22B8D1'}
 ];
-export const colorHex = i => (PALETTE[i] || {hex: '#9AA3B5'}).hex;
+// colorIndex -1 = an empty piece (no color, needs no jar: GDD 1.2)
+export const colorHex = i => i === -1 ? '#D9DEE8' : (PALETTE[i] || {hex: '#9AA3B5'}).hex;
 
 // Keys written as integers; every other number is a float and is written with a decimal point, like the game file.
-const INT_KEYS = new Set(['version', 'mode', 'tier', 'seed', 'type', 'gearTeeth', 'colorIndex', 'keyHolder', 'tutorialRing', 'gearWith']);
+const INT_KEYS = new Set(['version', 'mode', 'tier', 'seed', 'type', 'gearTeeth', 'colorIndex', 'keyHolder', 'tutorialRing', 'gearWith', 'color', 'count']);
 
 const v3 = (x = 0, y = 0, z = 0) => ({x, y, z});
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -65,8 +66,9 @@ export function normalize(lv) {
     id: typeof lv.id === 'string' ? lv.id : 'level_new', version: num(lv.version, 1), mode: num(lv.mode, 1), liftDirection: vec(lv.liftDirection, v3(0, 0, -1)),
     tier: num(lv.tier, 0), difficulty: num(lv.difficulty, 0.0), seed: num(lv.seed, 1), rings: Array.isArray(lv.rings) ? lv.rings.map(normalizeRing) : [],
     tutorialRing: num(lv.tutorialRing, -1), timeLimit: num(lv.timeLimit, 0),
-    // Color jars (GDD 1.2, 2026-11-30): the jar queue, one colorIndex per jar, in the order they come up. Empty = no jar rule.
-    jars: Array.isArray(lv.jars) ? lv.jars.filter(n => typeof n === 'number') : [], ...extra(lv, LEVEL_KEYS)
+    // Color jars (GDD 1.2, 2026-11-30): the jar queue in the order the jars come up, {color, count} each (count = pieces of
+    // that color it takes). Empty = no jar rule. An older file's bare colorIndex is a jar of 1.
+    jars: Array.isArray(lv.jars) ? lv.jars.map(j => typeof j === 'number' ? {color: j, count: 1} : j && typeof j === 'object' ? {color: Math.trunc(num(j.color, 0)), count: Math.max(1, Math.trunc(num(j.count, 1)))} : null).filter(Boolean) : [], ...extra(lv, LEVEL_KEYS)
   };
 }
 
@@ -291,7 +293,7 @@ export function check(lv) {
     if (!r.shape.id) add('warn', `Piece ${i} has no id.`, i);
     else if (ids[r.shape.id] !== undefined) add('warn', `${nm}: id is used twice (also piece ${ids[r.shape.id]}).`, i); else ids[r.shape.id] = i;
     if (!(r.shape.type in TYPE_NAME)) add('warn', `${nm}: type ${r.shape.type} is not known to the tool. It is kept as it is.`, i);
-    if (r.colorIndex < 0 || r.colorIndex > 7) add('warn', `${nm}: colorIndex ${r.colorIndex} is outside 0–7.`, i);
+    if (r.colorIndex < -1 || r.colorIndex > 7) add('warn', `${nm}: colorIndex ${r.colorIndex} is outside 0–7 (-1 = empty, no color).`, i);
     if (r.shape.type === TYPE.RING && !r.shape.gaps.length) add('bad', `${nm}: an open ring needs a gap (use Closed ring for none).`, i);
     if (r.shape.type === TYPE.CONNECTOR && owner[i] !== undefined && lv.rings[owner[i]].colorIndex !== r.colorIndex) add('warn', `${nm}: color is not the color of its ring ${pname(lv, owner[i])}.`, i);
     if (r.locked) {

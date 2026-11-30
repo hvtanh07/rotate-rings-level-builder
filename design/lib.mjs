@@ -1,6 +1,6 @@
 // Helpers to write levels by hand in code, and to playtest them (bot + full search).
 import {TYPE, normalize, makePiece, placeArm, placeBar, P, dist, angleAt, wrap180, analyze, check, GAP_WIDTH, deg} from '../src/format.js';
-import {newGame, turnRing, canTurn, won, solve, gearGroup, eventMoves} from '../src/engine.js';
+import {newGame, turnRing, canTurn, won, solve, gearGroup, eventMoves, playMove, slotKey} from '../src/engine.js';
 
 export const C = {red: 0, blue: 1, green: 2, yellow: 3, pink: 4, orange: 5, purple: 6, cyan: 7};
 const r5 = a => ((Math.round(a / 5) * 5) % 360 + 360) % 360;
@@ -54,7 +54,22 @@ export class Lv {
     return out;
   }
   tails(i) { return [...this.arms.filter(([o]) => o === i).map(([o, t]) => angleAt(this.R[o], this.R[t])), ...this.barHooks.filter(([o]) => o === i).map(([o, , p]) => angleAt(this.R[o], {x: p[0], y: p[1]})), ...(this.stubs || []).filter(([o]) => o === i).map(([, a]) => a)]; }
+  // near = {seed, lo, hi}: put the gap just past one of the hooks on the ring (lo..hi degrees past the gap edge), so a short
+  // turn lets go of it. Dense grids need this: a long turn swings free arms into the neighbours.
+  nearGap(i) {
+    const n = this.near, rnd = () => (n.s = (n.s * 16807) % 2147483647) / 2147483647, q = this.R[i];
+    const gw = q.gw || (q.r >= 1 ? GAP_WIDTH : q.r >= .8 ? 55.27 : 56.0), h = this.holds(i), t = this.tails(i), bomb = this.bombs.filter(([b]) => b === i).map(([, a]) => a);
+    if (!h.length) return null;
+    for (let k = 0; k < 60; k++) {
+      const a = h[Math.floor(rnd() * h.length)] + (rnd() < .5 ? -1 : 1) * (gw / 2 + (n.lo ?? 10) + rnd() * ((n.hi ?? 40) - (n.lo ?? 10)));
+      if (h.some(x => Math.abs(wrap180(a - x)) < gw / 2 + 6)) continue;
+      if ([...t, ...bomb].some(x => Math.abs(wrap180(a - x)) < gw / 2 + 12)) continue;
+      return ((Math.round(a / 5) * 5) % 360 + 360) % 360;
+    }
+    return null;
+  }
   autoGap(i) {
+    if (this.near) { const a = this.nearGap(i); if (a !== null) return a; }
     const h = this.holds(i), t = this.tails(i), bomb = this.bombs.filter(([b]) => b === i).map(([, a]) => a);
     let best = 0, bs = -1;
     for (let a = 0; a < 360; a += 5) {
@@ -64,6 +79,23 @@ export class Lv {
       if (s > bs) { bs = s; best = a; }
     }
     return best;
+  }
+  // Copies every piece of another builder into this one, moved by (dx, dy). Returns a map from its ring index to ours,
+  // and its bar handles moved to ours: {ring: i => j, bar: h => h2}.
+  merge(o, dx = 0, dy = 0) {
+    const n = this.R.length, nb = this.bars.length, mv = ([x, y]) => [x + dx, y + dy], ri = i => i + n, bh = h => ({bar: h.bar + nb});
+    for (const q of o.R) this.R.push({...q, x: q.x + dx, y: q.y + dy, gaps: q.gaps && [...q.gaps]});
+    for (const B of o.bars) this.bars.push({...B, pts: B.pts.map(mv)});
+    for (const [a, t] of o.arms) this.arms.push([ri(a), ri(t)]);
+    for (const [t, a] of o.pins) this.pins.push([ri(t), a]);
+    for (const [h, a] of o.bombs) this.bombs.push([ri(h), a]);
+    for (const [x, y, a] of o.wpins) this.wpins.push([x + dx, y + dy, a]);
+    for (const [w, h, p] of o.barHooks) this.barHooks.push([ri(w), h < 0 ? h : h + nb, mv(p)]);
+    for (const p of o.wbombs || []) (this.wbombs ||= []).push(mv(p));
+    for (const [i, a, l, inw] of o.stubs || []) (this.stubs ||= []).push([ri(i), a, l, inw]);
+    for (const [i, k] of o.locks) this.locks.push([ri(i), typeof k === 'object' ? bh(k) : ri(k)]);
+    for (const [a, c] of o.gears) this.gears.push([ri(a), ri(c)]);
+    return {ring: ri, bar: bh, n};
   }
   build(meta) {
     const lv = normalize({id: meta.id, rings: []});
@@ -115,7 +147,7 @@ export class Lv {
 
 /* ---------- playtest ---------- */
 const clone = g => ({...g, locks: g.locks.map(L => ({...L})), turn: [...g.turn], alive: [...g.alive], open: [...g.open], touch: g.touch.map(t => [...t]), slots: [...g.slots], parked: [...g.parked], events: [], history: []});
-const key = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
+export const key = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.map(slotKey).join('.') + ':' + g.parked.filter(e => e < 0).join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
 // Player moves from a state: turn a ring (or slide a bar) one way until something happens. The engine's own move list.
 export function moves(g) {
   const a0 = g.alive.filter(Boolean).length;
@@ -180,3 +212,52 @@ export function playtest(lv) {
 
 // Difficulty: rings to read, the fewest moves that win (a bump that stops a turn counts), and how often a careless player gets stuck.
 export const score = t => +(2 * t.rings + 2.5 * t.minMoves + 40 * t.stuckRate).toFixed(1);
+
+// Sampled report for big boards (the exhaustive search above does not finish past about 12 rings).
+// canWin = the bot wins; minMoves = a beam search over event moves (beam wide, so near the fewest moves);
+// stuckRate = careless players: random moves, stuck when no move is left or after `cap` moves without a win.
+export function playtestFast(lv, {runs = 40, cap = 80, beam = 24} = {}) {
+  const probs = check(lv).filter(p => p.lvl === 'bad' || /starts inside|nothing holds/.test(p.text));
+  const g0 = newGame(JSON.parse(JSON.stringify(lv)));
+  const rings = lv.rings.filter(r => r.shape.type <= 1).length;
+  const m0 = moves(g0), startFree = m0.map(m => m.ring).filter((v, i, a) => a.indexOf(v) === i).length;
+  const bot = solve(lv);
+  // beam: keep the states with the fewest pieces left (ties: first found)
+  let frontier = [{g: g0, n: 0}], seen = new Set([key(g0)]), minMoves = 0, maxCombo = 0, booms = 0;
+  const leftOf = g => g.alive.filter(Boolean).length;
+  for (let depth = 1; frontier.length && depth < 150 && !minMoves; depth++) {
+    const next = [];
+    for (const s of frontier) for (const m of moves(s.g)) {
+      const k = key(m.g); if (seen.has(k)) continue; seen.add(k);
+      if (won(m.g)) { minMoves = depth; break; }
+      next.push({g: m.g});
+      if (m.cleared > maxCombo) maxCombo = m.cleared;
+    }
+    next.sort((a, b) => leftOf(a.g) - leftOf(b.g));
+    frontier = next.slice(0, beam);
+  }
+  const short = shorten(lv, bot.moves);
+  if (short && (!minMoves || short.length < minMoves)) minMoves = short.length;
+  if (!minMoves) minMoves = bot.moves.length;
+  let seed = 7, stuck = 0, rmoves = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let run = 0; run < runs; run++) {
+    let g = newGame(JSON.parse(JSON.stringify(lv))), n = 0;
+    while (!won(g) && n < cap) { const ms = moves(g); if (!ms.length) break; g = ms[Math.floor(rnd() * ms.length)].g; n++; }
+    if (!won(g)) stuck++; rmoves += n;
+  }
+  return {probs: probs.map(p => p.text), rings, pieces: lv.rings.length, canWin: bot.won, botWon: bot.won, botMoves: bot.moves.length, minMoves,
+    startFree, traps: '-', choices: m0.length, stuckRate: stuck / runs, randMoves: rmoves / runs, maxCombo, booms, needsBomb: false, sampled: true};
+}
+
+// Replays a move list (turns in snap steps); true when it wins.
+export function replay(lv, ms) { const g = newGame(JSON.parse(JSON.stringify(lv))); for (const m of ms) { if (won(g)) break; if (g.alive[m.ring]) playMove(g, m.ring, m.delta); } return won(g); }
+// Shortens a winning move list: joins turns of the same ring in a row, then drops each move the win does not need.
+export function shorten(lv, ms) {
+  let cur = ms.filter(m => m.ring !== undefined).map(m => ({ring: m.ring, delta: m.delta}));
+  if (!replay(lv, cur)) return null;
+  const join = l => l.reduce((o, m) => { const p = o[o.length - 1]; if (p && p.ring === m.ring && Math.sign(p.delta) === Math.sign(m.delta)) p.delta += m.delta; else o.push({...m}); return o; }, []);
+  const j = join(cur); if (replay(lv, j)) cur = j;
+  for (let i = cur.length - 1; i >= 0; i--) { const t = [...cur.slice(0, i), ...cur.slice(i + 1)]; if (replay(lv, t)) cur = t; }
+  const j2 = join(cur); if (replay(lv, j2)) cur = j2;
+  return cur;
+}

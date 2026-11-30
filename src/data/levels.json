@@ -191,8 +191,14 @@
             "tutorialRing": 1,
             "timeLimit": 60.0,
             "jars": [
-                1.0,
-                5.0
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                }
             ]
         },
         {
@@ -497,9 +503,18 @@
             "tutorialRing": 2,
             "timeLimit": 65.0,
             "jars": [
-                4.0,
-                2.0,
-                1.0
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         },
         {
@@ -917,10 +932,22 @@
             "tutorialRing": -1,
             "timeLimit": 75.0,
             "jars": [
-                3.0,
-                4.0,
-                6.0,
-                7.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                }
             ]
         },
         {
@@ -1451,11 +1478,26 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                3.0,
-                7.0,
-                2.0,
-                5.0,
-                4.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -2094,12 +2136,30 @@
             "tutorialRing": -1,
             "timeLimit": 95.0,
             "jars": [
-                1.0,
-                2.0,
-                3.0,
-                0.0,
-                1.0,
-                2.0
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -2856,13 +2916,34 @@
             "tutorialRing": -1,
             "timeLimit": 105.0,
             "jars": [
-                4.0,
-                0.0,
-                7.0,
-                6.0,
-                3.0,
-                2.0,
-                3.0
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -3919,12 +4000,42 @@
             "tutorialRing": -1,
             "timeLimit": 110.0,
             "jars": [
-                4.0,
-                4.0,
-                3.0,
-                1.0,
-                7.0,
-                6.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -4970,15 +5081,46 @@
             "tutorialRing": -1,
             "timeLimit": 120.0,
             "jars": [
-                4.0,
-                4.0,
-                3.0,
-                5.0,
-                3.0,
-                2.0,
-                6.0,
-                7.0,
-                2.0
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                }
             ]
         },
         {
@@ -6257,15 +6399,50 @@
             "tutorialRing": -1,
             "timeLimit": 130.0,
             "jars": [
-                4.0,
-                1.0,
-                4.0,
-                0.0,
-                6.0,
-                5.0,
-                7.0,
-                2.0,
-                3.0
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -7833,17 +8010,62 @@
             "tutorialRing": -1,
             "timeLimit": 150.0,
             "jars": [
-                4.0,
-                1.0,
-                4.0,
-                6.0,
-                4.0,
-                5.0,
-                3.0,
-                2.0,
-                0.0,
-                7.0,
-                2.0
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -8725,11 +8947,38 @@
             "tutorialRing": -1,
             "timeLimit": 100.0,
             "jars": [
-                7.0,
-                2.0,
-                3.0,
-                5.0,
-                4.0
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -9259,8 +9508,22 @@
             "tutorialRing": 2,
             "timeLimit": 100.0,
             "jars": [
-                1.0,
-                2.0
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -9722,7 +9985,18 @@
             "tutorialRing": -1,
             "timeLimit": 110.0,
             "jars": [
-                7.0
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                }
             ]
         },
         {
@@ -10297,8 +10571,22 @@
             "tutorialRing": -1,
             "timeLimit": 70.0,
             "jars": [
-                2.0,
-                4.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -11677,12 +11965,50 @@
             "tutorialRing": -1,
             "timeLimit": 160.0,
             "jars": [
-                4.0,
-                4.0,
-                2.0,
-                1.0,
-                3.0,
-                1.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         },
         {
@@ -12434,10 +12760,30 @@
             "tutorialRing": -1,
             "timeLimit": 90.0,
             "jars": [
-                1.0,
-                7.0,
-                2.0,
-                0.0
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -12742,9 +13088,18 @@
             "tutorialRing": 0,
             "timeLimit": 65.0,
             "jars": [
-                3.0,
-                1.0,
-                4.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -13505,12 +13860,34 @@
             "tutorialRing": -1,
             "timeLimit": 100.0,
             "jars": [
-                2.0,
-                5.0,
-                2.0,
-                5.0,
-                6.0,
-                3.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -14041,11 +14418,26 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                3.0,
-                7.0,
-                4.0,
-                2.0,
-                0.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                }
             ]
         },
         {
@@ -15253,14 +15645,50 @@
             "tutorialRing": -1,
             "timeLimit": 170.0,
             "jars": [
-                2.0,
-                4.0,
-                2.0,
-                4.0,
-                4.0,
-                3.0,
-                1.0,
-                3.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         },
         {
@@ -16099,11 +16527,34 @@
             "tutorialRing": -1,
             "timeLimit": 90.0,
             "jars": [
-                3.0,
-                7.0,
-                1.0,
-                7.0,
-                3.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         },
         {
@@ -16579,10 +17030,22 @@
             "tutorialRing": 0,
             "timeLimit": 70.0,
             "jars": [
-                5.0,
-                2.0,
-                3.0,
-                3.0
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -17242,11 +17705,30 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                3.0,
-                7.0,
-                4.0,
-                7.0,
-                4.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                }
             ]
         },
         {
@@ -17722,10 +18204,22 @@
             "tutorialRing": -1,
             "timeLimit": 80.0,
             "jars": [
-                6.0,
-                5.0,
-                3.0,
-                2.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -18818,15 +19312,42 @@
             "tutorialRing": -1,
             "timeLimit": 170.0,
             "jars": [
-                3.0,
-                4.0,
-                5.0,
-                2.0,
-                1.0,
-                6.0,
-                5.0,
-                0.0,
-                3.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -19470,12 +19991,30 @@
             "tutorialRing": -1,
             "timeLimit": 95.0,
             "jars": [
-                6.0,
-                3.0,
-                2.0,
-                1.0,
-                5.0,
-                2.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -20271,8 +20810,30 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                2.0,
-                2.0
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -21163,12 +21724,38 @@
             "tutorialRing": -1,
             "timeLimit": 90.0,
             "jars": [
-                7.0,
-                7.0,
-                1.0,
-                1.0,
-                3.0,
-                4.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -21991,11 +22578,34 @@
             "tutorialRing": -1,
             "timeLimit": 95.0,
             "jars": [
-                0.0,
-                5.0,
-                3.0,
-                2.0,
-                2.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                }
             ]
         },
         {
@@ -23901,20 +24511,70 @@
             "tutorialRing": -1,
             "timeLimit": 180.0,
             "jars": [
-                3.0,
-                6.0,
-                4.0,
-                3.0,
-                4.0,
-                5.0,
-                2.0,
-                1.0,
-                3.0,
-                6.0,
-                5.0,
-                1.0,
-                2.0,
-                0.0
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                }
             ]
         },
         {
@@ -24671,13 +25331,34 @@
             "tutorialRing": -1,
             "timeLimit": 105.0,
             "jars": [
-                4.0,
-                6.0,
-                3.0,
-                4.0,
-                6.0,
-                2.0,
-                5.0
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                }
             ]
         },
         {
@@ -25198,8 +25879,22 @@
             "tutorialRing": -1,
             "timeLimit": 65.0,
             "jars": [
-                0.0,
-                2.0
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                }
             ]
         },
         {
@@ -25724,8 +26419,22 @@
             "tutorialRing": -1,
             "timeLimit": 75.0,
             "jars": [
-                2.0,
-                1.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         },
         {
@@ -26439,11 +27148,30 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                7.0,
-                7.0,
-                3.0,
-                0.0,
-                3.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -28155,14 +28883,62 @@
             "tutorialRing": -1,
             "timeLimit": 195.0,
             "jars": [
-                4.0,
-                3.0,
-                4.0,
-                2.0,
-                2.0,
-                7.0,
-                3.0,
-                4.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                }
             ]
         },
         {
@@ -28919,13 +29695,34 @@
             "tutorialRing": -1,
             "timeLimit": 105.0,
             "jars": [
-                2.0,
-                3.0,
-                2.0,
-                3.0,
-                2.0,
-                3.0,
-                0.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                }
             ]
         },
         {
@@ -29519,11 +30316,30 @@
             "tutorialRing": -1,
             "timeLimit": 85.0,
             "jars": [
-                1.0,
-                3.0,
-                2.0,
-                6.0,
-                3.0
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                }
             ]
         },
         {
@@ -30406,10 +31222,38 @@
             "tutorialRing": -1,
             "timeLimit": 125.0,
             "jars": [
-                2.0,
-                7.0,
-                7.0,
-                1.0
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                }
             ]
         },
         {
@@ -31333,14 +32177,38 @@
             "tutorialRing": -1,
             "timeLimit": 115.0,
             "jars": [
-                0.0,
-                5.0,
-                3.0,
-                2.0,
-                7.0,
-                1.0,
-                6.0,
-                4.0
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                }
             ]
         },
         {
@@ -32890,15 +33758,58 @@
             "tutorialRing": -1,
             "timeLimit": 215.0,
             "jars": [
-                4.0,
-                3.0,
-                4.0,
-                3.0,
-                2.0,
-                1.0,
-                0.0,
-                2.0,
-                2.0
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 0,
+                    "count": 1
+                },
+                {
+                    "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                }
             ]
         }
     ]
