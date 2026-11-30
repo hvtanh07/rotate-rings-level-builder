@@ -1,0 +1,83 @@
+{
+ "House": {
+  "seed": 1
+ },
+ "Cup": {
+  "seed": 1
+ },
+ "Arrow": {
+  "seed": 24
+ },
+ "Heart": {
+  "seed": 27
+ },
+ "Hourglass": {
+  "seed": 8
+ },
+ "Cross": {
+  "seed": 9
+ },
+ "Rocket": {
+  "seed": 14
+ },
+ "Butterfly": {
+  "seed": 29
+ },
+ "Frame": {
+  "seed": 1
+ },
+ "Mill": {
+  "seed": 7
+ },
+ "Train": {
+  "seed": 6
+ },
+ "Flowerbed": {
+  "seed": 12
+ },
+ "Twin knots": {
+  "seed": 10
+ },
+ "Factory": {
+  "seed": 10
+ },
+ "Lantern": {
+  "seed": 4
+ },
+ "Tower": {
+  "seed": 14
+ },
+ "Window": {
+  "seed": 7
+ },
+ "Robot": {
+  "seed": 15
+ },
+ "Diamond": {
+  "seed": 3
+ },
+ "Snake": {
+  "seed": 11
+ },
+ "Cage": {
+  "seed": 6
+ },
+ "Gear bridge": {
+  "seed": 3
+ },
+ "Spiral": {
+  "seed": 4
+ },
+ "Arch": {
+  "seed": 16
+ },
+ "Fortress": {
+  "seed": 24
+ },
+ "Crown": {
+  "seed": 50
+ },
+ "Palace": {
+  "seed": 53
+ }
+}

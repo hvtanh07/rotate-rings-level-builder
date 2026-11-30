@@ -539,7 +539,7 @@ function refreshChecks() {
 const fld = (label, k, v, attrs = '', cls = '') => `<label class="fld ${cls}"><span>${label}</span><input data-k="${k}" value="${esc(v)}" ${attrs}></label>`;
 const nfld = (label, k, v, step = 'any', cls = '') => fld(label, k, typeof v === 'number' ? +v.toFixed(6) : v, `type="number" step="${step}"`, cls);
 const cfld = (label, k, v) => `<label class="chk"><input type="checkbox" data-k="${k}" ${v ? 'checked' : ''}><span>${label}</span></label>`;
-const sw = (k, v) => `<div class="swatches">${PALETTE.map((c, i) => `<button type="button" class="sw" data-sw="${k}" data-v="${i}" aria-pressed="${v === i}" style="background:${c.hex}" title="${i} ${c.name}">${i}</button>`).join('')}</div>`;
+const sw = (k, v) => `<div class="swatches">${PALETTE.map((c, i) => `<button type="button" class="sw" data-sw="${k}" data-v="${i}" aria-pressed="${v === i}" style="background:${c.hex}" title="${i} ${c.name}">${i}</button>`).join('')}<button type="button" class="sw" data-sw="${k}" data-v="-1" aria-pressed="${v === -1}" style="background:${colorHex(-1)};color:#555" title="-1 Empty: no color, needs no jar">∅</button></div>`;
 function getPath(o, k) { return k.split('.').reduce((a, p) => a == null ? a : a[p], o); }
 function setPath(o, k, v) { const ps = k.split('.'), last = ps.pop(); const t = ps.reduce((a, p) => a[p], o); t[last] = v; }
 

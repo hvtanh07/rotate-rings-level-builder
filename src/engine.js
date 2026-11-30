@@ -493,15 +493,20 @@ const stateKey = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.n
 // Moves are tried best first: the ones that clear most pieces, then the ones that let go of most hooks, bumps last.
 const progress = g => g.alive.filter(Boolean).length * 100 + g.locks.filter(L => L.on).length;
 const ordered = g => eventMoves(g).map(m => ({m, s: progress(m.g) + (m.bump ? 50 : 0) + (m.boom ? 0 : 0)})).sort((a, b) => a.s - b.s).map(x => x.m);
+// Two tries: best-first order (fast on big boards), then piece order (finds lines the first order walks past).
 export function searchSolve(lv, rule = 'block', maxStates = 30000) {
-  const seen = new Set(); let n = 0;
-  const dfs = g => {
-    if (won(g)) return [];
-    const k = stateKey(g); if (seen.has(k) || ++n > maxStates) return null; seen.add(k);
-    for (const m of ordered(g)) { const r = dfs(m.g); if (r) return [{ring: m.ring, delta: m.delta}, ...r]; }
-    return null;
-  };
-  return dfs(newGame(JSON.parse(JSON.stringify(lv)), {rule}));
+  for (const order of [ordered, eventMoves]) {
+    const seen = new Set(); let n = 0;
+    const dfs = g => {
+      if (won(g)) return [];
+      const k = stateKey(g); if (seen.has(k) || ++n > maxStates / 2) return null; seen.add(k);
+      for (const m of order(g)) { const r = dfs(m.g); if (r) return [{ring: m.ring, delta: m.delta}, ...r]; }
+      return null;
+    };
+    const line = dfs(newGame(JSON.parse(JSON.stringify(lv)), {rule}));
+    if (line) return line;
+  }
+  return null;
 }
 // The next move for the bot from any state (play mode): a full search from here, else the greedy move. null when stuck.
 export const keyOf = g => stateKey(g);
