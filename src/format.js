@@ -223,7 +223,8 @@ export function analyze(lv) {
       const {tail, head} = connectorEnds(r);
       const o = ringsThrough(lv, tail)[0], tg = ringsThrough(lv, head, o === undefined ? -1 : o)[0], bar = tg === undefined ? barsThrough(lv, head)[0] : undefined;
       if (o === undefined) problems.push({lvl: 'bad', piece: i, text: 'The arm does not start on a ring.'});
-      if (tg === undefined && bar === undefined) problems.push({lvl: 'bad', piece: i, text: 'The hook does not rest on a ring or a bar.'});
+      // a stub (hook off) is a free arm from the start: it hooks nothing, swings with its ring and bumps
+      if (tg === undefined && bar === undefined && r.shape.hook !== false) problems.push({lvl: 'bad', piece: i, text: 'The hook does not rest on a ring or a bar.'});
       if (o !== undefined) owner[i] = o;
       if (o !== undefined && tg !== undefined) locks.push({kind: 'arm', piece: i, owner: o, ring: tg, point: head});
       // a hook on a bar: a bar has no gap, so it holds until the bar or the ring goes (a knot for a Bomb)

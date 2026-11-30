@@ -13,6 +13,8 @@ export class Lv {
   arm(owner, target) { this.arms.push([owner, target]); return this; }
   pin(t, ang) { this.pins.push([t, ang]); return this; }
   bomb(h, ang) { this.bombs.push([h, ang]); return this; }
+  // a bomb on an end of bar h (end 0 = first point, 1 = last point); it rides the bar when the bar slides
+  barBomb(h, end) { const pts = this.bars[h.bar].pts, p = end ? pts[pts.length - 1] : pts[0]; (this.wbombs ||= []).push(p); return this; }
   // world point on ring i's tube at angle a
   on(i, a) { const q = this.R[i]; return pol(q.r, a, q); }
   // Straight Bar through world points [[x,y],...]; o.c color. Returns the bar's handle {bar: k}.
@@ -34,6 +36,8 @@ export class Lv {
   }
   // an arm from ring `owner` hooking bar h at world point p (a bar has no gap: a knot only a Bomb clears)
   // an arm from ring `owner` to world point p on another ring's tube (e.g. a small ring inside a big one hooking its inner side)
+  // a free stub on ring i at angle a: len long, pointing out (in: true = into the ring center). It hooks nothing and bumps.
+  stub(i, a, len = .5, inward = false) { (this.stubs ||= []).push([i, a, len, inward]); return this; }
   armTo(owner, p) { this.barHooks.push([owner, -1, p]); return this; }
   hookBar(owner, h, p) { this.barHooks.push([owner, h.bar, p]); return this; }
   lock(i, key) { this.locks.push([i, key]); return this; }
@@ -49,7 +53,7 @@ export class Lv {
     for (const [o, , [x, y]] of this.barHooks) if (o !== i && Math.abs(Math.hypot(x - q.x, y - q.y) - q.r) < .05) out.push(angleAt(q, {x, y}));
     return out;
   }
-  tails(i) { return [...this.arms.filter(([o]) => o === i).map(([o, t]) => angleAt(this.R[o], this.R[t])), ...this.barHooks.filter(([o]) => o === i).map(([o, , p]) => angleAt(this.R[o], {x: p[0], y: p[1]}))]; }
+  tails(i) { return [...this.arms.filter(([o]) => o === i).map(([o, t]) => angleAt(this.R[o], this.R[t])), ...this.barHooks.filter(([o]) => o === i).map(([o, , p]) => angleAt(this.R[o], {x: p[0], y: p[1]})), ...(this.stubs || []).filter(([o]) => o === i).map(([, a]) => a)]; }
   autoGap(i) {
     const h = this.holds(i), t = this.tails(i), bomb = this.bombs.filter(([b]) => b === i).map(([, a]) => a);
     let best = 0, bs = -1;
@@ -83,8 +87,15 @@ export class Lv {
       k.position.x = (tail.x + p[0]) / 2; k.position.y = (tail.y + p[1]) / 2; k.eulerAngles.z = deg(Math.atan2(u.y, u.x));
       k.shape.legLength = Math.max(.05, d - A.shape.radius); k.colorIndex = A.colorIndex; lv.rings.push(k);
     }
+    for (const [i, a, len, inw] of this.stubs || []) {
+      const A = lv.rings[i], c = P(A), u = {x: Math.cos(a * Math.PI / 180), y: Math.sin(a * Math.PI / 180)}, s = inw ? -1 : 1, k = makePiece(lv, TYPE.CONNECTOR);
+      const r0 = A.shape.radius, m = r0 + s * len / 2;
+      k.position.x = c.x + u.x * m; k.position.y = c.y + u.y * m; k.eulerAngles.z = r5(inw ? a + 180 : a);
+      k.shape.legLength = len; k.shape.hook = false; k.colorIndex = A.colorIndex; lv.rings.push(k);
+    }
     for (const [t, a] of this.pins) { const q = this.R[t], [x, y] = pol(q.r, a, q); lv.rings.push(makePiece(lv, TYPE.PIN, {position: {x, y}, eulerAngles: {z: r5(a)}, colorIndex: 0})); }
     for (const [x, y, a] of this.wpins) lv.rings.push(makePiece(lv, TYPE.PIN, {position: {x, y}, eulerAngles: {z: r5(a)}, colorIndex: 0}));
+    for (const [x, y] of this.wbombs || []) lv.rings.push(makePiece(lv, TYPE.BOMB, {position: {x, y}, colorIndex: 0}));
     for (const [h, a] of this.bombs) { const q = this.R[h], [x, y] = pol(q.r, a, q); lv.rings.push(makePiece(lv, TYPE.BOMB, {position: {x, y}, eulerAngles: {z: r5(a)}, colorIndex: 0})); }
     for (const [i, k0] of this.locks) {
       const k = typeof k0 === 'object' ? this.R.length + k0.bar : k0, r = lv.rings[i], kh = lv.rings[k];
