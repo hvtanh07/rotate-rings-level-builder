@@ -63,8 +63,11 @@ export function gearGroup(g, i) {
   return out;
 }
 // Can ring i be turned now? {ok, why, by}
+// Jar gate (proposal, level flag jarGate): a colored ring or bar can be moved only while a jar of its color is open.
+export const jarOpen = (g, i) => { const r = g.lv.rings[i]; if (!g.jars || !g.lv.jarGate || !jarPiece(r)) return true; return g.slots.some(x => x && x.c === r.colorIndex && x.have < x.need); };
 export function canTurn(g, i) {
   const r = g.lv.rings[i];
+  if (r && g.alive[i] && !jarOpen(g, i)) return {ok: false, why: 'no jar', by: i};
   if (r && r.shape.type === TYPE.BAR && g.alive[i]) {
     if (!barAxis(g, i)) return {ok: false, why: 'no pin'};
     const h = g.locks.find(L => L.on && L.kind === 'arm' && L.ring === i);
@@ -73,6 +76,7 @@ export function canTurn(g, i) {
   if (!r || !isRing(r) || !g.alive[i]) return {ok: false, why: 'not a ring'};
   for (const {i: j} of gearGroup(g, i)) {
     if (!g.open[j]) return {ok: false, why: 'locked', by: j};
+    if (!jarOpen(g, j)) return {ok: false, why: 'no jar', by: j};
     if (g.rule === 'block') { const a = armsOf(g, j); if (a.length) return {ok: false, why: 'arm', by: j, lock: a[0].id}; }
   }
   return {ok: true};
