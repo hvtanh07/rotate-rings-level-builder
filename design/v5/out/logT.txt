@@ -1,0 +1,12 @@
+12 base 31 s50 tried 3 best 31 s50 (R0->R1)
+5 base 19.5 s0 tried 9 best 19.5 s0 (R1->R0)
+14 base 13 s0 tried 6 best 13 s0 (R0->R1)
+16 base 22 s0 tried 12 best 22 s0 (R5->R4)
+18 base 22 s0 tried 9 best 22 s0 (R1->R4)
+19 base 20 s0 tried 0 best none
+21 base 20 s0 tried 3 best 20 s0 (R2->R4)
+23 base 20 s0 tried 12 best 20 s0 (R0->R1)
+24 base 15.5 s0 tried 0 best none
+26 base 17 s0 tried 12 best 30.5 s28 (R5->R3)
+7 base 32 s0 tried 12 best 32 s0 (R3->R1)
+9 base 43 s0 tried 12 best 43 s0 (R5->R2)
