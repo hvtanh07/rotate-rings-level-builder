@@ -1,0 +1,17 @@
+17 tray 2 jars 3 W0 W0 W0 W0 W0 W0
+14 tray 2 jars 4 W0 W0 W0 W0 W0 W0
+19 tray 2 jars 5 W0 W0 W0 W0 W0 W0
+16 tray 2 jars 6 W0 W0 W0 W0 W0 W0
+22 tray 2 jars 4 W0 W0 W0 W0 W0 W0
+18 tray 2 jars 7 W0 W0 W0 W0 W0 W0
+23 tray 2 jars 6 W0 W0 W0 W0 W0 W0
+26 tray 2 jars 6 W0 W0 W0 W0 W0 W0
+24 tray 2 jars 4 W0 W0 W0 W0 W0 W0
+32 tray 2 jars 4 W0 W0 W0 W0 W0 W0
+33 tray 2 jars 4 W0 W0 W0 W0 W0 W0
+21 tray 2 jars 7 W0 W0 W0 W0 W0 W0
+31 tray 2 jars 7 W0 W0 W0 W0 W0 W0
+29 tray 2 jars 7 W0 W0 W0 W0 W0 W0
+37 tray 2 jars 6 W0 W0 W0 W0 W0 W0
+36 tray 2 jars 7 W0 W0 W0 W0 W0 W0
+34 tray 2 jars 6 W0 W0 W0 W0 W0 W0

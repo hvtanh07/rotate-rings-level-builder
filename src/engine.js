@@ -33,10 +33,10 @@ export function newGame(lv, opts = {}) {
   resolve(g);
   return g;
 }
-const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch, js: g.slots, jn: g.next, jp: g.parked});
+const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch, js: g.slots, jn: g.next, jp: g.parked, ov: g.over || null});
 export function undoMove(g) {
   const s = g.history.pop(); if (!s) return false;
-  const d = JSON.parse(s); g.locks.forEach((L, k) => L.on = d.l[k]); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.slots = d.js || []; g.next = d.jn || 0; g.parked = d.jp || []; g.events = [];
+  const d = JSON.parse(s); g.locks.forEach((L, k) => L.on = d.l[k]); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.slots = d.js || []; g.next = d.jn || 0; g.parked = d.jp || []; g.over = d.ov || null; g.events = [];
   return true;
 }
 
@@ -68,6 +68,7 @@ export const jarOpen = (g, i) => { const r = g.lv.rings[i]; if (!g.jars || !g.lv
 export function canTurn(g, i) {
   const r = g.lv.rings[i];
   if (r && g.alive[i] && !jarOpen(g, i)) return {ok: false, why: 'no jar', by: i};
+  if (g.over) return {ok: false, why: 'tray full'};
   if (r && r.shape.type === TYPE.BAR && g.alive[i]) {
     if (!barAxis(g, i)) return {ok: false, why: 'no pin'};
     const h = g.locks.find(L => L.on && L.kind === 'arm' && L.ring === i);
@@ -126,7 +127,17 @@ export function resolve(g) {
       else if (t === TYPE.BOMB) links = g.host[i] !== undefined && g.alive[g.host[i]] ? 1 : 0;
       else return;
       if (links) return;
-      if (g.jars && jarPiece(r)) { if (!g.parked.includes(i)) { g.parked.push(i); g.events.push({type: 'park', piece: i}); } again = jarIn(g) || again; return; }
+      if (g.jars && jarPiece(r)) {
+        if (!g.parked.includes(i)) { g.parked.push(i); g.events.push({type: 'park', piece: i}); }
+        again = jarIn(g) || again;
+        // tray (proposal, level field tray = slots): a freed piece with no jar leaves the board for the tray; a full tray stops the game
+        if (g.lv.tray && g.alive[i] && g.parked.includes(i)) {
+          g.parked = g.parked.filter(e => e !== i);
+          if (g.parked.filter(e => e < 0).length < g.lv.tray) { g.parked.push(-r.colorIndex - 1); shatter(g, i, 'tray'); again = true; }
+          else { g.parked.push(i); g.over = 'tray'; }
+        }
+        return;
+      }
       shatter(g, i); again = true;
     });
     if (!again && g.jars) again = jarIn(g);
