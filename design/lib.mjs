@@ -114,8 +114,8 @@ export class Lv {
 }
 
 /* ---------- playtest ---------- */
-const clone = g => ({...g, locks: g.locks.map(L => ({...L})), turn: [...g.turn], alive: [...g.alive], open: [...g.open], touch: g.touch.map(t => [...t]), events: [], history: []});
-const key = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
+const clone = g => ({...g, locks: g.locks.map(L => ({...L})), turn: [...g.turn], alive: [...g.alive], open: [...g.open], touch: g.touch.map(t => [...t]), slots: [...g.slots], parked: [...g.parked], events: [], history: []});
+const key = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
 // Player moves from a state: turn a ring (or slide a bar) one way until something happens. The engine's own move list.
 export function moves(g) {
   const a0 = g.alive.filter(Boolean).length;
