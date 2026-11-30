@@ -123,3 +123,51 @@ describe('Bomb', () => {
     const lv = make(); expect(parseLevels(serialize(lv))[0]).toEqual(normalize(lv));
   });
 });
+
+describe('color jars (GDD 1.2, 2026-11-30)', () => {
+  // two rings side by side: B's arm hooks A; turning A's gap to the hook frees B, then A
+  const two = (jars) => {
+    const lv = normalize({id: 'j', jars, rings: [
+      makePiece({rings: []}, TYPE.RING, {position: {x: 0, y: 0}, colorIndex: 2}),
+      makePiece({rings: []}, TYPE.RING, {position: {x: 2.35, y: 0}, colorIndex: 4})]});
+    lv.rings[0].shape.gaps = [{centerDegrees: 180, widthDegrees: 47}]; lv.rings[1].shape.gaps = [{centerDegrees: 90, widthDegrees: 47}];
+    const k = makePiece(lv, TYPE.CONNECTOR, {position: {x: 1.175, y: 0}, eulerAngles: {z: 180}, colorIndex: 4}); k.shape.legLength = .35; lv.rings.push(k);
+    return lv;
+  };
+  it('a freed ring with no jar of its color stays, then flies in when its jar comes up', () => {
+    const g = newGame(two([2, 3, 3, 3, 4]));          // jar 4 (color of B) is 5th in the queue: not on screen yet
+    expect(canTurn(g, 1).ok).toBe(false);
+    turnRing(g, 0, 180);                              // A's gap reaches B's hook: B is freed
+    const ev = g.events.map(e => e.type + (e.piece ?? ''));
+    expect(ev.indexOf('jar0')).toBeGreaterThan(-1);    // A (color 2) goes into its jar, and jar 4 moves up into that slot
+    expect(ev.indexOf('jar1')).toBeGreaterThan(ev.indexOf('jar0')); // B (color 4) only goes in after that
+    expect(g.slots).toEqual([null, 3, 3, 3]);
+    expect(won(g)).toBe(true);
+  });
+  it('freed rings with no jar stay on the board, solid and turnable', () => {
+    const g = newGame(two([3, 3, 3, 3, 2, 4]));
+    turnRing(g, 0, 180);
+    expect(g.alive[0] && g.alive[1]).toBe(true);
+    expect(g.parked.sort()).toEqual([0, 1]);
+    expect(canTurn(g, 1).ok).toBe(true);
+    expect(won(g)).toBe(false);
+  });
+  it('a level without jars keeps the old rule', () => {
+    const g = newGame(two([])); turnRing(g, 0, 180);
+    expect(g.alive[0] || g.alive[1]).toBe(false);
+  });
+});
+
+describe('jarOrder', () => {
+  it('gives one jar per ring and the queue wins the level', async () => {
+    const {jarOrder, solve} = await import('../src/engine.js');
+    const {parseLevels} = await import('../src/format.js');
+    const fs = await import('fs');
+    const D = parseLevels(fs.readFileSync(new URL('../src/data/levels.json', import.meta.url), 'utf8')), LV = D.levels || D;
+    for (const lv of LV.slice(0, 8)) {
+      const jars = jarOrder(lv);
+      expect(jars.length).toBeGreaterThan(0);
+      expect(solve({...lv, jars}).won, lv.id).toBe(true);
+    }
+  }, 60000);
+});

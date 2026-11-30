@@ -24,7 +24,7 @@ function extra(o, known) { const e = {}; for (const k of Object.keys(o || {})) i
 
 const SHAPE_KEYS = ['id', 'type', 'radius', 'tubeRadius', 'gaps', 'flatRatio', 'legLength', 'arcDegrees', 'flexDepth', 'hook', 'points', 'gearTeeth', 'gearPhase'];
 const RING_KEYS = ['shape', 'position', 'eulerAngles', 'rotationAxis', 'pivot', 'startAngle', 'limitAngle', 'minAngle', 'maxAngle', 'snapStep', 'colorIndex', 'slide', 'slideAxis', 'locked', 'keyHolder', 'lockAngle', 'keyAngle', 'gearWith'];
-const LEVEL_KEYS = ['id', 'version', 'mode', 'liftDirection', 'tier', 'difficulty', 'seed', 'rings', 'tutorialRing', 'timeLimit'];
+const LEVEL_KEYS = ['id', 'version', 'mode', 'liftDirection', 'tier', 'difficulty', 'seed', 'rings', 'tutorialRing', 'timeLimit', 'jars'];
 
 // Default values for a new piece of each type (taken from the sample levels).
 export const SHAPE_DEFAULTS = {
@@ -64,7 +64,9 @@ export function normalize(lv) {
   return {
     id: typeof lv.id === 'string' ? lv.id : 'level_new', version: num(lv.version, 1), mode: num(lv.mode, 1), liftDirection: vec(lv.liftDirection, v3(0, 0, -1)),
     tier: num(lv.tier, 0), difficulty: num(lv.difficulty, 0.0), seed: num(lv.seed, 1), rings: Array.isArray(lv.rings) ? lv.rings.map(normalizeRing) : [],
-    tutorialRing: num(lv.tutorialRing, -1), timeLimit: num(lv.timeLimit, 0), ...extra(lv, LEVEL_KEYS)
+    tutorialRing: num(lv.tutorialRing, -1), timeLimit: num(lv.timeLimit, 0),
+    // Color jars (GDD 1.2, 2026-11-30): the jar queue, one colorIndex per jar, in the order they come up. Empty = no jar rule.
+    jars: Array.isArray(lv.jars) ? lv.jars.filter(n => typeof n === 'number') : [], ...extra(lv, LEVEL_KEYS)
   };
 }
 

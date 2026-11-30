@@ -7,6 +7,7 @@ export const RULES = {
   swing: {name: 'Arms swing off', text: 'Turning a ring swings its arms off the rings they hook.'}
 };
 export const RING_POINTS = 300;
+export const JAR_SLOTS = 4; // jars on screen at once (GDD 1.2; a 5th slot behind an ad is not part of the level)
 const STEP = 2; // degrees per sweep step; smaller than the narrowest gap in the sample levels (12°)
 
 export function newGame(lv, opts = {}) {
@@ -14,7 +15,9 @@ export function newGame(lv, opts = {}) {
   const g = {
     lv, rule: opts.rule || 'block', locks: locks.map((L, k) => ({...L, id: k, on: true})), owner, host, thru,
     turn: lv.rings.map(() => 0), alive: lv.rings.map(r => r.shape.type in {0: 1, 1: 1, 6: 1, 9: 1, 10: 1, 11: 1}),
-    open: lv.rings.map(r => !r.locked), touch: lv.rings.map(() => []), rest: [], moves: 0, score: 0, events: [], history: []
+    open: lv.rings.map(r => !r.locked), touch: lv.rings.map(() => []), rest: [], moves: 0, score: 0, events: [], history: [],
+    // jar rule: slots = colors on screen (null = empty), next = index of the next jar in lv.jars, parked = freed rings waiting for a jar, in the order freed
+    jars: !!(lv.jars && lv.jars.length), slots: (lv.jars || []).slice(0, JAR_SLOTS), next: Math.min(JAR_SLOTS, (lv.jars || []).length), parked: []
   };
   // pieces a bomb touches at the start do not set it off; only a new touch does
   lv.rings.forEach((r, b) => { if (r.shape.type === TYPE.BOMB) g.touch[b] = bombContacts(g, b); });
@@ -23,10 +26,10 @@ export function newGame(lv, opts = {}) {
   resolve(g);
   return g;
 }
-const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch});
+const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch, js: g.slots, jn: g.next, jp: g.parked});
 export function undoMove(g) {
   const s = g.history.pop(); if (!s) return false;
-  const d = JSON.parse(s); g.locks.forEach((L, k) => L.on = d.l[k]); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.events = [];
+  const d = JSON.parse(s); g.locks.forEach((L, k) => L.on = d.l[k]); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.slots = d.js || []; g.next = d.jn || 0; g.parked = d.jp || []; g.events = [];
   return true;
 }
 
@@ -111,9 +114,27 @@ export function resolve(g) {
       else if (t === TYPE.BAR) links = g.locks.filter(L => L.on && L.ring === i).length; // the pins it runs through and the hooks on it (designer, 2026-11-26)
       else if (t === TYPE.BOMB) links = g.host[i] !== undefined && g.alive[g.host[i]] ? 1 : 0;
       else return;
-      if (!links) { shatter(g, i); again = true; }
+      if (links) return;
+      if (g.jars && isRing(r)) { if (!g.parked.includes(i)) { g.parked.push(i); g.events.push({type: 'park', piece: i}); } again = jarIn(g) || again; return; }
+      shatter(g, i); again = true;
     });
+    if (!again && g.jars) again = jarIn(g);
   }
+}
+// Freed rings fly into a jar of their color, first freed first; a full jar leaves and the next jar in the queue takes its slot.
+// A freed ring with no jar of its color stays where it is, solid and turnable (GDD 1.2). Returns true if a ring went in.
+function jarIn(g) {
+  let moved = false;
+  for (let k = 0; k < g.parked.length; k++) {
+    const i = g.parked[k], s = g.alive[i] ? g.slots.indexOf(g.lv.rings[i].colorIndex) : -1;
+    if (!g.alive[i]) { g.parked.splice(k--, 1); continue; }
+    if (s < 0) continue;
+    g.parked.splice(k--, 1); g.slots = [...g.slots];
+    g.slots[s] = g.next < g.lv.jars.length ? g.lv.jars[g.next++] : null;
+    g.events.push({type: 'jar', piece: i, slot: s});
+    shatter(g, i, 'jar'); moved = true; k = -1; // a new jar can take a ring freed earlier: look again from the first
+  }
+  return moved;
 }
 /* ---------- Straight Bar slides through its pins (designer, 2026-11-26) ---------- */
 // A pin is a sleeve: the bar it holds moves on one line only. The player slides the bar out of its pins;
@@ -411,7 +432,7 @@ export function botMove(g) {
   if (best) return {ring: best.ring, delta: best.delta};
   return bombMove(g);
 }
-const cloneGame = g => ({...g, locks: g.locks.map(L => ({...L})), turn: [...g.turn], alive: [...g.alive], open: [...g.open], touch: g.touch.map(t => [...t]), events: [], history: []});
+const cloneGame = g => ({...g, locks: g.locks.map(L => ({...L})), turn: [...g.turn], alive: [...g.alive], open: [...g.open], touch: g.touch.map(t => [...t]), slots: [...g.slots], parked: [...g.parked], events: [], history: []});
 // No turn frees a lock: look for the smallest turn that sets off a bomb (or frees anything at all).
 function bombMove(g) {
   let best = null;
@@ -456,7 +477,7 @@ export function eventMoves(g) {
   });
   return out;
 }
-const stateKey = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
+const stateKey = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
 // Full search for a winning line (used when the greedy bot gets stuck: a bomb on the wrong ring, or parts that bump). null if none.
 export function searchSolve(lv, rule = 'block', maxStates = 30000) {
   const seen = new Set(); let n = 0;
@@ -503,4 +524,16 @@ export function solve(lv, rule = 'block', limit = 400) {
   if (r.won) return r;
   const line = searchSolve(lv, rule);
   return line ? {...play(line), searched: true, greedyStuck: true} : r;
+}
+
+/* ---------- color jars ---------- */
+// A jar queue with one jar per ring, in the order the bot clears the rings without jars (so every ring finds its jar when
+// it is freed). Rings the bot did not reach go last, in piece order. Returns a list of colorIndex.
+export function jarOrder(lv) {
+  const base = JSON.parse(JSON.stringify({...lv, jars: []})), r = solve(base), g = newGame(JSON.parse(JSON.stringify(base))), order = [];
+  const take = () => g.alive.forEach((a, i) => { if (!a && isRing(lv.rings[i]) && !order.includes(i)) order.push(i); });
+  take();
+  for (const m of r.moves) { if (m.ring === undefined) continue; playMove(g, m.ring, m.delta); take(); }
+  lv.rings.forEach((q, i) => { if (isRing(q) && !order.includes(i)) order.push(i); });
+  return order.map(i => lv.rings[i].colorIndex);
 }

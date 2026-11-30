@@ -189,6 +189,8 @@ kbd{font:11px var(--mono);border:1px solid var(--line);border-bottom-width:2px;b
 #view .pc.hint>.tube{filter:drop-shadow(0 0 .12px #FFE066) drop-shadow(0 0 .12px #FFE066)}
 #view .pc.hint .hit{stroke:rgba(255,224,102,.45)}
 #view .pc.dim{opacity:.35}
+#view .pc.parked{filter:grayscale(1) brightness(.5)}
+.jars .jar{display:inline-block;width:12px;height:16px;margin:0 2px -3px;border-radius:3px 3px 4px 4px;border:1.5px solid var(--muted)}
 #view .pc.shake{animation:shake .32s}
 @keyframes shake{25%{transform:translateX(-.08px)}75%{transform:translateX(.08px)}}
 @media (prefers-reduced-motion:reduce){#view .pc.shake{animation:none}}

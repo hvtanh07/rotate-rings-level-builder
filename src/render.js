@@ -103,7 +103,7 @@ export function drawLevel(lv, o = {}) {
   let s = '';
   const piece = i => {
     const r = R[i], t = r.shape.type;
-    const cls = `pc t${t}${sel.has(i) ? ' sel' : ''}${hint.has(i) ? ' hint' : ''}${o.shakeIdx === i ? ' shake' : ''}${o.dim && o.dim.has(i) ? ' dim' : ''}`;
+    const cls = `pc t${t}${sel.has(i) ? ' sel' : ''}${hint.has(i) ? ' hint' : ''}${o.shakeIdx === i ? ' shake' : ''}${o.dim && o.dim.has(i) ? ' dim' : ''}${o.parked && o.parked.includes(i) ? ' parked' : ''}`;
     if (t === TYPE.RING || t === TYPE.CLOSED) {
       const c = P(r);
       let inner = ringBody(r);
