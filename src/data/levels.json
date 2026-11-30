@@ -189,7 +189,11 @@
                 }
             ],
             "tutorialRing": 1,
-            "timeLimit": 60.0
+            "timeLimit": 60.0,
+            "jars": [
+                1.0,
+                5.0
+            ]
         },
         {
             "id": "level_002",
@@ -491,7 +495,12 @@
                 }
             ],
             "tutorialRing": 2,
-            "timeLimit": 65.0
+            "timeLimit": 65.0,
+            "jars": [
+                4.0,
+                2.0,
+                1.0
+            ]
         },
         {
             "id": "level_003",
@@ -906,7 +915,13 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 75.0
+            "timeLimit": 75.0,
+            "jars": [
+                3.0,
+                4.0,
+                6.0,
+                7.0
+            ]
         },
         {
             "id": "level_004",
@@ -1434,7 +1449,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                3.0,
+                7.0,
+                2.0,
+                5.0,
+                4.0
+            ]
         },
         {
             "id": "level_005",
@@ -2070,7 +2092,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 95.0
+            "timeLimit": 95.0,
+            "jars": [
+                1.0,
+                2.0,
+                3.0,
+                0.0,
+                1.0,
+                2.0
+            ]
         },
         {
             "id": "level_006",
@@ -2824,7 +2854,16 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 105.0
+            "timeLimit": 105.0,
+            "jars": [
+                4.0,
+                0.0,
+                7.0,
+                6.0,
+                3.0,
+                2.0,
+                3.0
+            ]
         },
         {
             "id": "level_007",
@@ -3878,7 +3917,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 110.0
+            "timeLimit": 110.0,
+            "jars": [
+                4.0,
+                4.0,
+                3.0,
+                1.0,
+                7.0,
+                6.0
+            ]
         },
         {
             "id": "level_008",
@@ -4921,7 +4968,18 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 120.0
+            "timeLimit": 120.0,
+            "jars": [
+                4.0,
+                4.0,
+                3.0,
+                5.0,
+                3.0,
+                2.0,
+                6.0,
+                7.0,
+                2.0
+            ]
         },
         {
             "id": "level_009",
@@ -6197,7 +6255,18 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 130.0
+            "timeLimit": 130.0,
+            "jars": [
+                4.0,
+                1.0,
+                4.0,
+                0.0,
+                6.0,
+                5.0,
+                7.0,
+                2.0,
+                3.0
+            ]
         },
         {
             "id": "level_010",
@@ -7762,7 +7831,20 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 150.0
+            "timeLimit": 150.0,
+            "jars": [
+                4.0,
+                1.0,
+                4.0,
+                6.0,
+                4.0,
+                5.0,
+                3.0,
+                2.0,
+                0.0,
+                7.0,
+                2.0
+            ]
         },
         {
             "id": "level_011",
@@ -8641,7 +8723,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 100.0
+            "timeLimit": 100.0,
+            "jars": [
+                7.0,
+                2.0,
+                3.0,
+                5.0,
+                4.0
+            ]
         },
         {
             "id": "level_012",
@@ -9168,7 +9257,11 @@
                 }
             ],
             "tutorialRing": 2,
-            "timeLimit": 100.0
+            "timeLimit": 100.0,
+            "jars": [
+                1.0,
+                2.0
+            ]
         },
         {
             "id": "level_013",
@@ -9627,7 +9720,10 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 110.0
+            "timeLimit": 110.0,
+            "jars": [
+                7.0
+            ]
         },
         {
             "id": "level_014",
@@ -10199,7 +10295,11 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 70.0
+            "timeLimit": 70.0,
+            "jars": [
+                2.0,
+                4.0
+            ]
         },
         {
             "id": "level_015",
@@ -11575,7 +11675,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 160.0
+            "timeLimit": 160.0,
+            "jars": [
+                4.0,
+                4.0,
+                2.0,
+                1.0,
+                3.0,
+                1.0
+            ]
         },
         {
             "id": "level_016",
@@ -12324,7 +12432,13 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 90.0
+            "timeLimit": 90.0,
+            "jars": [
+                1.0,
+                7.0,
+                2.0,
+                0.0
+            ]
         },
         {
             "id": "level_017",
@@ -12626,7 +12740,12 @@
                 }
             ],
             "tutorialRing": 0,
-            "timeLimit": 65.0
+            "timeLimit": 65.0,
+            "jars": [
+                3.0,
+                1.0,
+                4.0
+            ]
         },
         {
             "id": "level_018",
@@ -13384,7 +13503,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 100.0
+            "timeLimit": 100.0,
+            "jars": [
+                2.0,
+                5.0,
+                2.0,
+                5.0,
+                6.0,
+                3.0
+            ]
         },
         {
             "id": "level_019",
@@ -13912,7 +14039,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                3.0,
+                7.0,
+                4.0,
+                2.0,
+                0.0
+            ]
         },
         {
             "id": "level_020",
@@ -15117,7 +15251,17 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 170.0
+            "timeLimit": 170.0,
+            "jars": [
+                2.0,
+                4.0,
+                2.0,
+                4.0,
+                4.0,
+                3.0,
+                1.0,
+                3.0
+            ]
         },
         {
             "id": "level_021",
@@ -15953,7 +16097,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 90.0
+            "timeLimit": 90.0,
+            "jars": [
+                3.0,
+                7.0,
+                1.0,
+                7.0,
+                3.0
+            ]
         },
         {
             "id": "level_022",
@@ -16426,7 +16577,13 @@
                 }
             ],
             "tutorialRing": 0,
-            "timeLimit": 70.0
+            "timeLimit": 70.0,
+            "jars": [
+                5.0,
+                2.0,
+                3.0,
+                3.0
+            ]
         },
         {
             "id": "level_023",
@@ -17083,7 +17240,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                3.0,
+                7.0,
+                4.0,
+                7.0,
+                4.0
+            ]
         },
         {
             "id": "level_024",
@@ -17556,7 +17720,13 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 80.0
+            "timeLimit": 80.0,
+            "jars": [
+                6.0,
+                5.0,
+                3.0,
+                2.0
+            ]
         },
         {
             "id": "level_025",
@@ -18646,7 +18816,18 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 170.0
+            "timeLimit": 170.0,
+            "jars": [
+                3.0,
+                4.0,
+                5.0,
+                2.0,
+                1.0,
+                6.0,
+                5.0,
+                0.0,
+                3.0
+            ]
         },
         {
             "id": "level_026",
@@ -19287,7 +19468,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 95.0
+            "timeLimit": 95.0,
+            "jars": [
+                6.0,
+                3.0,
+                2.0,
+                1.0,
+                5.0,
+                2.0
+            ]
         },
         {
             "id": "level_027",
@@ -20080,7 +20269,11 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                2.0,
+                2.0
+            ]
         },
         {
             "id": "level_028",
@@ -20968,7 +21161,15 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 90.0
+            "timeLimit": 90.0,
+            "jars": [
+                7.0,
+                7.0,
+                1.0,
+                1.0,
+                3.0,
+                4.0
+            ]
         },
         {
             "id": "level_029",
@@ -21788,7 +21989,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 95.0
+            "timeLimit": 95.0,
+            "jars": [
+                0.0,
+                5.0,
+                3.0,
+                2.0,
+                2.0
+            ]
         },
         {
             "id": "level_030",
@@ -23691,7 +23899,23 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 180.0
+            "timeLimit": 180.0,
+            "jars": [
+                3.0,
+                6.0,
+                4.0,
+                3.0,
+                4.0,
+                5.0,
+                2.0,
+                1.0,
+                3.0,
+                6.0,
+                5.0,
+                1.0,
+                2.0,
+                0.0
+            ]
         },
         {
             "id": "level_031",
@@ -24445,7 +24669,16 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 105.0
+            "timeLimit": 105.0,
+            "jars": [
+                4.0,
+                6.0,
+                3.0,
+                4.0,
+                6.0,
+                2.0,
+                5.0
+            ]
         },
         {
             "id": "level_032",
@@ -24963,7 +25196,11 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 65.0
+            "timeLimit": 65.0,
+            "jars": [
+                0.0,
+                2.0
+            ]
         },
         {
             "id": "level_033",
@@ -25485,7 +25722,11 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 75.0
+            "timeLimit": 75.0,
+            "jars": [
+                2.0,
+                1.0
+            ]
         },
         {
             "id": "level_034",
@@ -26196,7 +26437,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                7.0,
+                7.0,
+                3.0,
+                0.0,
+                3.0
+            ]
         },
         {
             "id": "level_035",
@@ -27905,7 +28153,17 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 195.0
+            "timeLimit": 195.0,
+            "jars": [
+                4.0,
+                3.0,
+                4.0,
+                2.0,
+                2.0,
+                7.0,
+                3.0,
+                4.0
+            ]
         },
         {
             "id": "level_036",
@@ -28659,7 +28917,16 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 105.0
+            "timeLimit": 105.0,
+            "jars": [
+                2.0,
+                3.0,
+                2.0,
+                3.0,
+                2.0,
+                3.0,
+                0.0
+            ]
         },
         {
             "id": "level_037",
@@ -29250,7 +29517,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 85.0
+            "timeLimit": 85.0,
+            "jars": [
+                1.0,
+                3.0,
+                2.0,
+                6.0,
+                3.0
+            ]
         },
         {
             "id": "level_038",
@@ -30130,7 +30404,13 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 125.0
+            "timeLimit": 125.0,
+            "jars": [
+                2.0,
+                7.0,
+                7.0,
+                1.0
+            ]
         },
         {
             "id": "level_039",
@@ -31051,7 +31331,17 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 115.0
+            "timeLimit": 115.0,
+            "jars": [
+                0.0,
+                5.0,
+                3.0,
+                2.0,
+                7.0,
+                1.0,
+                6.0,
+                4.0
+            ]
         },
         {
             "id": "level_040",
@@ -32598,7 +32888,18 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 215.0
+            "timeLimit": 215.0,
+            "jars": [
+                4.0,
+                3.0,
+                4.0,
+                3.0,
+                2.0,
+                1.0,
+                0.0,
+                2.0,
+                2.0
+            ]
         }
     ]
 }

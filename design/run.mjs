@@ -3,6 +3,7 @@ import fs from 'fs';
 import {LEVELS} from './levels40.mjs';
 import {playtest, score} from './lib.mjs';
 import {serializeFile, suggestTime} from '../src/format.js';
+import {jarOrder} from '../src/engine.js';
 
 const from = +(process.argv[2] || 1), to = +(process.argv[3] || LEVELS.length);
 fs.mkdirSync(new URL('./out/', import.meta.url), {recursive: true});
@@ -12,6 +13,7 @@ LEVELS.forEach((L, k) => {
   const {b, tutorialRing} = L.make();
   const id = `level_${String(n).padStart(3, '0')}`;
   const lv = b.build({id, tier: Math.floor((n - 1) / 10), seed: 4000 + n, tutorialRing, G: L.G});
+  lv.jars = jarOrder(lv);  // GDD 1.2: one jar per ring, in the bot's clear order
   const t = playtest(lv);
   lv.difficulty = score(t); lv.timeLimit = suggestTime(lv.difficulty);
   out.push(lv); rep.push({n, id, name: L.name, element: L.element, hard: !!L.hard, challenge: L.challenge, ...t, difficulty: lv.difficulty});

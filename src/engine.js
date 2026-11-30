@@ -358,7 +358,7 @@ function checkBombs(g) {
 function shatter(g, i, why = 'free') {
   if (!g.alive[i]) return;
   const R = g.lv.rings;
-  g.alive[i] = false; g.events.push({type: 'shatter', piece: i, why});
+  g.alive[i] = false; g.events.push({type: 'shatter', piece: i, why}); if (g.how) g.how[i] = why;
   if (isRing(R[i])) g.score += RING_POINTS;
   g.locks.forEach(L => { if (L.on && (L.piece === i || L.ring === i || L.owner === i)) release(g, L, 'gone'); });
   R.forEach((r, j) => { if (r.locked && r.keyHolder === i && !g.open[j]) { g.open[j] = true; g.events.push({type: 'unlock', piece: j, from: i}); } });
@@ -528,12 +528,16 @@ export function solve(lv, rule = 'block', limit = 400) {
 
 /* ---------- color jars ---------- */
 // A jar queue with one jar per ring, in the order the bot clears the rings without jars (so every ring finds its jar when
-// it is freed). Rings the bot did not reach go last, in piece order. Returns a list of colorIndex.
+// it is freed). Rings a bomb shatters take no jar (they never go to one). Rings the bot did not reach go last, in piece order.
+// Returns a list of colorIndex.
 export function jarOrder(lv) {
   const base = JSON.parse(JSON.stringify({...lv, jars: []})), r = solve(base), g = newGame(JSON.parse(JSON.stringify(base))), order = [];
+  g.how = {};
   const take = () => g.alive.forEach((a, i) => { if (!a && isRing(lv.rings[i]) && !order.includes(i)) order.push(i); });
+  const bombed = () => new Set(Object.keys(g.how).filter(i => g.how[i] === 'bomb').map(Number));
   take();
   for (const m of r.moves) { if (m.ring === undefined) continue; playMove(g, m.ring, m.delta); take(); }
   lv.rings.forEach((q, i) => { if (isRing(q) && !order.includes(i)) order.push(i); });
-  return order.map(i => lv.rings[i].colorIndex);
+  const b = bombed();
+  return order.filter(i => !b.has(i)).map(i => lv.rings[i].colorIndex);
 }
