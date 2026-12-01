@@ -1,0 +1,40 @@
+1 nat 6.5 of 2 win 2 better 
+2 nat 11 of 3 win 3 better 
+3 nat 10.5 of 4 win 4 better 
+4 nat 17.5 of 5 win 5 better 
+5 nat 19.5 of 7 win 7 better 
+6 nat 29 of 9 win 8 better 
+7 nat 32 of 13 win 13 better 
+11 nat 27.5 of 9 win 9 better 28.5/s3
+8 nat 33 of 13 win 13 better 79/s90 47/s35
+13 nat 38 of 2 win 2 better 
+12 nat 31 of 4 win 4 better 
+14 nat 13 of 4 win 4 better 
+16 nat 22 of 7 win 7 better 
+17 nat 11 of 3 win 3 better 
+18 nat 22 of 9 win 9 better 
+19 nat 20 of 5 win 5 better 
+9 nat 43 of 17 win 17 better 
+21 nat 20 of 7 win 7 better 
+22 nat 10.5 of 3 win 3 better 
+23 nat 20 of 7 win 7 better 
+24 nat 15.5 of 4 win 4 better 
+20 nat 65.5 of 17 win 17 better 
+26 nat 17 of 7 win 7 better 
+27 nat 19 of 7 win 7 better 
+25 nat 60.5 of 13 win 12 better 63.5/s83
+28 nat 19.5 of 8 win 8 better 23.5/s10 20.5/s3
+29 nat 25 of 7 win 7 better 
+31 nat 29 of 9 win 9 better 31/s5 30/s3 30/s3
+32 nat 10.5 of 4 win 4 better 
+33 nat 13 of 2 win 2 better 
+34 nat 17.5 of 6 win 6 better 36.5/s48 36.5/s48
+15 nat 55 of 17 win 17 better 61/s57 58/s50 56/s45 56/s45 56/s45
+36 nat 29 of 9 win 9 better 
+37 nat 15 of 7 win 6 better 
+38 nat 43 of 8 win 8 better 
+39 nat 33.5 of 11 win 11 better 34.5/s3 34.5/s3
+10 nat 52 of 23 win 23 better 54/s5 54/s5
+35 nat 77.5 of 21 win 19 better 84.5/s95 78.5/s80 78.5/s80 78.5/s80
+30 timeout
+40 timeout

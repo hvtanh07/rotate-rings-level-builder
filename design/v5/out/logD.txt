@@ -1,0 +1,40 @@
+1 nat 6.5 of 2 win 2 better 
+3 nat 10.5 of 4 win 4 better 
+2 nat 11 of 3 win 3 better 
+4 nat 17.5 of 5 win 5 better 
+5 nat 19.5 of 7 win 7 better 
+6 nat 29 of 9 win 8 better 
+7 nat 32 of 13 win 13 better 
+8 nat 33 of 13 win 13 better 79/s90 47/s35
+12 nat 31 of 4 win 4 better 
+13 nat 38 of 2 win 2 better 
+14 nat 13 of 4 win 4 better 
+11 nat 27.5 of 9 win 9 better 51.5/s60 28.5/s3
+16 nat 22 of 7 win 7 better 
+17 nat 11 of 3 win 3 better 
+18 nat 22 of 5 win 5 better 
+19 nat 20 of 5 win 5 better 
+9 nat 43 of 17 win 17 better 
+21 nat 20 of 4 win 4 better 
+22 nat 10.5 of 3 win 3 better 
+23 nat 20 of 4 win 4 better 
+24 nat 15.5 of 4 win 4 better 
+20 nat 65.5 of 11 win 11 better 71/s78
+26 nat 17 of 5 win 5 better 
+27 nat 19 of 3 win 3 better 
+25 nat 60.5 of 13 win 12 better 63.5/s83
+29 nat 25 of 5 win 5 better 
+15 nat 54 of 11 win 11 better 62/s60 56/s45 55/s43 55/s43
+31 nat 29 of 5 win 5 better 31/s5 30/s3
+32 nat 10.5 of 4 win 4 better 
+33 nat 13 of 2 win 2 better 
+34 nat 17.5 of 4 win 4 better 
+28 nat 19.5 of 5 win 5 better 42.5/s57
+36 nat 29 of 5 win 5 better 
+37 nat 15 of 5 win 5 better 
+38 nat 43 of 4 win 4 better 
+39 nat 33.5 of 11 win 11 better 34.5/s3 34.5/s3
+10 nat 52 of 23 win 23 better 54/s5 54/s5
+40 nat 76 of 11 win 11 better 87/s100 82/s88 78/s78 77.5/s70 77/s75 77/s75
+35 nat 77.5 of 19 win 17 better 85.5/s98 78.5/s80 78.5/s80 78.5/s80
+30 nat 69.5 of 25 win 20 better 102.5/s93 94.5/s73 73.5/s20 73.5/s20 73/s13 73/s13

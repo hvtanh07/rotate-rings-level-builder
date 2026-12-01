@@ -1,0 +1,10 @@
+import fs from 'fs';
+import {playtestFast, score} from '../lib.mjs';
+import {solve} from '../../src/engine.js';
+import {suggestTime} from '../../src/format.js';
+const D = JSON.parse(fs.readFileSync(new URL('./out/levels5.json', import.meta.url)));
+const n = +process.argv[2], lv = D.levels[n - 1];
+const t = playtestFast(lv), r = solve(lv);
+const d = score(t);
+fs.writeFileSync(new URL(`./out/m5_${n}.json`, import.meta.url), JSON.stringify({n, id: lv.id, d, time: suggestTime(d), win: t.canWin, rings: t.rings, min: t.minMoves, stuck: t.stuckRate, line: r.won ? r.moves.map(m => [m.ring, +(+m.delta).toFixed(3)]) : null}));
+console.log(n, d, t.canWin ? 'W' : 'X', r.won ? 'line' : 'NOLINE');
