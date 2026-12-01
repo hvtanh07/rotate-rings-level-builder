@@ -1,0 +1,166 @@
+16 R5 -> R4 delay 2 plain 22 s0 | ordered 22 W s0
+19 R1 -> R2 plain X
+16 R5 -> R4 delay 3 plain 22 s0 | ordered 22 W s0
+18 R1 -> R4 delay 2 plain 22 s0 | ordered 22 W s0
+17 R0 -> R1 plain X
+19 R3 -> R1 plain X
+17 R1 -> R2 delay 2 plain 11 s0 | ordered 11 W s0
+17 R1 -> R2 delay 3 plain 11 s0 | ordered 11 W s0
+17 R1 -> R2 delay 5 plain 11 s0 | ordered 11 W s0
+18 R1 -> R4 delay 3 plain 22 s0 | ordered 22 W s0
+19 R4 -> R2 plain X
+19 R2 -> R4 plain X
+17 R1 -> R0 plain X
+18 R1 -> R4 delay 5 plain 22 s0 | ordered 22 W s0
+17 R2 -> R1 plain X
+22 R0 -> R2 delay 2 plain 10.5 s0 | ordered 10.5 W s0
+22 R0 -> R2 delay 3 plain 10.5 s0 | ordered 10.5 W s0
+22 R0 -> R2 delay 5 plain 10.5 s0 | ordered 10.5 W s0
+18 R4 -> R1 plain X
+22 R0 -> R1 plain X
+22 R1 -> R3 delay 2 plain 10.5 s0 | ordered 10.5 W s0
+22 R1 -> R3 delay 3 plain 10.5 s0 | ordered 10.5 W s0
+22 R1 -> R3 delay 5 plain 10.5 s0 | ordered 10.5 W s0
+18 R0 -> R3 plain X
+18 R3 -> R0 delay 2 plain 22 s0 | ordered 22 W s0
+22 R1 -> R0 plain X
+16 R5 -> R4 delay 5 plain 22 s0 | ordered 57 X s100
+18 R3 -> R0 delay 3 plain 22 s0 | ordered 22 W s0
+21 R2 -> R4 delay 2 plain 20 s0 | ordered 20 W s0
+16 R4 -> R3 delay 2 plain 22 s0 | ordered 22 W s0
+16 R4 -> R3 delay 3 plain 22 s0 | ordered 22 W s0
+18 R3 -> R0 delay 5 plain 22 s0 | ordered 22 W s0
+22 R2 -> R0 plain X
+18 R2 -> R5 delay 2 plain 22 s0 | ordered 22 W s0
+21 R2 -> R4 delay 3 plain 20 s0 | ordered 20 W s0
+18 R2 -> R5 delay 3 plain 22 s0 | ordered 22 W s0
+18 R2 -> R5 delay 5 plain 22 s0 | ordered 22 W s0
+18 R2 -> R1 plain X
+22 R3 -> R1 plain X
+21 R2 -> R4 delay 5 plain 20 s0 | ordered 20 W s0
+18 R5 -> R2 plain X
+23 R0 -> R1 delay 2 plain 20 s0 | ordered 20 W s0
+23 R0 -> R1 delay 3 plain 20 s0 | ordered 20 W s0
+23 R0 -> R1 delay 5 plain 20 s0 | ordered 20 W s0
+24 R0 -> R1 plain X
+21 R4 -> R2 plain X
+16 R4 -> R3 delay 5 plain 22 s0 | ordered 59.5 X s100
+23 R0 -> R3 plain X
+24 R3 -> R0 plain X
+16 R4 -> R5 plain X
+23 R3 -> R0 delay 2 plain 20 s0 | ordered 20 W s0
+16 R3 -> R2 delay 2 plain 22 s0 | ordered 22 W s0
+23 R3 -> R0 delay 3 plain 20 s0 | ordered 20 W s0
+16 R3 -> R2 delay 3 plain 22 s0 | ordered 22 W s0
+16 R3 -> R2 delay 5 plain 22 s0 | ordered 22 W s0
+24 R1 -> R0 plain X
+23 R3 -> R0 delay 5 plain 20 s0 | ordered 20 W s0
+16 R0 -> R1 delay 2 plain 22 s0 | ordered 22 W s0
+16 R0 -> R1 delay 3 plain 22 s0 | ordered 22 W s0
+21 R3 -> R0 plain X
+16 R0 -> R1 delay 5 plain 22 s0 | ordered 22 W s0
+36 R1 -> R0 plain X
+23 R1 -> R4 plain X
+37 R3 -> R2 delay 2 plain 20 s0 | ordered 20 W s0
+16 R1 -> R2 plain X
+23 R1 -> R0 delay 2 plain 20 s0 | ordered 20 W s0
+36 R2 -> R1 plain X
+37 R3 -> R2 delay 3 plain 20 s0 | ordered 20 W s0
+16 R1 -> R0 delay 2 plain 22 s0 | ordered 22 W s0
+23 R1 -> R0 delay 3 plain 20 s0 | ordered 20 W s0
+16 R1 -> R0 delay 3 plain 22 s0 | ordered 22 W s0
+16 R1 -> R0 delay 5 plain 22 s0 | ordered 22 W s0
+23 R1 -> R0 delay 5 plain 20 s0 | ordered 20 W s0
+37 R3 -> R2 delay 5 plain 20 s0 | ordered 20 W s0
+36 R3 -> R2 plain X
+37 R3 -> R0 plain X
+23 R4 -> R1 delay 2 plain 20 s0 | ordered 20 W s0
+36 R4 -> R3 plain X
+23 R4 -> R1 delay 3 plain 20 s0 | ordered 20 W s0
+37 R3 -> R4 delay 2 plain 15 s0 | ordered 15 W s0
+23 R4 -> R1 delay 5 plain 20 s0 | ordered 20 W s0
+37 R3 -> R4 delay 3 plain 15 s0 | ordered 15 W s0
+36 R5 -> R6 delay 2 plain 29 s0 | ordered 29 W s0
+36 R5 -> R6 delay 3 plain 29 s0 | ordered 29 W s0
+37 R3 -> R4 delay 5 plain 15 s0 | ordered 15 W s0
+36 R5 -> R6 delay 5 plain 29 s0 | ordered 29 W s0
+37 R1 -> R2 plain X
+36 R5 -> R4 plain X
+39 R1 -> R0 plain X
+37 R4 -> R0 plain X
+36 R6 -> R5 plain X
+37 R4 -> R3 delay 2 plain 15 s0 | ordered 15 W s0
+37 R4 -> R3 delay 3 plain 15 s0 | ordered 15 W s0
+37 R4 -> R3 delay 5 plain 15 s0 | ordered 15 W s0
+37 R0 -> R2 delay 2 plain 17.5 s0 | ordered 17.5 W s0
+37 R0 -> R2 delay 3 plain 17.5 s0 | ordered 17.5 W s0
+39 R2 -> R1 plain X
+37 R0 -> R2 delay 5 plain 17.5 s0 | ordered 17.5 W s0
+37 R0 -> R4 delay 2 plain 15 s0 | ordered 15 W s0
+37 R0 -> R4 delay 3 plain 15 s0 | ordered 15 W s0
+6 R4 -> R3 delay 2 plain 29 s0 | ordered 29 W s0
+37 R0 -> R4 delay 5 plain 15 s0 | ordered 15 W s0
+37 R0 -> R3 delay 2 plain 15 s0 | ordered 15 W s0
+37 R0 -> R3 delay 3 plain 15 s0 | ordered 15 W s0
+39 R3 -> R2 plain X
+37 R0 -> R3 delay 5 plain 15 s0 | ordered 15 W s0
+6 R4 -> R3 delay 3 plain 29 s0 | ordered 29 W s0
+37 R2 -> R1 plain X
+6 R4 -> R3 delay 5 plain 29 s0 | ordered 29 W s0
+6 R4 -> R1 plain X
+6 R6 -> R4 plain X
+39 R4 -> R3 plain X
+6 R5 -> R0 delay 2 plain 29 s0 | ordered 29 W s0
+38 R1 -> R2 plain X
+6 R5 -> R0 delay 3 plain 29 s0 | ordered 29 W s0
+39 R5 -> R4 plain X
+38 R1 -> R0 delay 2 plain 43 s53 | ordered 43 W s53
+38 R1 -> R0 delay 3 plain 43 s53 | ordered 43 W s53
+39 R6 -> R7 plain X
+7 R3 -> R1 delay 2 plain 32 s0 | ordered 32 W s0
+38 R1 -> R0 delay 5 plain 43 s53 | ordered 43 W s53
+39 R6 -> R5 plain X
+38 R2 -> R5 delay 2 plain 31 s23 | ordered 31 W s23
+7 R3 -> R1 delay 3 plain 32 s0 | ordered 32 W s0
+38 R2 -> R5 delay 3 plain 31 s23 | ordered 31 W s23
+39 R7 -> R6 plain X
+6 R5 -> R0 delay 5 plain 29 s0 | ordered 59 X s100
+38 R2 -> R5 delay 5 plain 31 s23 | ordered 31 W s23
+6 R0 -> R1 plain X
+7 R3 -> R1 delay 5 plain 32 s0 | ordered 32 W s0
+38 R2 -> R4 delay 2 plain 44 s55 | ordered 44 W s55
+6 R0 -> R5 plain X
+38 R2 -> R4 delay 3 plain 44 s55 | ordered 44 W s55
+6 R1 -> R3 delay 2 plain 29 s0 | ordered 29 W s0
+7 R1 -> R0 delay 2 plain 32 s0 | ordered 32 W s0
+6 R1 -> R3 delay 3 plain 29 s0 | ordered 29 W s0
+6 R1 -> R3 delay 5 plain 29 s0 | ordered 29 W s0
+38 R2 -> R4 delay 5 plain 44 s55 | ordered 44 W s55
+6 R1 -> R6 delay 2 plain 29 s0 | ordered 29 W s0
+7 R1 -> R0 delay 3 plain 32 s0 | ordered 32 W s0
+6 R1 -> R6 delay 3 plain 29 s0 | ordered 29 W s0
+6 R1 -> R6 delay 5 plain 29 s0 | ordered 29 W s0
+6 R1 -> R4 plain X
+7 R1 -> R0 delay 5 plain 32 s0 | ordered 32 W s0
+6 R3 -> R1 plain X
+38 R2 -> R1 plain X
+38 R2 -> R3 delay 2 plain 43 s53 | ordered 43 W s53
+38 R2 -> R3 delay 3 plain 43 s53 | ordered 43 W s53
+38 R2 -> R3 delay 5 plain 43 s53 | ordered 43 W s53
+38 R5 -> R2 delay 2 plain 22 s0 | ordered 22 W s0
+38 R5 -> R2 delay 3 plain 22 s0 | ordered 22 W s0
+38 R5 -> R2 delay 5 plain 22 s0 | ordered 22 W s0
+7 R1 -> R3 plain X
+7 R4 -> R2 delay 2 plain 32 s0 | ordered 32 W s0
+7 R4 -> R2 delay 3 plain 32 s0 | ordered 32 W s0
+7 R4 -> R2 delay 5 plain 32 s0 | ordered 32 W s0
+7 R2 -> R0 delay 2 plain 32 s0 | ordered 32 W s0
+7 R2 -> R0 delay 3 plain 32 s0 | ordered 32 W s0
+7 R2 -> R0 delay 5 plain 32 s0 | ordered 32 W s0
+7 R2 -> R4 plain X
+7 R0 -> R5 plain X
+7 R0 -> R2 plain X
+7 R0 -> R1 plain X
+7 R5 -> R0 delay 2 plain 32 s0 | ordered 32 W s0
+7 R5 -> R0 delay 3 plain 32 s0 | ordered 32 W s0
+7 R5 -> R0 delay 5 plain 32 s0 | ordered 32 W s0
