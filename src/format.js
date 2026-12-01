@@ -15,7 +15,7 @@ export const PALETTE = [
 export const colorHex = i => i === -1 ? '#D9DEE8' : (PALETTE[i] || {hex: '#9AA3B5'}).hex;
 
 // Keys written as integers; every other number is a float and is written with a decimal point, like the game file.
-const INT_KEYS = new Set(['version', 'mode', 'tier', 'seed', 'type', 'gearTeeth', 'colorIndex', 'keyHolder', 'tutorialRing', 'gearWith', 'color', 'count']);
+const INT_KEYS = new Set(['version', 'mode', 'tier', 'seed', 'type', 'gearTeeth', 'colorIndex', 'keyHolder', 'tutorialRing', 'gearWith', 'color', 'count', 'theme']);
 
 const v3 = (x = 0, y = 0, z = 0) => ({x, y, z});
 const num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
@@ -25,7 +25,7 @@ function extra(o, known) { const e = {}; for (const k of Object.keys(o || {})) i
 
 const SHAPE_KEYS = ['id', 'type', 'radius', 'tubeRadius', 'gaps', 'flatRatio', 'legLength', 'arcDegrees', 'flexDepth', 'hook', 'points', 'gearTeeth', 'gearPhase'];
 const RING_KEYS = ['shape', 'position', 'eulerAngles', 'rotationAxis', 'pivot', 'startAngle', 'limitAngle', 'minAngle', 'maxAngle', 'snapStep', 'colorIndex', 'slide', 'slideAxis', 'locked', 'keyHolder', 'lockAngle', 'keyAngle', 'gearWith'];
-const LEVEL_KEYS = ['id', 'version', 'mode', 'liftDirection', 'tier', 'difficulty', 'seed', 'rings', 'tutorialRing', 'timeLimit', 'jars'];
+const LEVEL_KEYS = ['id', 'version', 'mode', 'liftDirection', 'tier', 'difficulty', 'seed', 'rings', 'tutorialRing', 'timeLimit', 'theme', 'jars'];
 
 // Default values for a new piece of each type (taken from the sample levels).
 export const SHAPE_DEFAULTS = {
@@ -66,6 +66,8 @@ export function normalize(lv) {
     id: typeof lv.id === 'string' ? lv.id : 'level_new', version: num(lv.version, 1), mode: num(lv.mode, 1), liftDirection: vec(lv.liftDirection, v3(0, 0, -1)),
     tier: num(lv.tier, 0), difficulty: num(lv.difficulty, 0.0), seed: num(lv.seed, 1), rings: Array.isArray(lv.rings) ? lv.rings.map(normalizeRing) : [],
     tutorialRing: num(lv.tutorialRing, -1), timeLimit: num(lv.timeLimit, 0),
+    // Visual theme of the level (designer, 2026-12-01): 1, 2 or 3. 1-10 theme 1, 11-20 theme 2, 21-30 theme 3, 31-40 mixed.
+    theme: Math.min(3, Math.max(1, Math.trunc(num(lv.theme, 1)))),
     // Color jars (GDD 1.2, 2026-11-30): the jar queue in the order the jars come up, {color, count} each (count = pieces of
     // that color it takes). Empty = no jar rule. An older file's bare colorIndex is a jar of 1.
     jars: Array.isArray(lv.jars) ? lv.jars.map(j => typeof j === 'number' ? {color: j, count: 1} : j && typeof j === 'object' ? {color: Math.trunc(num(j.color, 0)), count: Math.max(1, Math.trunc(num(j.count, 1)))} : null).filter(Boolean) : [], ...extra(lv, LEVEL_KEYS)
