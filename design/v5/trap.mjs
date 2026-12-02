@@ -8,11 +8,11 @@ b.arm(X, Y).arm(W, Y);
 const lv = b.build({id: 't', tier: 0, seed: 1});
 // 4 decoy jars first so red is not on screen
 lv.jars = [{color: C.blue, count: 1}, {color: C.yellow, count: 1}, {color: C.green, count: 1}, {color: C.pink, count: 1}, {color: C.red, count: 1}];
-for (const fz of [false, true]) {
-  JAR_RULE.freeze = fz;
+for (const fz of [false, true]) { JAR_RULE.solidWait = fz;
+  
   const g = newGame(JSON.parse(JSON.stringify(lv)));
   turnRing(g, Y, -45); // gap to X
   const a = g.alive.slice(), p = g.parked.slice();
   const before = g.turn[Y]; turnRing(g, Y, 90); // on towards W
-  console.log({fz, aliveAfter1: a, parked: p, Yturned: g.turn[Y] - before, canX: canTurn(g, X), alive: g.alive});
+  const tx = g.turn[X]; turnRing(g, X, 60); turnRing(g, X, -120); console.log({fz, Xmoved: g.turn[X]-tx, aliveAfter1: a, parked: p, Yturned: g.turn[Y] - before, canX: canTurn(g, X), alive: g.alive});
 }
