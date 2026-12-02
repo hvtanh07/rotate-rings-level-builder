@@ -24,10 +24,6 @@ describe('built-in levels (the 40 designed levels)', () => {
       expect(have, lv.id).toEqual(need);
     }
   });
-  it('themes: 1-10 theme 1, 11-20 theme 2, 21-30 theme 3, 31-40 a mix of all three', () => {
-    LV.forEach((lv, k) => { if (k < 30) expect(lv.theme, lv.id).toBe(Math.floor(k / 10) + 1); else expect([1, 2, 3]).toContain(lv.theme); });
-    expect(new Set(LV.slice(30).map(lv => lv.theme)).size).toBe(3);
-  });
   it('the stored bot line wins every level (with its jars)', () => {
     for (const lv of LV) {
       const g = newGame(JSON.parse(JSON.stringify(lv)));

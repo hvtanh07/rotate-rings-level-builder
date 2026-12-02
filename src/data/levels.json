@@ -190,7 +190,6 @@
             ],
             "tutorialRing": 1,
             "timeLimit": 60,
-            "theme": 1,
             "jars": [
                 {
                     "color": 1,
@@ -616,7 +615,6 @@
             ],
             "tutorialRing": 3,
             "timeLimit": 70,
-            "theme": 1,
             "jars": [
                 {
                     "color": 3,
@@ -1389,7 +1387,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 85,
-            "theme": 1,
             "jars": [
                 {
                     "color": 3,
@@ -2174,7 +2171,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 90,
-            "theme": 1,
             "jars": [
                 {
                     "color": 3,
@@ -3063,7 +3059,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 95,
-            "theme": 1,
             "jars": [
                 {
                     "color": 6,
@@ -3848,7 +3843,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 105,
-            "theme": 1,
             "jars": [
                 {
                     "color": 4,
@@ -4933,7 +4927,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 110,
-            "theme": 1,
             "jars": [
                 {
                     "color": 2,
@@ -6015,7 +6008,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 140,
-            "theme": 1,
             "jars": [
                 {
                     "color": 4,
@@ -7334,7 +7326,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 130,
-            "theme": 1,
             "jars": [
                 {
                     "color": 0,
@@ -8946,7 +8937,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 155,
-            "theme": 1,
             "jars": [
                 {
                     "color": 6,
@@ -9884,7 +9874,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 150,
-            "theme": 2,
             "jars": [
                 {
                     "color": 7,
@@ -10442,7 +10431,6 @@
             ],
             "tutorialRing": 2,
             "timeLimit": 105,
-            "theme": 2,
             "jars": [
                 {
                     "color": 1,
@@ -10920,7 +10908,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 120,
-            "theme": 2,
             "jars": [
                 {
                     "color": 5,
@@ -11507,7 +11494,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 70,
-            "theme": 2,
             "jars": [
                 {
                     "color": 2,
@@ -12902,7 +12888,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 155,
-            "theme": 2,
             "jars": [
                 {
                     "color": 2,
@@ -13686,7 +13671,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 90,
-            "theme": 2,
             "jars": [
                 {
                     "color": 1,
@@ -14015,7 +13999,6 @@
             ],
             "tutorialRing": 0,
             "timeLimit": 65,
-            "theme": 2,
             "jars": [
                 {
                     "color": 3,
@@ -14788,7 +14771,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 90,
-            "theme": 2,
             "jars": [
                 {
                     "color": 2,
@@ -15347,7 +15329,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 85,
-            "theme": 2,
             "jars": [
                 {
                     "color": 3,
@@ -16575,7 +16556,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 170,
-            "theme": 2,
             "jars": [
                 {
                     "color": 5,
@@ -17450,7 +17430,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 85,
-            "theme": 3,
             "jars": [
                 {
                     "color": 6,
@@ -17954,7 +17933,6 @@
             ],
             "tutorialRing": 0,
             "timeLimit": 65,
-            "theme": 3,
             "jars": [
                 {
                     "color": 5,
@@ -18630,7 +18608,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 85,
-            "theme": 3,
             "jars": [
                 {
                     "color": 3,
@@ -19130,7 +19107,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 75,
-            "theme": 3,
             "jars": [
                 {
                     "color": 6,
@@ -20239,7 +20215,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 170,
-            "theme": 3,
             "jars": [
                 {
                     "color": 4,
@@ -21027,7 +21002,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 105,
-            "theme": 3,
             "jars": [
                 {
                     "color": 6,
@@ -21843,7 +21817,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 85,
-            "theme": 3,
             "jars": [
                 {
                     "color": 5,
@@ -22758,7 +22731,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 130,
-            "theme": 3,
             "jars": [
                 {
                     "color": 7,
@@ -23601,7 +23573,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 95,
-            "theme": 3,
             "jars": [
                 {
                     "color": 6,
@@ -25535,7 +25506,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 190,
-            "theme": 3,
             "jars": [
                 {
                     "color": 3,
@@ -26352,7 +26322,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 105,
-            "theme": 1,
             "jars": [
                 {
                     "color": 4,
@@ -26893,7 +26862,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 65,
-            "theme": 2,
             "jars": [
                 {
                     "color": 5,
@@ -27434,7 +27402,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 70,
-            "theme": 3,
             "jars": [
                 {
                     "color": 2,
@@ -28164,7 +28131,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 120,
-            "theme": 2,
             "jars": [
                 {
                     "color": 7,
@@ -29900,7 +29866,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 200,
-            "theme": 1,
             "jars": [
                 {
                     "color": 6,
@@ -30705,7 +30670,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 105,
-            "theme": 3,
             "jars": [
                 {
                     "color": 2,
@@ -31327,7 +31291,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 75,
-            "theme": 1,
             "jars": [
                 {
                     "color": 1,
@@ -32234,7 +32197,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 130,
-            "theme": 3,
             "jars": [
                 {
                     "color": 2,
@@ -33190,7 +33152,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 110,
-            "theme": 2,
             "jars": [
                 {
                     "color": 0,
@@ -34772,7 +34733,6 @@
             ],
             "tutorialRing": -1,
             "timeLimit": 220,
-            "theme": 3,
             "jars": [
                 {
                     "color": 6,

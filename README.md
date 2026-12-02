@@ -57,7 +57,8 @@ The tool reads and writes the same keys, in the same order, as the game's `level
 | `colorIndex` | 0 Red, 1 Blue, 2 Green, 3 Yellow, 4 Pink, 5 Orange, 6 Purple, 7 Cyan (the GDD's 8 colors). A connector has the color of its ring. |
 | `tutorialRing` | Ring with the hand pointer, `-1` for none. |
 | `timeLimit` | Seconds to finish the level, counted from the first ring move; `0` = no timer. At 0 the level is lost; Revive adds 30 s. (New, 2026-11-26.) |
-| `theme` | Visual theme of the level: `1`, `2` or `3`. Levels 1–10 use theme 1, 11–20 theme 2, 21–30 theme 3, 31–40 switch between all three. (New, 2026-12-01.) |
+
+Themes are not set per level: the game unlocks them by level (theme 1 at the start, theme 2 at level 11, theme 3 at level 21; GDD remote config `theme_unlock_levels`). The `theme` field of 2026-12-01 is gone.
 | `tier`, `difficulty`, `seed`, `mode`, `liftDirection`, `version` | Kept and editable; the tool does not use them. |
 | `startAngle`, `limitAngle`, `minAngle`, `maxAngle`, `slide`, `slideAxis`, `pivot`, `rotationAxis`, `flatRatio`, `arcDegrees`, `flexDepth` | Kept and editable. The play test uses `limitAngle`/`minAngle`/`maxAngle`; the rest are the same in every sample level. |
 

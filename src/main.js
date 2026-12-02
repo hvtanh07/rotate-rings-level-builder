@@ -567,7 +567,7 @@ function paneLevel(lv) {
     ${fld('Id <code>id</code>', 'L.id', lv.id, '', 'full')}
     ${nfld('Tier <code>tier</code>', 'L.tier', lv.tier, 1)}${nfld('Difficulty <code>difficulty</code>', 'L.difficulty', lv.difficulty, 'any')}
     ${nfld('Seed <code>seed</code>', 'L.seed', lv.seed, 1)}${nfld('Mode <code>mode</code>', 'L.mode', lv.mode, 1)}
-    ${nfld('Time limit <code>timeLimit</code> (s, 0 = none)', 'L.timeLimit', lv.timeLimit, 5)}${nfld('Theme <code>theme</code> (1-3)', 'L.theme', lv.theme, 1)}<label class="fld"><span>Suggested from difficulty</span><button class="btn" type="button" data-act="suggestTime">Use ${suggestTime(+lv.difficulty)} s</button></label>
+    ${nfld('Time limit <code>timeLimit</code> (s, 0 = none)', 'L.timeLimit', lv.timeLimit, 5)}<label class="fld"><span>Suggested from difficulty</span><button class="btn" type="button" data-act="suggestTime">Use ${suggestTime(+lv.difficulty)} s</button></label>
     ${fld('Color jars <code>jars</code> (queue order; colorIndex, or colorIndex x count, e.g. 1, 5x2; empty = no jar rule)', 'L.jars', lv.jars.map(j => j.count > 1 ? `${j.color}x${j.count}` : j.color).join(', '), 'data-jars="1"', 'full')}<label class="fld"><span>${jarNote(lv)}</span><button class="btn" type="button" data-act="jarOrder">Jars from bot order</button></label><label class="fld"><span>Jar size up to</span><select id="jarCap">${[1, 2, 3].map(n => `<option${n === jarCap ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="fld full"><span>Tutorial ring <code>tutorialRing</code> (hand pointer on this ring)</span><select data-k="L.tutorialRing"><option value="-1">None (-1)</option>${rings}</select></label>
     </div>
