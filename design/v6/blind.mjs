@@ -3,7 +3,7 @@
 import {moves} from '../lib.mjs';
 import {newGame, won} from '../../src/engine.js';
 export function blind(lv, cap = 60) {
-  let g = newGame(JSON.parse(JSON.stringify(lv))), n = 0; const seen = new Set();
+  let g = newGame(JSON.parse(JSON.stringify(lv))), n = 0; const seen = new Set(), line = [];
   const on = x => x.locks.filter(L => L.on).length;
   while (!won(g) && n < cap) {
     const l0 = on(g), a0 = g.alive.filter(Boolean).length;
@@ -11,7 +11,7 @@ export function blind(lv, cap = 60) {
     if (!ms.length) break;
     const rank = m => (on(m.g) < l0 || m.g.alive.filter(Boolean).length < a0 ? 0 : 1000) + Math.abs(m.delta);
     ms.sort((a, b) => rank(a) - rank(b));
-    g = ms[0].g; seen.add(JSON.stringify(g.turn) + g.alive.join('')); n++;
+    line.push({ring: ms[0].ring, delta: ms[0].delta}); g = ms[0].g; seen.add(JSON.stringify(g.turn) + g.alive.join('')); n++;
   }
-  return {won: won(g), moves: n};
+  return {won: won(g), moves: n, line};
 }
