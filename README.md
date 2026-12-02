@@ -3,7 +3,7 @@
 A level builder for Rotate Rings, built on the rules in the [Rotate Rings GDD](https://hvtanh07.github.io/gdd-rotate-rings/) and on the game's own level file. The 40 designed levels (level_001 – level_040, the same as the Level Config sheet) are built in. The 60 sample levels from the first game file are kept in `src/data/levels_sample60.json` (Import it to look at them).
 
 **Tool:** https://hvtanh07.github.io/rotate-rings-level-builder/
-**Level sheet:** [Rotate Rings › Level Config](https://docs.google.com/spreadsheets/d/1nyJ1k3zGlLKoiFaT5fMqq8r27lMgC8l7iSyxq2gokow/edit) (columns `Id`, `Level`: one level JSON per cell)
+**Level sheet:** [Rotate Rings › Level Config](https://docs.google.com/spreadsheets/d/1JkvObkUz65-MonXkg0J-Srfg8_PUVbfzddXAxArrdeE/edit) (headers on row 2: `Level`, `Độ khó / Tier`, `Level Config (JSON)`, `Ghi chú`)
 
 ## Run it
 
