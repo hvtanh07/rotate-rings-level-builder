@@ -44,7 +44,8 @@ export function variant(v) {
   return {v, kind, where, lv, hub, trap};
 }
 const res = [];
-for (let v = 0; v < +(process.argv[4] || 4); v++) {
+const V0 = +(process.env.VSTART || 0);
+for (let v = V0; v < V0 + +(process.argv[4] || 4); v++) {
   const r = variant(v);
   if (r.bad) { console.error(n, 'v', v, 'bad', r.bad); continue; }
   const line = searchSolve(r.lv, 'block', 40000);
@@ -53,4 +54,4 @@ for (let v = 0; v < +(process.argv[4] || 4); v++) {
   res.push({...r, min: t.minMoves, blind: b.won ? b.moves : 'lose', stuck: t.stuckRate, d: score(t)});
   console.error(n, 'v', v, r.kind, r.where, 'min', t.minMoves, 'blind', b.won ? b.moves : 'lose', 'stuck', t.stuckRate, 'd', score(t));
 }
-fs.writeFileSync(new URL(`./out/m${n}.json`, import.meta.url), JSON.stringify({n, res}));
+fs.writeFileSync(new URL(`./out/m${n}${V0 ? "_" + V0 : ""}.json`, import.meta.url), JSON.stringify({n, res}));
