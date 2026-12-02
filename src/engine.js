@@ -13,6 +13,8 @@ const newJar = j => (j = jarOf(j), {c: j.color, need: Math.max(1, j.count || 1),
 // Pieces that go into a jar: rings and Straight Bars with a color (colorIndex -1 = empty: it clears as before). Pins have no color.
 export const jarPiece = r => (isRing(r) || r.shape.type === TYPE.BAR) && r.colorIndex >= 0;
 export const slotKey = s => s ? s.c + '/' + s.have + '/' + s.need : '-';
+// JAR_RULE.freeze (prototype 2026-12-02): a freed piece waiting for its jar cannot move until its jar comes
+export const JAR_RULE = {freeze: false, tray: 0, solidWait: true}; // tray > 0: more than this many pieces waiting = lose (prototype)
 export const JAR_SLOTS = 4; // jars on screen at once (GDD 1.2; a 5th slot behind an ad is not part of the level)
 const STEP = 2; // degrees per sweep step; smaller than the narrowest gap in the sample levels (12°)
 
@@ -65,6 +67,8 @@ export function gearGroup(g, i) {
 // Can ring i be turned now? {ok, why, by}
 export function canTurn(g, i) {
   const r = g.lv.rings[i];
+  if (JAR_RULE.tray && g.jars && g.parked.length > JAR_RULE.tray) return {ok: false, why: 'tray full'};
+  if (JAR_RULE.freeze && g.jars && g.parked.includes(i)) return {ok: false, why: 'waiting'};
   if (r && r.shape.type === TYPE.BAR && g.alive[i]) {
     if (!barAxis(g, i)) return {ok: false, why: 'no pin'};
     const h = g.locks.find(L => L.on && L.kind === 'arm' && L.ring === i);
@@ -279,6 +283,13 @@ function candidates(g, m) {
   });
   return (cache[m] = out);
 }
+// JAR_RULE.solidWait: the let-go hook of a ring that waits for its jar stays solid in the gap it slid into,
+// so neither that ring nor the ring it hung on can turn it through the tube (prototype 2026-12-02)
+function waitingHook(g, m, o) {
+  if (!JAR_RULE.solidWait || !g.jars) return false;
+  const cm = carrierOf(g, m);
+  return cm !== undefined && g.parked.includes(cm) && !g.locks.some(L => L.on && L.piece === m && L.ring === o);
+}
 function bumpOf(g, moving, turn0, turn1) {
   const R = g.lv.rings;
   // a ring's tube cannot turn into a bar: a bar that runs into a ring keeps it from turning past the bar (designer, 2026-11-26)
@@ -301,7 +312,7 @@ function bumpOf(g, moving, turn0, turn1) {
     const cm = carrierOf(g, m), carried = cm !== undefined && moving.has(cm);
     let A0 = null, A1 = null;
     for (const o of carried ? R.keys() : moving) {
-      if (o === cm || !g.alive[o] || !isRing(R[o]) || lk.has(m + ':' + o)) continue;
+      if (o === cm || !g.alive[o] || !isRing(R[o]) || (lk.has(m + ':' + o) && !waitingHook(g, m, o))) continue;
       if (!carried && !moving.has(o)) continue;
       if (!A0) { A0 = shapeAt(g, m, turn0); A1 = shapeAt(g, m, turn1); }
       let d1 = 0, d0 = 0;

@@ -1,0 +1,10 @@
+import {Lv, C, pol} from '../lib.mjs';
+import {pressure} from './ev.mjs';
+const S = 0.35, D = (a, b) => a + b + S;
+const nb = (b, i, ang, o = {}) => { const [x, y] = pol(D(b.R[i].r, o.r || 1), ang, {x: b.R[i].x, y: b.R[i].y}); return b.ring(x, y, o); };
+const gap = +(process.argv[2] || 350);
+const b = new Lv(), Y = b.ring(0, 0, {c: C.yellow, gap});
+const P = [[30, C.blue], [102, C.green], [174, C.pink], [246, C.orange], [318, C.red]].map(([a, c]) => { const k = nb(b, Y, a, {r: .75, c, gap: a}); b.arm(k, Y); return k; });
+const lv = b.build({id: 't', tier: 0, seed: 1});
+lv.jars = [C.blue, C.green, C.pink, C.orange, C.red, C.yellow].map(c => ({color: c, count: 1}));
+console.log(JSON.stringify(pressure(lv), null, 0));
