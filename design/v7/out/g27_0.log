@@ -1,0 +1,12 @@
+27 v 0 tree3/aboveR min 4 blind 6 stuck 0.05 d 34
+27 v 1 crown2/belowR min 3 blind 4 stuck 0.1 d 31.5
+27 v 2 bad []
+27 v 3 tree3/above min 4 blind 6 stuck 0.05 d 34
+27 v 4 chain5/below min 7 blind 8 stuck 0.025 d 44.5
+27 v 5 bad []
+27 v 6 bad []
+27 v 7 crown3/belowR min 3 blind 6 stuck 0.05 d 31.5
+27 v 8 bad []
+27 v 9 flower4/aboveL min 4 blind 7 stuck 0.025 d 35
+27 v 10 bad []
+27 v 11 flower2/aboveR min 3 blind 5 stuck 0.075 d 30.5

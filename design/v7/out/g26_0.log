@@ -1,0 +1,12 @@
+26 v 0 chain3/above min 6 blind lose stuck 0.225 d 46
+26 v 1 flower3/below min 5 blind lose stuck 0.275 d 45.5
+26 v 2 tree2/below min 4 blind lose stuck 0.25 d 40
+26 v 3 chain3/above no win
+26 v 4 chain2/belowR min 6 blind lose stuck 0.225 d 44
+26 v 5 twin4/above no win
+26 v 6 inline5/in min 7 blind 9 stuck 0.5 d 51.5
+26 v 7 crown2/below min 4 blind lose stuck 0.3 d 42
+26 v 8 tree5/above min 7 blind lose stuck 0.35 d 57.5
+26 v 9 tree5/below no win
+26 v 10 inline5/in min 7 blind 9 stuck 0.5 d 51.5
+26 v 11 inline2/in min 4 blind lose stuck 0.725 d 53

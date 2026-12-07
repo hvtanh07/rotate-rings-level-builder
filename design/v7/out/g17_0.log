@@ -1,0 +1,12 @@
+17 v 0 chain3/below min 6 blind 6 stuck 0 d 31
+17 v 1 chain4/belowL min 7 blind 11 stuck 0 d 35.5
+17 v 2 bad [ 'aboveR 9.5x19.1', 'below 7.3x19.1', 'belowR 9.5x19.1' ]
+17 v 3 chain3/below min 6 blind 6 stuck 0 d 31
+17 v 4 flower3/above min 6 blind 14 stuck 0 d 31
+17 v 5 tree5/below min 8 blind 17 stuck 0.025 d 41
+17 v 6 crown2/above min 4 blind 4 stuck 0 d 24
+17 v 7 crown2/aboveR min 4 blind 4 stuck 0 d 24
+17 v 8 crown2/aboveL min 3 blind 5 stuck 0 d 21.5
+17 v 9 flower2/aboveL min 5 blind 5 stuck 0 d 26.5
+17 v 10 tree2/below min 5 blind 5 stuck 0 d 26.5
+17 v 11 twin5/below min 8 blind lose stuck 0.125 d 45

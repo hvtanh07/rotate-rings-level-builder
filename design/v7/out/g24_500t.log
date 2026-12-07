@@ -1,0 +1,30 @@
+24 v 500 bad [
+  'belowL+belowR 14.6x13.9',
+  'aboveL+aboveR 14.6x13.9',
+  'left+below 14.8x14.0'
+]
+24 v 501 flower2/aboveL+chain2/aboveR min 10 blind 10 stuck 0 d 49
+24 v 502 bad [
+  'left+right 23.7x7.3',
+  'below+above 9.0x21.1',
+  'left+below 18.2x12.4'
+]
+24 v 503 bad []
+24 v 504 bad [
+  'left+below 18.2x14.0',
+  'below+above 9.0x22.6',
+  'aboveL+aboveR 13.1x15.7'
+]
+24 v 505 bad [
+  'belowL+aboveR 14.2x20.1',
+  'belowL+belowR 14.2x13.9',
+  'aboveL+aboveR 14.2x13.9'
+]
+24 v 506 bad [
+  'left+right 22.2x7.2',
+  'right+above 15.1x13.6',
+  'belowL+aboveR 12.2x19.5'
+]
+24 v 507 bad []
+24 v 508 tree2/belowL+flower2/belowR min 10 blind lose stuck 0 d 49
+24 v 509 tree2/aboveL+flower2/aboveR min 10 blind 10 stuck 0 d 49

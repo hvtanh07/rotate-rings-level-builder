@@ -1,0 +1,19 @@
+nowin {"g":{}}
+nowin {"g":{"0":185,"1":220,"2":170,"3":145,"4":335,"5":180,"6":330}}
+file:///home/user/rotate-rings-level-builder/src/engine.js:172
+function tubeOverlap(pts, tb, q, turn) {
+                    ^
+
+RangeError: Maximum call stack size exceeded
+    at tubeOverlap (file:///home/user/rotate-rings-level-builder/src/engine.js:172:21)
+    at bumpOf (file:///home/user/rotate-rings-level-builder/src/engine.js:320:15)
+    at turnRing (file:///home/user/rotate-rings-level-builder/src/engine.js:99:18)
+    at file:///home/user/rotate-rings-level-builder/src/engine.js:493:9
+    at Array.forEach (<anonymous>)
+    at eventMoves (file:///home/user/rotate-rings-level-builder/src/engine.js:485:14)
+    at ordered (file:///home/user/rotate-rings-level-builder/src/engine.js:506:22)
+    at dfs (file:///home/user/rotate-rings-level-builder/src/engine.js:514:23)
+    at dfs (file:///home/user/rotate-rings-level-builder/src/engine.js:514:45)
+    at dfs (file:///home/user/rotate-rings-level-builder/src/engine.js:514:45)
+
+Node.js v22.23.5

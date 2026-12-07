@@ -1,0 +1,12 @@
+24 v 0 flower5/belowR min 9 blind 9 stuck 0 d 44.5
+24 v 1 flower2/aboveR min 7 blind 7 stuck 0 d 33.5
+24 v 2 flower4/belowR min 4 blind 9 stuck 0 d 30
+24 v 3 flower4/belowR min 9 blind 22 stuck 0.05 d 44.5
+24 v 4 crown4/below min 8 blind 12 stuck 0 d 40
+24 v 5 chain2/belowR min 7 blind 7 stuck 0 d 33.5
+24 v 6 crown3/belowR min 7 blind 7 stuck 0 d 35.5
+24 v 7 twin4/aboveL min 9 blind 9 stuck 0 d 42.5
+24 v 8 bad [ 'aboveL 9.6x18.6', 'left 21.2x6.5', 'right 21.2x6.5' ]
+24 v 9 twin2/belowR min 5 blind 7 stuck 0 d 28.5
+24 v 10 bad []
+24 v 11 bad []

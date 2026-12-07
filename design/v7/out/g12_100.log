@@ -1,0 +1,28 @@
+12 v 100 bad [
+  'left+right 23.7x6.5',
+  'right+above 16.6x12.6',
+  'belowL+belowR 13.1x12.6'
+]
+12 v 101 bad []
+12 v 102 bad [
+  'left+below 17.0x16.9',
+  'right+above 17.0x15.8',
+  'belowL+belowR 14.3x15.1'
+]
+12 v 103 bad [
+  'left+below 16.7x11.9',
+  'right+above 16.7x11.5',
+  'belowL+belowR 13.1x12.5'
+]
+12 v 104 bad []
+12 v 105 bad [
+  'belowL+belowR 13.5x12.6',
+  'right+above 16.5x13.4',
+  'below+above 9.7x19.3'
+]
+12 v 106 bad [
+  'belowL+aboveR 14.2x21.3',
+  'left+right 25.6x7.1',
+  'right+above 17.4x15.0'
+]
+12 v 107 tree2/aboveL+flower3/aboveR min 6 blind 13 stuck 0.3 d 51

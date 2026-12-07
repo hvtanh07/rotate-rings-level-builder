@@ -1,0 +1,12 @@
+34 v 0 tree3/below min 7 blind 23 stuck 0.025 d 38.5
+34 v 1 twin2/belowR min 6 blind 7 stuck 0 d 33
+34 v 2 twin5/belowR min 10 blind lose stuck 0 d 49
+34 v 3 tree3/below min 7 blind 8 stuck 0 d 37.5
+34 v 4 crown2/above min 5 blind 7 stuck 0 d 30.5
+34 v 5 crown3/below min 4 blind 7 stuck 0 d 30
+34 v 6 crown3/below min 5 blind 18 stuck 0 d 32.5
+34 v 7 inline3/in min 4 blind lose stuck 0.4 d 38
+34 v 8 twin4/below min 9 blind 20 stuck 0.05 d 46.5
+34 v 9 twin5/belowL min 8 blind 10 stuck 0.025 d 45
+34 v 10 twin2/aboveL min 6 blind 7 stuck 0 d 33
+34 v 11 tree3/aboveR min 6 blind 10 stuck 0 d 35

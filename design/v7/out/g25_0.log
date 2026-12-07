@@ -1,0 +1,12 @@
+25 v 0 bad [ 'right 19.3x11.0', 'belowR 13.3x17.6', 'left 19.3x11.0' ]
+25 v 1 bad []
+25 v 2 bad [ 'left 20.0x11.0', 'aboveL 12.8x18.2', 'belowL 12.8x18.2' ]
+25 v 3 bad [ 'left 19.7x11.0', 'belowL 12.8x18.0', 'above 12.8x18.0' ]
+25 v 4 bad [ 'below 12.8x18.6', 'left 20.3x11.0', 'aboveL 13.0x18.6' ]
+25 v 5 bad [ 'above 12.8x18.5', 'right 20.2x11.0', 'aboveL 13.2x18.5' ]
+25 v 6 crown2/aboveL min 7 blind 7 stuck 0.675 d 70.5
+25 v 7 bad [ 'below 12.8x23.5', 'aboveR 14.0x23.5', 'above 12.8x23.5' ]
+25 v 8 bad [ 'above 12.8x18.1', 'below 12.8x18.1', 'belowL 13.0x18.1' ]
+25 v 9 bad [ 'below 12.8x17.9', 'above 12.8x17.9', 'aboveR 13.6x17.9' ]
+25 v 10 bad []
+25 v 11 bad [ 'above 12.8x17.6', 'left 19.3x11.0', 'right 19.3x11.0' ]

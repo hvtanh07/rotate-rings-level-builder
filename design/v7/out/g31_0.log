@@ -1,0 +1,12 @@
+31 v 0 tree3/below min 10 blind 10 stuck 0.1 d 53
+31 v 1 inline2/in min 7 blind 7 stuck 0 d 33.5
+31 v 2 inline2/in min 7 blind 7 stuck 0 d 33.5
+31 v 3 flower2/belowL min 9 blind 9 stuck 0.025 d 45.5
+31 v 4 inline2/in min 7 blind 7 stuck 0 d 33.5
+31 v 5 inline2/in min 7 blind 7 stuck 0 d 33.5
+31 v 6 flower2/above min 9 blind 9 stuck 0 d 44.5
+31 v 7 tree2/aboveL min 9 blind 9 stuck 0.025 d 45.5
+31 v 8 inline2/in min 7 blind 7 stuck 0 d 33.5
+31 v 9 flower4/above min 11 blind 11 stuck 0.05 d 55.5
+31 v 10 flower3/belowR min 10 blind 10 stuck 0.025 d 50
+31 v 11 inline2/in min 7 blind 7 stuck 0 d 33.5

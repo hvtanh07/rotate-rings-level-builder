@@ -1,0 +1,12 @@
+23 v 0 bad []
+23 v 1 bad []
+23 v 2 twin3/above min 8 blind 8 stuck 0 d 40
+23 v 3 crown3/below min 7 blind 7 stuck 0 d 37.5
+23 v 4 crown2/below min 6 blind 6 stuck 0 d 33
+23 v 5 tree4/above min 9 blind 9 stuck 0 d 44.5
+23 v 6 tree4/below min 9 blind lose stuck 0.05 d 46.5
+23 v 7 twin5/above min 6 blind 10 stuck 0 d 39
+23 v 8 tree5/above min 10 blind 12 stuck 0 d 49
+23 v 9 bad []
+23 v 10 crown3/belowL min 7 blind 7 stuck 0 d 37.5
+23 v 11 bad [ 'belowL 14.0x17.3', 'left 18.4x9.2', 'right 18.4x9.2' ]

@@ -1,0 +1,12 @@
+13 v 0 bad []
+13 v 1 tree3/aboveR min 5 blind 12 stuck 0.55 d 50.5
+13 v 2 flower5/below min 4 blind 9 stuck 0.475 d 49
+13 v 3 twin5/aboveR min 4 blind 8 stuck 0.3 d 42
+13 v 4 tree3/belowR min 5 blind 10 stuck 0.55 d 50.5
+13 v 5 twin3/belowR min 5 blind 6 stuck 0.625 d 53.5
+13 v 6 bad [ 'left 21.1x7.5', 'above 8.6x18.0', 'aboveL 12.0x18.0' ]
+13 v 7 tree5/below min 7 blind 12 stuck 0.45 d 55.5
+13 v 8 tree4/above min 7 blind lose stuck 0.325 d 48.5
+13 v 9 bad [ 'right 21.6x5.5', 'belowL 9.3x18.5', 'left 21.6x5.5' ]
+13 v 10 chain3/below min 5 blind lose stuck 0.6 d 52.5
+13 v 11 chain4/belowR min 6 blind 11 stuck 0.55 d 55

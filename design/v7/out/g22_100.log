@@ -1,0 +1,28 @@
+22 v 100 twin4/aboveL+flower2/aboveR min 10 blind 10 stuck 0.05 d 55
+22 v 101 bad [
+  'left+below 15.6x13.0',
+  'belowL+aboveR 15.4x20.3',
+  'belowL+belowR 15.4x13.1'
+]
+22 v 102 bad [
+  'belowL+aboveR 12.1x19.7',
+  'right+above 15.1x12.9',
+  'belowL+belowR 12.1x12.9'
+]
+22 v 103 bad [
+  'left+right 21.1x7.4',
+  'belowL+aboveR 13.3x18.9',
+  'right+above 14.2x12.6'
+]
+22 v 104 bad [
+  'belowL+belowR 12.7x12.8',
+  'aboveL+aboveR 12.7x12.8',
+  'below+above 7.8x19.1'
+]
+22 v 105 bad [
+  'aboveL+aboveR 12.1x14.8',
+  'right+above 13.7x13.7',
+  'belowL+belowR 12.1x14.8'
+]
+22 v 106 bad []
+22 v 107 bad []

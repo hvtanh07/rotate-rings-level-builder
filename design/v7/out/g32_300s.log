@@ -1,0 +1,14 @@
+32 v 300 tree1/belowL+chain1/belowR min 3 blind 5 stuck 0 d 27.5
+32 v 301 flower1/aboveL+tree2/aboveR min 3 blind 6 stuck 0 d 29.5
+32 v 302 flower1/belowL+chain1/belowR min 3 blind 5 stuck 0 d 27.5
+32 v 303 flower2/belowL+tree2/belowR min 3 blind 7 stuck 0 d 31.5
+32 v 304 bad [
+  'left+right 18.2x7.9',
+  'belowL+aboveR 12.9x18.0',
+  'aboveL+aboveR 12.9x13.2'
+]
+32 v 305 bad []
+32 v 306 tree1/aboveL+chain1/aboveR min 3 blind 5 stuck 0 d 27.5
+32 v 307 flower1/aboveL+tree2/aboveR min 3 blind 6 stuck 0 d 29.5
+32 v 308 flower2/belowL+tree2/belowR min 3 blind 7 stuck 0.025 d 32.5
+32 v 309 chain2/aboveL+tree2/aboveR min 5 blind 7 stuck 0 d 36.5

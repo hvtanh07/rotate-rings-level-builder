@@ -1,0 +1,24 @@
+17 v 100 chain3/aboveL+tree2/aboveR min 9 blind 57 stuck 0.05 d 48.5
+17 v 101 bad []
+17 v 102 twin2/aboveL+flower2/aboveR min 8 blind 8 stuck 0 d 42
+17 v 103 bad [
+  'below+above 7.4x19.1',
+  'left+below 13.9x13.5',
+  'belowL+belowR 13.8x12.6'
+]
+17 v 104 bad [
+  'left+right 21.1x6.9',
+  'below+above 7.7x19.6',
+  'right+above 14.2x12.7'
+]
+17 v 105 chain2/aboveL+crown2/aboveR min 5 blind 8 stuck 0.05 d 36.5
+17 v 106 bad [
+  'left+right 24.0x6.7',
+  'belowL+belowR 12.2x16.1',
+  'aboveL+aboveR 12.2x16.1'
+]
+17 v 107 bad [
+  'below+above 8.4x20.7',
+  'left+right 21.7x8.4',
+  'left+below 14.9x13.8'
+]

@@ -1,0 +1,12 @@
+20 v 100 bad [
+  'left+below 20.1x15.6',
+  'left+right 27.5x8.9',
+  'below+above 12.8x23.0'
+]
+20 v 101 inline2/in min 8 blind lose stuck 0.475 d 61
+20 v 102 inline2/in min 8 blind lose stuck 0.475 d 61
+20 v 103 chain2/aboveL+crown2/aboveR min 11 blind lose stuck 0.45 d 81.5
+20 v 104 inline2/in min 8 blind lose stuck 0.475 d 61
+20 v 105 crown2/aboveL+flower2/aboveR min 10 blind lose stuck 0.65 d 87
+20 v 106 bad []
+20 v 107 crown4/belowL+flower4/belowR min 11 blind lose stuck 0.475 d 90.5

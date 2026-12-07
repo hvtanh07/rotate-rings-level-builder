@@ -1,0 +1,10 @@
+33 v 200 bad []
+33 v 201 bad []
+33 v 202 bad [ 'below 7.5x18.3', 'above 7.5x18.3', 'belowL 10.5x18.3' ]
+33 v 203 bad []
+33 v 204 bad []
+33 v 205 bad []
+33 v 206 crown3/belowL min 6 blind 6 stuck 0.275 d 44
+33 v 207 flower3/below min 7 blind lose stuck 0.325 d 48.5
+33 v 208 twin2/aboveR min 4 blind 6 stuck 0 d 26
+33 v 209 flower3/aboveL min 7 blind 13 stuck 0.35 d 49.5

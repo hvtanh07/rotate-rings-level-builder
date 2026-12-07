@@ -1,0 +1,32 @@
+23 v 100 bad [
+  'right+above 15.9x18.1',
+  'aboveL+aboveR 12.8x18.1',
+  'left+right 25.7x8.4'
+]
+23 v 101 bad [
+  'left+below 15.7x15.7',
+  'belowL+aboveR 12.2x22.0',
+  'below+above 9.5x21.9'
+]
+23 v 102 bad []
+23 v 103 bad [
+  'aboveL+aboveR 14.1x15.2',
+  'belowL+aboveR 14.1x21.8',
+  'left+right 22.8x8.4'
+]
+23 v 104 twin3/belowL+chain2/belowR min 11 blind 11 stuck 0 d 55.5
+23 v 105 bad [
+  'left+below 16.1x16.9',
+  'belowL+belowR 12.0x16.9',
+  'left+right 24.6x8.4'
+]
+23 v 106 bad [
+  'left+below 16.1x16.0',
+  'right+above 16.1x16.0',
+  'belowL+aboveR 12.6x22.6'
+]
+23 v 107 bad [
+  'belowL+aboveR 12.1x20.9',
+  'below+above 9.5x20.9',
+  'left+below 16.6x14.9'
+]

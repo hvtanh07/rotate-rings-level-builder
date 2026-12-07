@@ -1,0 +1,28 @@
+32 v 100 bad [
+  'belowL+belowR 12.2x17.9',
+  'belowL+aboveR 12.2x25.1',
+  'left+below 17.9x15.0'
+]
+32 v 101 bad []
+32 v 102 bad [
+  'aboveL+aboveR 13.9x15.2',
+  'left+right 22.2x8.2',
+  'left+below 14.9x15.2'
+]
+32 v 103 bad [
+  'below+above 7.9x25.5',
+  'right+above 17.8x15.0',
+  'left+right 25.0x7.9'
+]
+32 v 104 bad []
+32 v 105 bad []
+32 v 106 bad [
+  'belowL+aboveR 12.3x25.7',
+  'belowL+belowR 12.3x19.7',
+  'aboveL+aboveR 12.3x19.7'
+]
+32 v 107 bad [
+  'below+above 9.0x20.8',
+  'right+above 14.8x14.7',
+  'left+below 14.8x13.9'
+]

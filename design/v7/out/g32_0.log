@@ -1,0 +1,12 @@
+32 v 0 bad []
+32 v 1 bad []
+32 v 2 twin4/below min 3 blind 6 stuck 0 d 27.5
+32 v 3 crown2/below min 2 blind 3 stuck 0 d 21
+32 v 4 twin3/above min 3 blind 5 stuck 0 d 25.5
+32 v 5 bad []
+32 v 6 bad []
+32 v 7 crown5/belowR min 2 blind 6 stuck 0 d 27
+32 v 8 twin4/below min 3 blind 6 stuck 0 d 27.5
+32 v 9 crown3/above min 2 blind 4 stuck 0 d 23
+32 v 10 bad [ 'right 17.7x8.3', 'below 8.2x17.7', 'belowL 12.2x17.7' ]
+32 v 11 bad [ 'below 7.9x20.1', 'right 20.1x7.9', 'belowL 11.5x20.1' ]

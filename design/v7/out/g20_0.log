@@ -1,0 +1,12 @@
+20 v 0 crown5/aboveR min 10 blind lose stuck 0.55 d 81
+20 v 1 bad []
+20 v 2 twin4/above min 10 blind lose stuck 0.6 d 81
+20 v 3 flower4/below min 10 blind lose stuck 0.325 d 70
+20 v 4 tree4/above min 12 blind lose stuck 0.4 d 78
+20 v 5 bad []
+20 v 6 inline2/in min 8 blind lose stuck 0.475 d 61
+20 v 7 tree2/belowL min 9 blind lose stuck 0.5 d 70.5
+20 v 8 flower2/aboveR min 8 blind lose stuck 0.475 d 67
+20 v 9 crown2/below min 8 blind lose stuck 0.55 d 70
+20 v 10 inline2/in min 8 blind lose stuck 0.475 d 61
+20 v 11 chain2/below min 10 blind lose stuck 0.4 d 69

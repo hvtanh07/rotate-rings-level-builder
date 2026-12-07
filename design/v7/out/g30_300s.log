@@ -1,0 +1,8 @@
+30 v 300 chain1/belowL+crown1/belowR min 6 blind 10 stuck 0 d 43
+30 v 301 inline3/in min 10 blind lose stuck 0.825 d 76
+30 v 302 crown2/belowL+chain1/belowR min 7 blind lose stuck 0 d 47.5
+30 v 303 tree1/aboveL+flower2/aboveR min 6 blind 11 stuck 0.025 d 46
+30 v 304 flower1/aboveL+twin1/aboveR min 6 blind 10 stuck 0 d 43
+30 v 305 inline3/in min 7 blind 19 stuck 0 d 35.5
+30 v 306 twin1/aboveL+chain2/aboveR min 10 blind 11 stuck 0 d 55
+30 v 307 inline3/in min 7 blind 19 stuck 0 d 35.5

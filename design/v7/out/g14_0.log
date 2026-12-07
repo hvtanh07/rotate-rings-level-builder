@@ -1,0 +1,12 @@
+14 v 0 flower2/below min 3 blind 5 stuck 0 d 23.5
+14 v 1 flower3/belowL min 3 blind 10 stuck 0 d 25.5
+14 v 2 twin2/below min 4 blind 5 stuck 0 d 26
+14 v 3 flower5/belowR min 3 blind 9 stuck 0 d 29.5
+14 v 4 crown5/belowR min 4 blind 11 stuck 0.025 d 33
+14 v 5 flower5/belowR min 4 blind 9 stuck 0 d 32
+14 v 6 twin3/above min 5 blind 6 stuck 0 d 30.5
+14 v 7 crown5/below min 4 blind 7 stuck 0 d 32
+14 v 8 crown3/below min 3 blind 6 stuck 0 d 25.5
+14 v 9 tree2/aboveR min 4 blind 5 stuck 0 d 26
+14 v 10 tree3/aboveL min 5 blind 6 stuck 0 d 30.5
+14 v 11 tree3/aboveL min 5 blind 6 stuck 0 d 30.5

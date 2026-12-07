@@ -1,0 +1,12 @@
+11 v 0 flower3/above min 4 blind 10 stuck 0 d 30
+11 v 1 crown5/below min 5 blind lose stuck 0.025 d 37.5
+11 v 2 inline3/in no win
+11 v 3 inline3/in no win
+11 v 4 inline3/in no win
+11 v 5 flower5/belowR min 5 blind 13 stuck 0.125 d 41.5
+11 v 6 inline3/in no win
+11 v 7 flower3/below min 5 blind lose stuck 0 d 32.5
+11 v 8 flower5/above min 6 blind 58 stuck 0 d 39
+11 v 9 inline3/in no win
+11 v 10 flower5/belowL min 5 blind 22 stuck 0.025 d 37.5
+11 v 11 inline3/in no win

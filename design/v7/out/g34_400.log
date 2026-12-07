@@ -1,0 +1,12 @@
+34 v 400 inline3/in min 4 blind lose stuck 0.4 d 38
+34 v 401 inline2/in min 3 blind 5 stuck 0 d 19.5
+34 v 402 twin4/aboveR min 5 blind 9 stuck 0 d 34.5
+34 v 403 tree5/below min 9 blind lose stuck 0 d 46.5
+34 v 404 tree5/belowL min 10 blind lose stuck 0.05 d 51
+34 v 405 crown4/aboveL min 7 blind 9 stuck 0.025 d 40.5
+34 v 406 crown4/below min 7 blind lose stuck 0.125 d 44.5
+34 v 407 twin5/above min 6 blind 10 stuck 0.05 d 41
+34 v 408 twin5/belowL min 5 blind 27 stuck 0.15 d 42.5
+34 v 409 flower4/belowL min 5 blind 20 stuck 0.075 d 37.5
+34 v 410 inline2/in min 3 blind 5 stuck 0 d 19.5
+34 v 411 flower4/below min 5 blind lose stuck 0.075 d 37.5

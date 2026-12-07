@@ -1,0 +1,10 @@
+33 v 300 crown1/belowL+tree2/belowR min 8 blind 8 stuck 0.4 d 58
+33 v 301 flower2/aboveL+chain1/aboveR min 8 blind lose stuck 0.25 d 52
+33 v 302 chain1/belowL+flower1/belowR min 4 blind 7 stuck 0.025 d 31
+33 v 303 chain1/belowL+twin1/belowR min 7 blind lose stuck 0.275 d 48.5
+33 v 304 bad []
+33 v 305 crown1/belowL+flower2/belowR min 8 blind 8 stuck 0.025 d 43
+33 v 306 flower1/aboveL+chain1/aboveR min 7 blind 7 stuck 0 d 37.5
+33 v 307 flower1/aboveL+twin1/aboveR min 4 blind 7 stuck 0.2 d 38
+33 v 308 flower2/belowL+crown1/belowR min 8 blind 36 stuck 0.25 d 52
+33 v 309 twin1/aboveL+chain1/aboveR min 7 blind 7 stuck 0.25 d 47.5

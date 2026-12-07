@@ -1,0 +1,36 @@
+18 v 100 bad [
+  'belowL+aboveR 13.5x21.4',
+  'left+right 25.2x7.8',
+  'below+above 11.7x21.2'
+]
+18 v 101 bad [
+  'left+below 17.2x16.7',
+  'belowL+belowR 11.9x18.4',
+  'aboveL+aboveR 11.9x18.4'
+]
+18 v 102 bad []
+18 v 103 bad [
+  'belowL+belowR 15.0x15.1',
+  'aboveL+aboveR 15.0x15.1',
+  'belowL+aboveR 15.0x21.4'
+]
+18 v 104 bad [
+  'belowL+belowR 13.3x19.0',
+  'right+above 19.2x17.3',
+  'aboveL+aboveR 13.3x19.0'
+]
+18 v 105 bad [
+  'left+below 22.6x14.4',
+  'right+above 22.6x14.4',
+  'aboveL+aboveR 12.4x18.6'
+]
+18 v 106 bad [
+  'belowL+belowR 13.3x15.0',
+  'aboveL+aboveR 13.3x15.0',
+  'right+above 17.7x14.6'
+]
+18 v 107 bad [
+  'aboveL+aboveR 15.3x15.2',
+  'right+above 18.5x14.4',
+  'belowL+belowR 15.3x15.2'
+]

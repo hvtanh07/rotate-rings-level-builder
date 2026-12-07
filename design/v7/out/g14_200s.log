@@ -1,0 +1,10 @@
+14 v 200 flower1/aboveL min 3 blind 4 stuck 0 d 21.5
+14 v 201 bad []
+14 v 202 twin1/belowR min 3 blind 4 stuck 0 d 21.5
+14 v 203 twin2/belowR min 4 blind 5 stuck 0 d 26
+14 v 204 twin2/aboveR min 5 blind 5 stuck 0 d 28.5
+14 v 205 twin2/belowR min 4 blind 5 stuck 0 d 26
+14 v 206 twin3/below min 4 blind 6 stuck 0 d 28
+14 v 207 twin2/below min 5 blind 5 stuck 0 d 28.5
+14 v 208 flower3/above min 4 blind 14 stuck 0 d 28
+14 v 209 flower2/belowR min 4 blind 5 stuck 0 d 26

@@ -1,0 +1,10 @@
+19 v 200 chain3/aboveL min 8 blind 17 stuck 0.025 d 41
+19 v 201 tree3/aboveR min 7 blind 8 stuck 0 d 37.5
+19 v 202 tree3/below min 7 blind 8 stuck 0 d 37.5
+19 v 203 bad []
+19 v 204 chain2/above min 7 blind 7 stuck 0 d 35.5
+19 v 205 chain2/aboveL min 7 blind 7 stuck 0 d 35.5
+19 v 206 chain1/aboveL min 5 blind 6 stuck 0 d 28.5
+19 v 207 twin1/below min 5 blind 6 stuck 0 d 28.5
+19 v 208 flower1/above min 5 blind 6 stuck 0 d 28.5
+19 v 209 bad []

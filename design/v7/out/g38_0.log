@@ -1,0 +1,12 @@
+38 v 0 flower2/aboveR min 5 blind 8 stuck 0.425 d 49.5
+38 v 1 bad []
+38 v 2 bad [ 'left 17.9x9.7', 'right 17.9x9.7', 'aboveL 13.9x17.4' ]
+38 v 3 bad []
+38 v 4 flower2/belowR min 5 blind 8 stuck 0.45 d 50.5
+38 v 5 tree2/aboveR min 5 blind 8 stuck 0.375 d 47.5
+38 v 6 bad []
+38 v 7 flower4/aboveR min 5 blind 14 stuck 0.725 d 65.5
+38 v 8 bad [ 'right 17.6x9.6', 'aboveR 11.5x17.1', 'aboveL 11.5x17.1' ]
+38 v 9 bad []
+38 v 10 bad []
+38 v 11 flower3/aboveL min 9 blind 9 stuck 0.575 d 67.5

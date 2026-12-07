@@ -1,0 +1,10 @@
+32 v 200 tree3/aboveL min 3 blind 5 stuck 0 d 25.5
+32 v 201 crown1/belowL min 2 blind 3 stuck 0 d 19
+32 v 202 crown2/below min 2 blind 3 stuck 0 d 21
+32 v 203 bad []
+32 v 204 twin3/aboveL min 3 blind 5 stuck 0 d 25.5
+32 v 205 twin3/above min 3 blind 5 stuck 0 d 25.5
+32 v 206 crown3/belowL min 2 blind 5 stuck 0 d 23
+32 v 207 twin2/below min 3 blind 4 stuck 0 d 23.5
+32 v 208 tree2/above min 2 blind 4 stuck 0 d 21
+32 v 209 tree2/below min 2 blind 4 stuck 0 d 21

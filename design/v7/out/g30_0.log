@@ -1,0 +1,10 @@
+30 v 0 tree5/below min 8 blind 12 stuck 0 d 50
+30 v 1 twin2/above min 7 blind 9 stuck 0 d 41.5
+30 v 2 twin3/belowL min 9 blind 10 stuck 0.025 d 49.5
+30 v 3 twin4/aboveR min 9 blind 11 stuck 0 d 50.5
+30 v 4 inline3/in min 7 blind 19 stuck 0 d 35.5
+30 v 5 inline3/in min 7 blind 19 stuck 0 d 35.5
+30 v 6 crown4/belowL min 6 blind 14 stuck 0 d 43
+30 v 7 twin3/below min 9 blind 10 stuck 0.05 d 50.5
+30 v 8 chain2/below min 8 blind 9 stuck 0 d 44
+30 v 9 tree3/above min 7 blind 10 stuck 0 d 43.5

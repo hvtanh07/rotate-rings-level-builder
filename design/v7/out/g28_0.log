@@ -1,0 +1,12 @@
+28 v 0 twin3/aboveL min 6 blind 9 stuck 0 d 37
+28 v 1 tree3/aboveR min 8 blind 9 stuck 0.1 d 46
+28 v 2 crown2/below min 4 blind 7 stuck 0 d 30
+28 v 3 tree5/above min 7 blind 11 stuck 0.025 d 44.5
+28 v 4 bad [ 'below 8.6x17.2', 'aboveR 9.6x17.2', 'aboveL 9.6x17.2' ]
+28 v 5 twin2/below min 7 blind 8 stuck 0 d 37.5
+28 v 6 bad [ 'above 8.6x19.9', 'belowR 11.2x19.9', 'aboveL 11.2x19.9' ]
+28 v 7 flower5/below min 6 blind 10 stuck 0.075 d 44
+28 v 8 tree4/above min 7 blind 10 stuck 0.15 d 47.5
+28 v 9 bad []
+28 v 10 crown3/aboveL min 6 blind 8 stuck 0 d 37
+28 v 11 twin2/above min 7 blind 8 stuck 0 d 37.5

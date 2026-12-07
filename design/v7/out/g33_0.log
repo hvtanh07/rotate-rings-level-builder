@@ -1,0 +1,12 @@
+33 v 0 twin2/belowR min 4 blind 6 stuck 0 d 26
+33 v 1 bad [ 'right 20.4x10.1', 'left 20.4x10.1', 'belowL 10.2x23.1' ]
+33 v 2 bad [ 'aboveR 9.8x21.0', 'below 7.5x21.0', 'belowL 9.8x21.0' ]
+33 v 3 bad [ 'below 7.8x19.2', 'right 16.6x10.1', 'above 7.8x19.2' ]
+33 v 4 bad [ 'right 20.1x10.1', 'left 20.1x10.1', 'belowR 9.0x22.7' ]
+33 v 5 crown3/belowL min 6 blind 6 stuck 0.275 d 44
+33 v 6 bad [ 'aboveR 11.2x17.3', 'belowL 11.2x17.3', 'right 14.7x10.1' ]
+33 v 7 bad []
+33 v 8 bad [ 'below 7.5x21.2', 'right 18.5x10.1', 'left 18.5x10.1' ]
+33 v 9 bad [ 'left 14.9x10.1', 'aboveR 9.9x17.5', 'belowR 9.9x17.5' ]
+33 v 10 bad [ 'aboveL 10.7x17.3', 'below 7.6x17.3', 'above 7.6x17.3' ]
+33 v 11 crown4/below min 3 blind 8 stuck 0.05 d 29.5

@@ -1,0 +1,12 @@
+18 v 0 chain3/below min 10 blind 10 stuck 0 d 47
+18 v 1 bad []
+18 v 2 bad [ 'aboveR 11.7x17.3', 'belowR 11.7x17.3', 'belowL 11.7x17.3' ]
+18 v 3 tree4/below min 11 blind 11 stuck 0 d 51.5
+18 v 4 flower2/belowR min 9 blind 9 stuck 0 d 42.5
+18 v 5 bad [ 'belowL 11.7x17.7', 'right 21.8x7.7', 'below 11.7x17.7' ]
+18 v 6 tree3/below min 10 blind 10 stuck 0 d 47
+18 v 7 bad []
+18 v 8 bad []
+18 v 9 tree5/above min 12 blind 12 stuck 0 d 56
+18 v 10 bad []
+18 v 11 flower5/below min 11 blind 11 stuck 0 d 53.5

@@ -1,0 +1,12 @@
+22 v 0 bad []
+22 v 1 bad []
+22 v 2 flower2/above min 2 blind 5 stuck 0.025 d 22
+22 v 3 bad []
+22 v 4 bad []
+22 v 5 tree4/above min 7 blind lose stuck 0.125 d 42.5
+22 v 6 tree5/below min 8 blind 14 stuck 0 d 42
+22 v 7 chain4/above min 7 blind 15 stuck 0 d 37.5
+22 v 8 tree2/belowL min 2 blind 5 stuck 0 d 21
+22 v 9 tree3/belowL min 3 blind 6 stuck 0 d 25.5
+22 v 10 bad []
+22 v 11 chain3/below min 6 blind lose stuck 0.1 d 37

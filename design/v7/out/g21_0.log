@@ -1,0 +1,12 @@
+21 v 0 twin4/aboveL min 8 blind 10 stuck 0 d 42
+21 v 1 tree3/belowR min 7 blind 9 stuck 0 d 37.5
+21 v 2 twin2/above min 8 blind 8 stuck 0 d 38
+21 v 3 twin5/below min 8 blind 11 stuck 0 d 44
+21 v 4 tree3/above min 7 blind 9 stuck 0 d 37.5
+21 v 5 flower2/aboveL min 6 blind 8 stuck 0 d 33
+21 v 6 twin5/below min 8 blind 11 stuck 0 d 44
+21 v 7 tree2/above min 6 blind 8 stuck 0 d 33
+21 v 8 chain3/below min 9 blind 9 stuck 0 d 42.5
+21 v 9 twin5/below min 11 blind 14 stuck 0.075 d 54.5
+21 v 10 twin4/above min 10 blind lose stuck 0.175 d 54
+21 v 11 inline2/in no win

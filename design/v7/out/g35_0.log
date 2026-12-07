@@ -1,0 +1,12 @@
+35 v 0 bad [ 'right 24.9x8.8', 'aboveL 13.2x20.5', 'below 13.2x20.5' ]
+35 v 1 bad [ 'belowR 13.2x17.7', 'left 22.1x8.8', 'above 13.2x17.7' ]
+35 v 2 crown4/belowR no win
+35 v 3 bad []
+35 v 4 flower4/aboveR no win
+35 v 5 flower5/belowR min 12 blind lose stuck 0.775 d 99
+35 v 6 twin3/below no win
+35 v 7 tree2/aboveR min 11 blind lose stuck 0.75 d 89.5
+35 v 8 crown4/below min 12 blind lose stuck 0.7 d 94
+35 v 9 twin4/above no win
+35 v 10 bad [ 'belowL 13.8x18.1', 'left 22.5x8.8', 'aboveR 13.8x18.1' ]
+35 v 11 flower2/belowL min 11 blind lose stuck 0.775 d 90.5

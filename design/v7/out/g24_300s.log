@@ -1,0 +1,10 @@
+24 v 300 flower2/aboveL+twin2/aboveR min 6 blind 10 stuck 0.075 d 42
+24 v 301 bad []
+24 v 302 tree2/aboveL+flower2/aboveR min 10 blind lose stuck 0.1 d 53
+24 v 303 crown2/aboveL+chain2/aboveR min 9 blind 9 stuck 0 d 46.5
+24 v 304 bad []
+24 v 305 chain2/aboveL+crown1/aboveR min 9 blind 9 stuck 0 d 44.5
+24 v 306 flower1/belowL+crown1/belowR min 5 blind 7 stuck 0 d 32.5
+24 v 307 twin1/belowL+crown2/belowR min 8 blind 8 stuck 0 d 42
+24 v 308 tree1/aboveL+crown1/aboveR min 5 blind 8 stuck 0 d 32.5
+24 v 309 twin1/belowL+tree1/belowR min 8 blind 8 stuck 0 d 40
