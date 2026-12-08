@@ -55,10 +55,10 @@ function barBody(r) {
   return s;
 }
 function pinBody(r) {
-  const p = P(r), a = r.eulerAngles.z, e = pt(p, r.shape.legLength * .55, a), col = colorHex(r.colorIndex);
-  return `<line class="arm" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(e.x)}" y2="${f(e.y)}" stroke="#7D8597" stroke-width=".1"/>` +
-    `<circle class="pinhead" cx="${f(e.x)}" cy="${f(e.y)}" r="${f(r.shape.radius * .75)}" fill="${col}" stroke="${shade(col, -.3)}" stroke-width=".04"/>` +
-    `<circle class="pinbase" cx="${f(p.x)}" cy="${f(p.y)}" r="${f(r.shape.radius * .6)}" fill="${col}" stroke="#fff" stroke-width=".05"/>` +
+  // one round knob right on the pin's spot (designer, 2026-12-08)
+  const p = P(r), col = colorHex(r.colorIndex);
+  return `<circle class="pinhead" cx="${f(p.x)}" cy="${f(p.y)}" r="${f(r.shape.radius * .75)}" fill="${col}" stroke="${shade(col, -.3)}" stroke-width=".04"/>` +
+    `<circle cx="${f(p.x - r.shape.radius * .22)}" cy="${f(p.y + r.shape.radius * .22)}" r="${f(r.shape.radius * .2)}" fill="#fff" fill-opacity=".35"/>` +
     `<circle class="hit" cx="${f(p.x)}" cy="${f(p.y)}" r=".32" stroke-width="0" fill="transparent"/>`;
 }
 function bombBody(r) {

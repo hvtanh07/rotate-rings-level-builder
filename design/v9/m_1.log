@@ -1,0 +1,10 @@
+{"n":1,"old":20,"d":12.5,"min":1,"stuck":0,"solve":4}
+{"n":2,"old":19,"d":19,"min":2,"stuck":0,"solve":6}
+{"n":3,"old":24.5,"d":19.5,"min":3,"stuck":0,"solve":5}
+{"n":4,"old":33.5,"d":28.5,"min":5,"stuck":0,"solve":7}
+{"n":5,"old":40,"d":26,"min":4,"stuck":0,"solve":7}
+{"n":6,"old":46.5,"d":19,"min":2,"stuck":0,"solve":6}
+{"n":7,"old":28.5,"d":26.5,"min":5,"stuck":0,"solve":7}
+{"n":8,"old":35.5,"d":35.5,"min":7,"stuck":0,"solve":9}
+{"n":9,"old":38,"d":25.5,"min":3,"stuck":0,"solve":8}
+{"n":10,"old":65.5,"d":54,"min":12,"stuck":0,"solve":13}

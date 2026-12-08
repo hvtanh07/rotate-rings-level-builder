@@ -80,7 +80,7 @@ describe('Bomb', () => {
   const make = (withBomb = true) => {
     const lv = normalize({id: 'bomb_test', rings: []});
     lv.rings.push(makePiece(lv, TYPE.RING, {position: {x: 0, y: 0}, shape: {gaps: [{centerDegrees: 270, widthDegrees: 60}]}}));
-    lv.rings.push(makePiece(lv, TYPE.PIN, {position: {x: 0, y: 1}, eulerAngles: {z: 90}}));
+    lv.rings.push(makePiece(lv, TYPE.PIN, {position: {x: 1, y: 0}, eulerAngles: {z: 0}}));
     const bar = makePiece(lv, TYPE.BAR); placeBar(bar, {x: 0, y: -3.2}, {x: 0, y: -0.4}); lv.rings.push(bar);
     lv.rings.push(makePiece(lv, TYPE.PIN, {position: {x: 0, y: -1.6}, eulerAngles: {z: 180}}));
     if (withBomb) { const a = 250 * Math.PI / 180; lv.rings.push(makePiece(lv, TYPE.BOMB, {position: {x: Math.cos(a), y: Math.sin(a)}})); }

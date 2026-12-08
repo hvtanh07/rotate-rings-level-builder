@@ -9,7 +9,7 @@ const levels = data.levels || data;
 const cells = levels.map((lv, n) => {
   const b = bounds(lv), {owner, host} = analyze(lv);
   const svg = drawLevel(lv, {owner, host});
-  return `<figure><svg viewBox="${b.x} ${-b.y - b.h} ${b.w} ${b.h}"><g id="view"><g transform="scale(1 -1)">${svg}</g></g></svg><figcaption><b>${n + 1}</b> ${labels[lv.id] || ''}</figcaption></figure>`;
+  return `<figure><svg viewBox="${b.x} ${-b.y - b.h} ${b.w} ${b.h}"><g id="view"><g transform="scale(1 -1)">${svg}</g></g></svg><figcaption><b>${n + 1 + (+process.env.OFF || 0)}</b> ${labels[lv.id] || ''}</figcaption></figure>`;
 }).join('');
 fs.writeFileSync(out, `<!doctype html><meta charset="utf-8"><style>
 body{margin:0;background:#FFF6E6;font:13px system-ui}main{display:grid;grid-template-columns:repeat(5,240px);gap:8px;padding:8px}

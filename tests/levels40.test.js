@@ -22,6 +22,9 @@ describe('built-in levels (the 40 designed levels)', () => {
   it('no arm or pin starts inside a gap, so nothing falls off when the level starts (designer, 2026-12-08)', () => {
     for (const lv of LV) expect(check(lv).filter(p => /starts inside/.test(p.text)).map(p => p.text), lv.id).toEqual([]);
   });
+  it('a ring has at most one gap, no two rings hook each other, pins keep clear of rings, every bar runs into a ring (designer, 2026-12-09)', () => {
+    for (const lv of LV) expect(check(lv).filter(p => /gaps: a ring|hook each other|too close|blocks nothing/.test(p.text)).map(p => p.text), lv.id).toEqual([]);
+  });
   it('jar units match the colored rings and bars of each color', () => {
     for (const lv of LV) {
       const need = {}, have = {};
