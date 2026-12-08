@@ -1,5 +1,5 @@
 // Play-test rules of Rotate Rings (GDD 1.2 and 1.4), and a bot that solves a level.
-import {TYPE, isRing, analyze, inGap, gapDepth, P, angleAt, wrap180, barPoints, segDist, dist, rad, connectorEnds, dirOf} from './format.js';
+import {TYPE, isRing, analyze, inGap, gapDepth, P, angleAt, wrap180, barPoints, segDist, dist, rad, connectorEnds, dirOf, restShape, partGap} from './format.js';
 
 export const RULES = {
   block: {name: 'Arms hold their ring', text: 'A ring whose arm still hooks another ring cannot turn. Free the hooked ring first.'},
@@ -225,22 +225,6 @@ export function carrierOf(g, i) {
   return undefined;
 }
 const SOLID = {6: 1, 9: 1, 10: 1, 11: 1};
-// Capsules {a, b, r} of part i, in its rest pose (before its carrier turns).
-function restShape(r) {
-  const t = r.shape.type, out = [];
-  if (t === TYPE.CONNECTOR) {
-    const {tail, head} = connectorEnds(r), w = Math.max(.1, r.shape.tubeRadius * 2.6) / 2;
-    out.push({a: tail, b: head, r: w});
-    if (r.shape.hook) out.push({a: head, b: head, r: r.shape.radius * .62 + r.shape.tubeRadius * 1.1});
-  } else if (t === TYPE.PIN) {
-    const p = P(r), d = dirOf(r), L = r.shape.legLength * .55, e = {x: p.x + d.x * L, y: p.y + d.y * L};
-    out.push({a: p, b: e, r: .05}, {a: e, b: e, r: r.shape.radius * .75}, {a: p, b: p, r: r.shape.radius * .6});
-  } else if (t === TYPE.BAR) {
-    const pts = barPoints(r);
-    for (let k = 0; k + 1 < pts.length; k++) out.push({a: pts[k], b: pts[k + 1], r: r.shape.tubeRadius});
-  } else if (t === TYPE.BOMB) { const p = P(r); out.push({a: p, b: p, r: r.shape.radius}); }
-  return out;
-}
 const rot = (p, c, a) => { const cs = Math.cos(a), sn = Math.sin(a), dx = p.x - c.x, dy = p.y - c.y; return {x: c.x + dx * cs - dy * sn, y: c.y + dx * sn + dy * cs}; };
 function shapeAt(g, i, turn) {
   const R = g.lv.rings, base = g.rest[i] || (g.rest[i] = restShape(R[i])), c = carrierOf(g, i);
@@ -248,18 +232,6 @@ function shapeAt(g, i, turn) {
   if (c === undefined || !turn[c]) return base;
   const o = P(R[c]), a = rad(turn[c]);
   return base.map(q => ({a: rot(q.a, o, a), b: rot(q.b, o, a), r: q.r}));
-}
-function segSeg(p1, p2, q1, q2) {
-  const cr = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-  const d1 = cr(q1, q2, p1), d2 = cr(q1, q2, p2), d3 = cr(p1, p2, q1), d4 = cr(p1, p2, q2);
-  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
-  return Math.min(segDist(p1, [q1, q2]), segDist(p2, [q1, q2]), segDist(q1, [p1, p2]), segDist(q2, [p1, p2]));
-}
-// Gap between two parts (negative = overlapping).
-function partGap(A, B) {
-  let best = Infinity;
-  for (const x of A) for (const y of B) best = Math.min(best, segSeg(x.a, x.b, y.a, y.b) - x.r - y.r);
-  return best;
 }
 // First pair of parts that the step from turn0 to turn1 pushes into each other, or null.
 // Parts that part m could ever touch while its carrier turns (static parts outside its swept ring of space are left out). Cached per game.
