@@ -362,7 +362,7 @@ export function check(lv) {
   // ring tubes must not touch (a small ring inside a big one is fine)
   lv.rings.forEach((r, i) => { if (!isRing(r)) return; lv.rings.forEach((q, j) => { if (j <= i || !isRing(q) || r.gearWith.includes(j)) return;
     const d = dist(P(r), P(q)), tubes = r.shape.tubeRadius + q.shape.tubeRadius;
-    if (d > Math.abs(r.shape.radius - q.shape.radius) + tubes && d < r.shape.radius + q.shape.radius + tubes) add('warn', `${pname(lv, i)} and ${pname(lv, j)} touch: move them apart (0.35 between tubes is the usual arm length).`, i); }); });
+    if (d > Math.abs(r.shape.radius - q.shape.radius) - tubes && d < r.shape.radius + q.shape.radius + tubes) add('warn', `${pname(lv, i)} and ${pname(lv, j)} touch: move them apart (0.35 between tubes is the usual arm length).`, i); }); });
   // solid parts (arms, pins, bars, bombs) must not lie on each other at the start (designer, 2026-12-08)
   const {host} = analyze(lv), SOLID = [TYPE.CONNECTOR, TYPE.PIN, TYPE.BAR, TYPE.BOMB];
   const linked = (a, b) => locks.some(k => (k.piece === a && k.ring === b) || (k.piece === b && k.ring === a)) || host[a] === b || host[b] === a;
