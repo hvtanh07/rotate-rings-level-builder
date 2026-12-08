@@ -44,7 +44,7 @@ export const L = {
   // B2 make way for the bar: the bar runs into the big middle ring; it can only slide out once the right ring turns its gap to it.
   9: {name: 'Key', make(o = {}) {
     const b = new Lv(), M = b.ring(0, 0, {r: 1.25, c: C.red});
-    const h = b.poke(M, 0, {in: .6, len: .75, t: .7, c: C.orange});
+    const h = b.poke(M, 0, {in: .6, len: o.blen ?? .75, t: o.pt ?? .7, side: o.side ?? 1, c: C.orange});
     const Rr = nb(b, M, 25, {r: .9, c: C.green, gap: g(o, 1)});
     const t1 = nb(b, M, 95, {r: .6, c: C.blue, gap: g(o, 2)}), t2 = nb(b, M, 155, {r: .6, c: C.yellow, gap: g(o, 3)});
     const t3 = nb(b, M, 215, {r: .6, c: C.pink, gap: g(o, 4)}), t4 = nb(b, M, 275, {r: .6, c: C.cyan, gap: g(o, 5)});
