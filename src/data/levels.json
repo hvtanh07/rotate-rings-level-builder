@@ -1338,7 +1338,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 23,
+            "difficulty": 24.5,
             "seed": 6002,
             "rings": [
                 {
@@ -1467,7 +1467,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 135,
+                                "centerDegrees": 125,
                                 "widthDegrees": 56
                             }
                         ],
@@ -1967,7 +1967,7 @@
                 }
             ],
             "tutorialRing": 0,
-            "timeLimit": 90,
+            "timeLimit": 95,
             "jars": [
                 {
                     "color": 2,
@@ -3852,7 +3852,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 43.5,
+            "difficulty": 46.5,
             "seed": 8006,
             "rings": [
                 {
@@ -3863,7 +3863,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 30,
+                                "centerDegrees": 20,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -4648,7 +4648,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 130,
+            "timeLimit": 140,
             "jars": [
                 {
                     "color": 1,
@@ -5595,7 +5595,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 38,
+            "difficulty": 35.5,
             "seed": 8008,
             "rings": [
                 {
@@ -5665,7 +5665,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 85,
+                                "centerDegrees": 95,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -6648,7 +6648,7 @@
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 90
+                        "z": 270
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -6680,7 +6680,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 120,
+            "timeLimit": 115,
             "jars": [
                 {
                     "color": 1,
@@ -6734,7 +6734,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 49.5,
+            "difficulty": 38,
             "seed": 8009,
             "rings": [
                 {
@@ -6745,7 +6745,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 85,
+                                "centerDegrees": 30,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -6804,7 +6804,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 70,
+                                "centerDegrees": 180,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -7702,7 +7702,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 145,
+            "timeLimit": 120,
             "jars": [
                 {
                     "color": 1,
@@ -7752,7 +7752,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 65,
+            "difficulty": 65.5,
             "seed": 8010,
             "rings": [
                 {
@@ -7763,7 +7763,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 10,
+                                "centerDegrees": 355,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -10869,7 +10869,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 330,
+                                "centerDegrees": 340,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -15238,7 +15238,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 53.5,
+            "difficulty": 36,
             "seed": 8016,
             "rings": [
                 {
@@ -15362,7 +15362,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 120,
+                                "centerDegrees": 110,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -16653,7 +16653,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 150,
+            "timeLimit": 115,
             "jars": [
                 {
                     "color": 3,
@@ -20131,7 +20131,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 77.5,
+            "difficulty": 79,
             "seed": 8020,
             "rings": [
                 {
@@ -20555,7 +20555,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 240,
+                                "centerDegrees": 250,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -21546,7 +21546,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 200,
+            "timeLimit": 205,
             "jars": [
                 {
                     "color": 5,
@@ -21737,7 +21737,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 335,
+                                "centerDegrees": 0,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -24594,7 +24594,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 50.5,
+            "difficulty": 42.5,
             "seed": 8024,
             "rings": [
                 {
@@ -24659,7 +24659,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 335,
+                                "centerDegrees": 345,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -25665,7 +25665,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 145,
+            "timeLimit": 130,
             "jars": [
                 {
                     "color": 7,
@@ -25715,7 +25715,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 82.5,
+            "difficulty": 80.5,
             "seed": 8025,
             "rings": [
                 {
@@ -25726,7 +25726,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 290,
+                                "centerDegrees": 300,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -27315,7 +27315,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 210,
+            "timeLimit": 205,
             "jars": [
                 {
                     "color": 6,
@@ -32384,7 +32384,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 87,
+            "difficulty": 88.5,
             "seed": 8030,
             "rings": [
                 {
@@ -32635,7 +32635,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 175,
+                                "centerDegrees": 185,
                                 "widthDegrees": 56
                             }
                         ],
@@ -33865,7 +33865,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 41,
+            "difficulty": 42.5,
             "seed": 8031,
             "rings": [
                 {
@@ -33999,7 +33999,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 70,
+                                "centerDegrees": 95,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -35007,7 +35007,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 125,
+            "timeLimit": 130,
             "jars": [
                 {
                     "color": 3,
@@ -35072,7 +35072,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 135,
+                                "centerDegrees": 175,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -37649,7 +37649,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 59,
+            "difficulty": 67.5,
             "seed": 8034,
             "rings": [
                 {
@@ -37832,7 +37832,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 130,
+                                "centerDegrees": 110,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -38779,7 +38779,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 165,
+            "timeLimit": 180,
             "jars": [
                 {
                     "color": 3,
@@ -38833,7 +38833,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 89,
+            "difficulty": 93.5,
             "seed": 8035,
             "rings": [
                 {
@@ -38974,7 +38974,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 65,
+                                "centerDegrees": 105,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -40779,7 +40779,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 225,
+            "timeLimit": 230,
             "jars": [
                 {
                     "color": 3,
@@ -42238,7 +42238,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 48.5,
+            "difficulty": 50,
             "seed": 8037,
             "rings": [
                 {
@@ -42308,7 +42308,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 90,
+                                "centerDegrees": 40,
                                 "widthDegrees": 55.27
                             }
                         ],
@@ -43544,7 +43544,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 140,
+            "timeLimit": 145,
             "jars": [
                 {
                     "color": 4,
@@ -44894,7 +44894,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 61,
+            "difficulty": 70,
             "seed": 8039,
             "rings": [
                 {
@@ -44967,7 +44967,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 15,
+                                "centerDegrees": 325,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -45507,7 +45507,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 70,
+                                "centerDegrees": 80,
                                 "widthDegrees": 56
                             }
                         ],
@@ -46208,7 +46208,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 165,
+            "timeLimit": 185,
             "jars": [
                 {
                     "color": 4,

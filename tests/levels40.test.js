@@ -19,6 +19,9 @@ describe('built-in levels (the 40 designed levels)', () => {
   it('no two solid parts lie on each other and no bar lies on a ring tube (designer, 2026-12-08)', () => {
     for (const lv of LV) expect(check(lv).filter(p => /lie on each other|lies on the tube/.test(p.text)).map(p => p.text), lv.id).toEqual([]);
   });
+  it('no arm or pin starts inside a gap, so nothing falls off when the level starts (designer, 2026-12-08)', () => {
+    for (const lv of LV) expect(check(lv).filter(p => /starts inside/.test(p.text)).map(p => p.text), lv.id).toEqual([]);
+  });
   it('jar units match the colored rings and bars of each color', () => {
     for (const lv of LV) {
       const need = {}, have = {};
