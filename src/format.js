@@ -281,6 +281,37 @@ export function inGap(r, turn, p) {
   return r.shape.gaps.some(g => Math.abs(wrap180(a - (g.centerDegrees + r.eulerAngles.z + turn))) < g.widthDegrees / 2);
 }
 
+
+/* ---------- solid parts as capsules (shared by the engine and check) ---------- */
+// Capsules {a, b, r} of part i, in its rest pose (before its carrier turns).
+export function restShape(r) {
+  const t = r.shape.type, out = [];
+  if (t === TYPE.CONNECTOR) {
+    const {tail, head} = connectorEnds(r), w = Math.max(.1, r.shape.tubeRadius * 2.6) / 2;
+    out.push({a: tail, b: head, r: w});
+    if (r.shape.hook) out.push({a: head, b: head, r: r.shape.radius * .62 + r.shape.tubeRadius * 1.1});
+  } else if (t === TYPE.PIN) {
+    const p = P(r), d = dirOf(r), L = r.shape.legLength * .55, e = {x: p.x + d.x * L, y: p.y + d.y * L};
+    out.push({a: p, b: e, r: .05}, {a: e, b: e, r: r.shape.radius * .75}, {a: p, b: p, r: r.shape.radius * .6});
+  } else if (t === TYPE.BAR) {
+    const pts = barPoints(r);
+    for (let k = 0; k + 1 < pts.length; k++) out.push({a: pts[k], b: pts[k + 1], r: r.shape.tubeRadius});
+  } else if (t === TYPE.BOMB) { const p = P(r); out.push({a: p, b: p, r: r.shape.radius}); }
+  return out;
+}
+function segSeg(p1, p2, q1, q2) {
+  const cr = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  const d1 = cr(q1, q2, p1), d2 = cr(q1, q2, p2), d3 = cr(p1, p2, q1), d4 = cr(p1, p2, q2);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
+  return Math.min(segDist(p1, [q1, q2]), segDist(p2, [q1, q2]), segDist(q1, [p1, p2]), segDist(q2, [p1, p2]));
+}
+// Gap between two parts (negative = overlapping).
+export function partGap(A, B) {
+  let best = Infinity;
+  for (const x of A) for (const y of B) best = Math.min(best, segSeg(x.a, x.b, y.a, y.b) - x.r - y.r);
+  return best;
+}
+
 /* ---------- checks ---------- */
 export function check(lv) {
   const out = [];
@@ -332,6 +363,19 @@ export function check(lv) {
   lv.rings.forEach((r, i) => { if (!isRing(r)) return; lv.rings.forEach((q, j) => { if (j <= i || !isRing(q) || r.gearWith.includes(j)) return;
     const d = dist(P(r), P(q)), tubes = r.shape.tubeRadius + q.shape.tubeRadius;
     if (d > Math.abs(r.shape.radius - q.shape.radius) + tubes && d < r.shape.radius + q.shape.radius + tubes) add('warn', `${pname(lv, i)} and ${pname(lv, j)} touch: move them apart (0.35 between tubes is the usual arm length).`, i); }); });
+  // solid parts (arms, pins, bars, bombs) must not lie on each other at the start (designer, 2026-12-08)
+  const {host} = analyze(lv), SOLID = [TYPE.CONNECTOR, TYPE.PIN, TYPE.BAR, TYPE.BOMB];
+  const linked = (a, b) => locks.some(k => (k.piece === a && k.ring === b) || (k.piece === b && k.ring === a)) || host[a] === b || host[b] === a;
+  const shapes = lv.rings.map(r => SOLID.includes(r.shape.type) ? restShape(r) : null);
+  lv.rings.forEach((r, i) => { if (!shapes[i]) return; lv.rings.forEach((q, j) => { if (j <= i || !shapes[j] || linked(i, j)) return;
+    if (partGap(shapes[i], shapes[j]) < 0) add('warn', `${pname(lv, i)} and ${pname(lv, j)} lie on each other: move one of them.`, i); }); });
+  // a bar may run into a ring only through a gap, never lie on its tube
+  lv.rings.forEach((b, i) => { if (b.shape.type !== TYPE.BAR) return; const pts = barPoints(b), tb = b.shape.tubeRadius;
+    lv.rings.forEach((q, j) => { if (!isRing(q)) return; const c = P(q), band = q.shape.tubeRadius + tb; let hit = false;
+      for (let k = 0; k + 1 < pts.length && !hit; k++) { const a = pts[k], e = pts[k + 1], n = Math.max(1, Math.ceil(dist(a, e) / .03));
+        for (let s = 0; s <= n && !hit; s++) { const p = {x: a.x + (e.x - a.x) * s / n, y: a.y + (e.y - a.y) * s / n};
+          if (band - Math.abs(dist(p, c) - q.shape.radius) > .02 && !inGap(q, 0, p)) hit = true; } }
+      if (hit) add('warn', `${pname(lv, i)} lies on the tube of ${pname(lv, j)}: move it into a gap or away.`, i); }); });
   const t = lv.tutorialRing;
   if (t !== -1 && (!lv.rings[t] || !isRing(lv.rings[t]))) add('warn', `tutorialRing ${t} is not a ring.`);
   return out;

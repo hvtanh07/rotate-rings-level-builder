@@ -6147,7 +6147,7 @@
                                 "y": 0
                             },
                             {
-                                "x": 0.675,
+                                "x": 0.4750000000000001,
                                 "y": 0
                             }
                         ],
@@ -11341,7 +11341,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3500000000000001,
+                        "legLength": 0.3971,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -11351,7 +11351,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": 0,
+                        "y": 0.18,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -11395,7 +11395,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3500000000000001,
+                        "legLength": 0.3971,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -11405,7 +11405,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": 0,
+                        "y": -0.18,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -13987,7 +13987,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 67.5,
+            "difficulty": 69.5,
             "seed": 8015,
             "rings": [
                 {
@@ -14175,7 +14175,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 0,
+                                "centerDegrees": 255,
                                 "widthDegrees": 56
                             }
                         ],
@@ -14234,7 +14234,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 20,
+                                "centerDegrees": 235,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -14249,7 +14249,7 @@
                     },
                     "position": {
                         "x": -1.55,
-                        "y": -0.45,
+                        "y": -0.7,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14293,7 +14293,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 230,
+                                "centerDegrees": 75,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -14308,7 +14308,7 @@
                     },
                     "position": {
                         "x": 1.55,
-                        "y": -0.45,
+                        "y": -0.7,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14352,7 +14352,7 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 170,
+                                "centerDegrees": 325,
                                 "widthDegrees": 46.982540130615234
                             }
                         ],
@@ -14367,7 +14367,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": -2.85,
+                        "y": -3.1,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14426,7 +14426,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": -1.1,
+                        "y": -1.35,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14660,7 +14660,7 @@
                     },
                     "position": {
                         "x": -0.7886,
-                        "y": -1.629,
+                        "y": -1.879,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14714,7 +14714,7 @@
                     },
                     "position": {
                         "x": 0.7886,
-                        "y": -1.629,
+                        "y": -1.879,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -14930,7 +14930,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": -1.45,
+                        "y": -1.7,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -15091,14 +15091,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -1.4628,
-                        "y": 0.5462,
+                        "x": -0.6103,
+                        "y": -0.358,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 85
+                        "z": 20
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -15145,14 +15145,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 1.55,
-                        "y": -1.45,
+                        "x": 1.892,
+                        "y": -1.6397,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 270
+                        "z": 290
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -15184,26 +15184,14 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 180,
+            "timeLimit": 185,
             "jars": [
                 {
-                    "color": 6,
-                    "count": 1
-                },
-                {
-                    "color": 3,
-                    "count": 1
-                },
-                {
-                    "color": 7,
+                    "color": 5,
                     "count": 1
                 },
                 {
                     "color": 1,
-                    "count": 1
-                },
-                {
-                    "color": 6,
                     "count": 1
                 },
                 {
@@ -15211,15 +15199,27 @@
                     "count": 1
                 },
                 {
+                    "color": 3,
+                    "count": 1
+                },
+                {
                     "color": 1,
                     "count": 1
                 },
                 {
-                    "color": 5,
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 7,
                     "count": 1
                 },
                 {
                     "color": 5,
+                    "count": 1
+                },
+                {
+                    "color": 6,
                     "count": 1
                 },
                 {
@@ -20850,7 +20850,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.350000000000001,
+                        "legLength": 0.3938,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -20860,7 +20860,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": 1.9408,
+                        "y": 2.1208,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -20904,7 +20904,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.350000000000001,
+                        "legLength": 0.3938,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -20914,7 +20914,7 @@
                     },
                     "position": {
                         "x": 0,
-                        "y": 1.9408,
+                        "y": 1.7608,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -25715,7 +25715,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 81.5,
+            "difficulty": 82.5,
             "seed": 8025,
             "rings": [
                 {
@@ -25726,130 +25726,8 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 50,
+                                "centerDegrees": 290,
                                 "widthDegrees": 46.982540130615234
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 23,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -1.175,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 5,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": true,
-                    "keyHolder": 4,
-                    "lockAngle": 325,
-                    "keyAngle": 325,
-                    "gearWith": [
-                        1
-                    ]
-                },
-                {
-                    "shape": {
-                        "id": "R1",
-                        "type": 1,
-                        "radius": 1,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 140,
-                                "widthDegrees": 46.982540130615234
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 23,
-                        "gearPhase": 187.82608695652175
-                    },
-                    "position": {
-                        "x": 1.175,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 2,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": [
-                        0
-                    ]
-                },
-                {
-                    "shape": {
-                        "id": "R2",
-                        "type": 1,
-                        "radius": 0.75,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 215,
-                                "widthDegrees": 56
                             }
                         ],
                         "flatRatio": 0.5,
@@ -25862,8 +25740,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0,
-                        "y": 1.7405,
+                        "x": -2.2,
+                        "y": 1.2,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -25893,22 +25771,22 @@
                         "y": 1,
                         "z": 0
                     },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
+                    "locked": true,
+                    "keyHolder": 5,
+                    "lockAngle": 240,
+                    "keyAngle": 240,
                     "gearWith": []
                 },
                 {
                     "shape": {
-                        "id": "R3",
+                        "id": "R1",
                         "type": 1,
-                        "radius": 0.75,
+                        "radius": 1,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 290,
-                                "widthDegrees": 56
+                                "centerDegrees": 0,
+                                "widthDegrees": 46.982540130615234
                             }
                         ],
                         "flatRatio": 0.5,
@@ -25921,8 +25799,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 1.8219,
-                        "y": 2.0618,
+                        "x": -2.2,
+                        "y": -1.15,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -25960,13 +25838,194 @@
                 },
                 {
                     "shape": {
+                        "id": "R2",
+                        "type": 1,
+                        "radius": 1,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 180,
+                                "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 2.2,
+                        "y": -1.15,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 1,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": true,
+                    "keyHolder": 14,
+                    "lockAngle": 40,
+                    "keyAngle": 40,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "R3",
+                        "type": 1,
+                        "radius": 1,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 270,
+                                "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 23,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 0.15,
+                        "y": 1.4,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 5,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": [
+                        4
+                    ]
+                },
+                {
+                    "shape": {
                         "id": "R4",
+                        "type": 1,
+                        "radius": 1,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 225,
+                                "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 23,
+                        "gearPhase": 187.82608695652175
+                    },
+                    "position": {
+                        "x": 2.5,
+                        "y": 1.4,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 2,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": [
+                        3
+                    ]
+                },
+                {
+                    "shape": {
+                        "id": "R5",
                         "type": 1,
                         "radius": 0.75,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 175,
+                                "centerDegrees": 155,
                                 "widthDegrees": 56
                             }
                         ],
@@ -25980,8 +26039,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -1.8219,
-                        "y": 2.0618,
+                        "x": 3.55,
+                        "y": 3.2187,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -26019,13 +26078,13 @@
                 },
                 {
                     "shape": {
-                        "id": "R5",
+                        "id": "R6",
                         "type": 1,
                         "radius": 0.6,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 245,
+                                "centerDegrees": 50,
                                 "widthDegrees": 56
                             }
                         ],
@@ -26039,8 +26098,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.7723,
-                        "y": -1.1185,
+                        "x": -3.8887,
+                        "y": 2.175,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -26078,73 +26137,14 @@
                 },
                 {
                     "shape": {
-                        "id": "R6",
-                        "type": 1,
-                        "radius": 0.6,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 30,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 2.7723,
-                        "y": -1.1185,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 6,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
                         "id": "R7",
                         "type": 1,
-                        "radius": 1,
+                        "radius": 0.9,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 265,
-                                "widthDegrees": 46.982540130615234
+                                "centerDegrees": 0,
+                                "widthDegrees": 55.27
                             }
                         ],
                         "flatRatio": 0.5,
@@ -26157,8 +26157,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0,
-                        "y": -2.0352,
+                        "x": 2.2,
+                        "y": -3.4,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -26198,11 +26198,11 @@
                     "shape": {
                         "id": "R8",
                         "type": 1,
-                        "radius": 0.45,
+                        "radius": 0.55,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 10,
+                                "centerDegrees": 200,
                                 "widthDegrees": 56
                             }
                         ],
@@ -26216,67 +26216,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -3.1642,
-                        "y": 2.8368,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 4,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R9",
-                        "type": 1,
-                        "radius": 0.45,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 0,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 3.1642,
-                        "y": 2.8368,
+                        "x": 3.9854,
+                        "y": -1.7998,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -26314,13 +26255,13 @@
                 },
                 {
                     "shape": {
-                        "id": "R10",
+                        "id": "R9",
                         "type": 1,
-                        "radius": 0.5,
+                        "radius": 0.55,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 100,
+                                "centerDegrees": 0,
                                 "widthDegrees": 56
                             }
                         ],
@@ -26334,67 +26275,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.9134,
-                        "y": 0.6327,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 7,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R11",
-                        "type": 1,
-                        "radius": 0.5,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 150,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 2.9134,
-                        "y": 0.6327,
+                        "x": 0.15,
+                        "y": 3.3,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -26432,29 +26314,274 @@
                 },
                 {
                     "shape": {
-                        "id": "K0",
-                        "type": 6,
-                        "radius": 0.2200000137090683,
-                        "tubeRadius": 0.04500000178813934,
-                        "gaps": [],
+                        "id": "R10",
+                        "type": 1,
+                        "radius": 0.55,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 235,
+                                "widthDegrees": 56
+                            }
+                        ],
                         "flatRatio": 0.5,
-                        "legLength": 0.34999999999999987,
+                        "legLength": 1.2000000476837158,
                         "arcDegrees": 240,
                         "flexDepth": 0,
-                        "hook": true,
+                        "hook": false,
                         "points": [],
                         "gearTeeth": 0,
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0.9109,
-                        "y": 1.9011,
+                        "x": -3.5435,
+                        "y": -2.4935,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 9.999999999999998
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 6,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "R11",
+                        "type": 1,
+                        "radius": 0.45,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 0,
+                                "widthDegrees": 56
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 4.325,
+                        "y": 4.561,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 7,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "R12",
+                        "type": 1,
+                        "radius": 0.45,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 10,
+                                "widthDegrees": 56
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -5.1012,
+                        "y": 2.875,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 3,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "R13",
+                        "type": 1,
+                        "radius": 0.45,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 0,
+                                "widthDegrees": 56
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 5.254,
+                        "y": -1.3381,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 7,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "L0",
+                        "type": 10,
+                        "radius": 0.25999999046325684,
+                        "tubeRadius": 0.09000000357627869,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [
+                            {
+                                "x": -1.85,
+                                "y": 0
+                            },
+                            {
+                                "x": 1.85,
+                                "y": 0
+                            }
+                        ],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 0.95,
+                        "y": -1.15,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 180
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26471,7 +26598,7 @@
                     "minAngle": -180,
                     "maxAngle": 180,
                     "snapStep": 0,
-                    "colorIndex": 1,
+                    "colorIndex": 5,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -26486,7 +26613,7 @@
                 },
                 {
                     "shape": {
-                        "id": "K1",
+                        "id": "K0",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
@@ -26501,14 +26628,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -0.9109,
-                        "y": 1.9011,
+                        "x": 3.0875,
+                        "y": 2.4176,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -9.999999999999998
+                        "z": -120.00000000000001
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26540,13 +26667,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K2",
+                        "id": "K1",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.35000000000000014,
+                        "legLength": 0.3500000000000001,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26555,14 +26682,68 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.1375,
-                        "y": -0.674,
+                        "x": -2.2,
+                        "y": 0.025,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 34.99999999999998
+                        "z": 90
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 0,
+                    "colorIndex": 7,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "K2",
+                        "type": 6,
+                        "radius": 0.2200000137090683,
+                        "tubeRadius": 0.04500000178813934,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 0.35000000000000064,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": true,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -3.2176,
+                        "y": 1.7875,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -29.999999999999993
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26600,7 +26781,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3500000000000003,
+                        "legLength": 0.3500000000000001,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26609,14 +26790,68 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.1375,
-                        "y": -0.674,
+                        "x": 2.2,
+                        "y": -2.325,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 145
+                        "z": 89.99999999999999
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 0,
+                    "colorIndex": 0,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "K4",
+                        "type": 6,
+                        "radius": 0.2200000137090683,
+                        "tubeRadius": 0.04500000178813934,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 0.3499999999999996,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": true,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 3.3041,
+                        "y": -1.5519,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 160
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26648,67 +26883,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K4",
-                        "type": 6,
-                        "radius": 0.2200000137090683,
-                        "tubeRadius": 0.04500000178813934,
-                        "gaps": [],
-                        "flatRatio": 0.5,
-                        "legLength": 0.35000000000000014,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": true,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -0.5875,
-                        "y": -1.0176,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 120.00000000000001
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 0,
-                    "colorIndex": 0,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
                         "id": "K5",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.35000000000000014,
+                        "legLength": 0.3500000000000001,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26717,68 +26898,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0.5875,
-                        "y": -1.0176,
+                        "x": 0.15,
+                        "y": 2.575,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 59.99999999999999
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 0,
-                    "colorIndex": 0,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "K6",
-                        "type": 6,
-                        "radius": 0.2200000137090683,
-                        "tubeRadius": 0.04500000178813934,
-                        "gaps": [],
-                        "flatRatio": 0.5,
-                        "legLength": 0.3499999999999996,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": true,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -2.623,
-                        "y": 2.5243,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": -30.000000000000004
+                        "z": -90.00000000000001
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26810,13 +26937,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K7",
+                        "id": "K6",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3499999999999996,
+                        "legLength": 0.3499999999999998,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26825,14 +26952,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.623,
-                        "y": 2.5243,
+                        "x": -3.0309,
+                        "y": -1.9809,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -150.00000000000003
+                        "z": 45
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26864,13 +26991,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K8",
+                        "id": "K7",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.34999999999999964,
+                        "legLength": 0.34999999999999987,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26879,14 +27006,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.2791,
-                        "y": 0.4019,
+                        "x": 4.0125,
+                        "y": 4.0197,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -20.000000000000007
+                        "z": -120.00000000000001
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26918,13 +27045,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K9",
+                        "id": "K8",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.34999999999999964,
+                        "legLength": 0.35,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -26933,14 +27060,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.2791,
-                        "y": 0.4019,
+                        "x": -4.5599,
+                        "y": 2.5625,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -160
+                        "z": -29.99999999999998
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -26957,7 +27084,61 @@
                     "minAngle": -180,
                     "maxAngle": 180,
                     "snapStep": 0,
-                    "colorIndex": 4,
+                    "colorIndex": 3,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "K9",
+                        "type": 6,
+                        "radius": 0.2200000137090683,
+                        "tubeRadius": 0.04500000178813934,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 0.34999999999999964,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": true,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 4.6667,
+                        "y": -1.5519,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -160.00000000000003
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 0,
+                    "colorIndex": 7,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -26987,14 +27168,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.175,
-                        "y": 0,
+                        "x": -0.192,
+                        "y": 2.3397,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 180
+                        "z": 110
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -27041,8 +27222,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.175,
-                        "y": 0,
+                        "x": 3.5,
+                        "y": 1.4,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -27095,14 +27276,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.4714,
-                        "y": 2.4368,
+                        "x": 1,
+                        "y": -1.15,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 30
+                        "z": 90
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -27137,11 +27318,19 @@
             "timeLimit": 210,
             "jars": [
                 {
-                    "color": 4,
+                    "color": 6,
                     "count": 1
                 },
                 {
-                    "color": 3,
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 4,
                     "count": 1
                 },
                 {
@@ -27149,7 +27338,23 @@
                     "count": 1
                 },
                 {
+                    "color": 1,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
                     "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
                     "count": 1
                 },
                 {
@@ -27157,27 +27362,15 @@
                     "count": 1
                 },
                 {
-                    "color": 4,
+                    "color": 5,
                     "count": 1
                 },
                 {
-                    "color": 6,
+                    "color": 3,
                     "count": 1
                 },
                 {
                     "color": 7,
-                    "count": 1
-                },
-                {
-                    "color": 4,
-                    "count": 1
-                },
-                {
-                    "color": 6,
-                    "count": 1
-                },
-                {
-                    "color": 1,
                     "count": 1
                 },
                 {
@@ -29494,7 +29687,7 @@
                     },
                     "position": {
                         "x": -1.6,
-                        "y": -1.14,
+                        "y": -1.39,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32191,7 +32384,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 83.5,
+            "difficulty": 87,
             "seed": 8030,
             "rings": [
                 {
@@ -32202,8 +32395,130 @@
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 290,
+                                "centerDegrees": 50,
                                 "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 23,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -1.175,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 5,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": true,
+                    "keyHolder": 4,
+                    "lockAngle": 325,
+                    "keyAngle": 325,
+                    "gearWith": [
+                        1
+                    ]
+                },
+                {
+                    "shape": {
+                        "id": "R1",
+                        "type": 1,
+                        "radius": 1,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 140,
+                                "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 23,
+                        "gearPhase": 187.82608695652175
+                    },
+                    "position": {
+                        "x": 1.175,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 2,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": [
+                        0
+                    ]
+                },
+                {
+                    "shape": {
+                        "id": "R2",
+                        "type": 1,
+                        "radius": 0.75,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 215,
+                                "widthDegrees": 56
                             }
                         ],
                         "flatRatio": 0.5,
@@ -32216,8 +32531,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.2,
-                        "y": 1.2,
+                        "x": 0,
+                        "y": 1.7405,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32247,22 +32562,22 @@
                         "y": 1,
                         "z": 0
                     },
-                    "locked": true,
-                    "keyHolder": 5,
-                    "lockAngle": 240,
-                    "keyAngle": 240,
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
                     "gearWith": []
                 },
                 {
                     "shape": {
-                        "id": "R1",
+                        "id": "R3",
                         "type": 1,
-                        "radius": 1,
+                        "radius": 0.75,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 0,
-                                "widthDegrees": 46.982540130615234
+                                "centerDegrees": 290,
+                                "widthDegrees": 56
                             }
                         ],
                         "flatRatio": 0.5,
@@ -32275,8 +32590,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.2,
-                        "y": -1.15,
+                        "x": 1.8219,
+                        "y": 2.0618,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32314,194 +32629,13 @@
                 },
                 {
                     "shape": {
-                        "id": "R2",
-                        "type": 1,
-                        "radius": 1,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 180,
-                                "widthDegrees": 46.982540130615234
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 2.2,
-                        "y": -1.15,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 1,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": true,
-                    "keyHolder": 14,
-                    "lockAngle": 40,
-                    "keyAngle": 40,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R3",
-                        "type": 1,
-                        "radius": 1,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 270,
-                                "widthDegrees": 46.982540130615234
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 23,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 0.15,
-                        "y": 1.4,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 5,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": [
-                        4
-                    ]
-                },
-                {
-                    "shape": {
                         "id": "R4",
-                        "type": 1,
-                        "radius": 1,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 225,
-                                "widthDegrees": 46.982540130615234
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 23,
-                        "gearPhase": 187.82608695652175
-                    },
-                    "position": {
-                        "x": 2.5,
-                        "y": 1.4,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 2,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": [
-                        3
-                    ]
-                },
-                {
-                    "shape": {
-                        "id": "R5",
                         "type": 1,
                         "radius": 0.75,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 155,
+                                "centerDegrees": 175,
                                 "widthDegrees": 56
                             }
                         ],
@@ -32515,8 +32649,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.55,
-                        "y": 3.2187,
+                        "x": -1.8219,
+                        "y": 2.0618,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32554,13 +32688,13 @@
                 },
                 {
                     "shape": {
-                        "id": "R6",
+                        "id": "R5",
                         "type": 1,
                         "radius": 0.6,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 50,
+                                "centerDegrees": 245,
                                 "widthDegrees": 56
                             }
                         ],
@@ -32574,8 +32708,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -3.8887,
-                        "y": 2.175,
+                        "x": -2.7723,
+                        "y": -1.1185,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32613,14 +32747,14 @@
                 },
                 {
                     "shape": {
-                        "id": "R7",
+                        "id": "R6",
                         "type": 1,
-                        "radius": 0.9,
+                        "radius": 0.6,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 0,
-                                "widthDegrees": 55.27
+                                "centerDegrees": 30,
+                                "widthDegrees": 56
                             }
                         ],
                         "flatRatio": 0.5,
@@ -32633,8 +32767,67 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.2,
-                        "y": -3.4,
+                        "x": 2.7723,
+                        "y": -1.1185,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 6,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "R7",
+                        "type": 1,
+                        "radius": 1,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 265,
+                                "widthDegrees": 46.982540130615234
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": 0,
+                        "y": -2.0352,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32674,11 +32867,11 @@
                     "shape": {
                         "id": "R8",
                         "type": 1,
-                        "radius": 0.55,
+                        "radius": 0.45,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 200,
+                                "centerDegrees": 10,
                                 "widthDegrees": 56
                             }
                         ],
@@ -32692,67 +32885,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.9854,
-                        "y": -1.7998,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 6,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R9",
-                        "type": 1,
-                        "radius": 0.55,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 0,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 0.15,
-                        "y": 3.3,
+                        "x": -3.1642,
+                        "y": 2.8368,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32790,13 +32924,13 @@
                 },
                 {
                     "shape": {
-                        "id": "R10",
+                        "id": "R9",
                         "type": 1,
-                        "radius": 0.55,
+                        "radius": 0.45,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 235,
+                                "centerDegrees": 0,
                                 "widthDegrees": 56
                             }
                         ],
@@ -32810,8 +32944,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -3.5435,
-                        "y": -2.4935,
+                        "x": 3.1642,
+                        "y": 2.8368,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32849,13 +32983,72 @@
                 },
                 {
                     "shape": {
+                        "id": "R10",
+                        "type": 1,
+                        "radius": 0.5,
+                        "tubeRadius": 0.15000000596046448,
+                        "gaps": [
+                            {
+                                "centerDegrees": 100,
+                                "widthDegrees": 56
+                            }
+                        ],
+                        "flatRatio": 0.5,
+                        "legLength": 1.2000000476837158,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": false,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -2.9134,
+                        "y": 0.6327,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 15,
+                    "colorIndex": 7,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
                         "id": "R11",
                         "type": 1,
-                        "radius": 0.45,
+                        "radius": 0.5,
                         "tubeRadius": 0.15000000596046448,
                         "gaps": [
                             {
-                                "centerDegrees": 0,
+                                "centerDegrees": 150,
                                 "widthDegrees": 56
                             }
                         ],
@@ -32869,8 +33062,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 4.325,
-                        "y": 4.561,
+                        "x": 2.9134,
+                        "y": 0.6327,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -32893,188 +33086,7 @@
                     "minAngle": -180,
                     "maxAngle": 180,
                     "snapStep": 15,
-                    "colorIndex": 7,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R12",
-                        "type": 1,
-                        "radius": 0.45,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 10,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -5.1012,
-                        "y": 2.875,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 3,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "R13",
-                        "type": 1,
-                        "radius": 0.45,
-                        "tubeRadius": 0.15000000596046448,
-                        "gaps": [
-                            {
-                                "centerDegrees": 0,
-                                "widthDegrees": 56
-                            }
-                        ],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 5.254,
-                        "y": -1.3381,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 15,
-                    "colorIndex": 7,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "L0",
-                        "type": 10,
-                        "radius": 0.25999999046325684,
-                        "tubeRadius": 0.09000000357627869,
-                        "gaps": [],
-                        "flatRatio": 0.5,
-                        "legLength": 1.2000000476837158,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": false,
-                        "points": [
-                            {
-                                "x": -1.85,
-                                "y": 0
-                            },
-                            {
-                                "x": 1.85,
-                                "y": 0
-                            }
-                        ],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": 0.95,
-                        "y": -1.15,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 180
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 0,
-                    "colorIndex": 5,
+                    "colorIndex": 4,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -33104,14 +33116,68 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.0875,
-                        "y": 2.4176,
+                        "x": 0.9109,
+                        "y": 1.9011,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -120.00000000000001
+                        "z": 9.999999999999998
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 0,
+                    "colorIndex": 1,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "K1",
+                        "type": 6,
+                        "radius": 0.2200000137090683,
+                        "tubeRadius": 0.04500000178813934,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 0.34999999999999987,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": true,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -0.9109,
+                        "y": 1.9011,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -9.999999999999998
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33143,67 +33209,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K1",
-                        "type": 6,
-                        "radius": 0.2200000137090683,
-                        "tubeRadius": 0.04500000178813934,
-                        "gaps": [],
-                        "flatRatio": 0.5,
-                        "legLength": 0.3500000000000001,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": true,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -2.2,
-                        "y": 0.025,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 90
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 0,
-                    "colorIndex": 7,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
                         "id": "K2",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.35000000000000064,
+                        "legLength": 0.35000000000000014,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33212,14 +33224,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -3.2176,
-                        "y": 1.7875,
+                        "x": -2.1375,
+                        "y": -0.674,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -29.999999999999993
+                        "z": 34.99999999999998
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33257,7 +33269,7 @@
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3500000000000001,
+                        "legLength": 0.3500000000000003,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33266,14 +33278,68 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.2,
-                        "y": -2.325,
+                        "x": 2.1375,
+                        "y": -0.674,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 89.99999999999999
+                        "z": 145
+                    },
+                    "rotationAxis": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    },
+                    "pivot": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    },
+                    "startAngle": 0,
+                    "limitAngle": false,
+                    "minAngle": -180,
+                    "maxAngle": 180,
+                    "snapStep": 0,
+                    "colorIndex": 6,
+                    "slide": false,
+                    "slideAxis": {
+                        "x": 0,
+                        "y": 1,
+                        "z": 0
+                    },
+                    "locked": false,
+                    "keyHolder": -1,
+                    "lockAngle": 0,
+                    "keyAngle": 0,
+                    "gearWith": []
+                },
+                {
+                    "shape": {
+                        "id": "K4",
+                        "type": 6,
+                        "radius": 0.2200000137090683,
+                        "tubeRadius": 0.04500000178813934,
+                        "gaps": [],
+                        "flatRatio": 0.5,
+                        "legLength": 0.35000000000000014,
+                        "arcDegrees": 240,
+                        "flexDepth": 0,
+                        "hook": true,
+                        "points": [],
+                        "gearTeeth": 0,
+                        "gearPhase": 0
+                    },
+                    "position": {
+                        "x": -0.5875,
+                        "y": -1.0176,
+                        "z": 0
+                    },
+                    "eulerAngles": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 120.00000000000001
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33305,13 +33371,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K4",
+                        "id": "K5",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3499999999999996,
+                        "legLength": 0.35000000000000014,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33320,14 +33386,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.3041,
-                        "y": -1.5519,
+                        "x": 0.5875,
+                        "y": -1.0176,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 160
+                        "z": 59.99999999999999
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33344,7 +33410,7 @@
                     "minAngle": -180,
                     "maxAngle": 180,
                     "snapStep": 0,
-                    "colorIndex": 6,
+                    "colorIndex": 0,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -33359,13 +33425,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K5",
+                        "id": "K6",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3500000000000001,
+                        "legLength": 0.3499999999999996,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33374,14 +33440,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0.15,
-                        "y": 2.575,
+                        "x": -2.623,
+                        "y": 2.5243,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -90.00000000000001
+                        "z": -30.000000000000004
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33413,13 +33479,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K6",
+                        "id": "K7",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.3499999999999998,
+                        "legLength": 0.3499999999999996,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33428,14 +33494,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -3.0309,
-                        "y": -1.9809,
+                        "x": 2.623,
+                        "y": 2.5243,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 45
+                        "z": -150.00000000000003
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33467,13 +33533,13 @@
                 },
                 {
                     "shape": {
-                        "id": "K7",
+                        "id": "K8",
                         "type": 6,
                         "radius": 0.2200000137090683,
                         "tubeRadius": 0.04500000178813934,
                         "gaps": [],
                         "flatRatio": 0.5,
-                        "legLength": 0.34999999999999987,
+                        "legLength": 0.34999999999999964,
                         "arcDegrees": 240,
                         "flexDepth": 0,
                         "hook": true,
@@ -33482,14 +33548,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 4.0125,
-                        "y": 4.0197,
+                        "x": -2.2791,
+                        "y": 0.4019,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -120.00000000000001
+                        "z": -20.000000000000007
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33507,60 +33573,6 @@
                     "maxAngle": 180,
                     "snapStep": 0,
                     "colorIndex": 7,
-                    "slide": false,
-                    "slideAxis": {
-                        "x": 0,
-                        "y": 1,
-                        "z": 0
-                    },
-                    "locked": false,
-                    "keyHolder": -1,
-                    "lockAngle": 0,
-                    "keyAngle": 0,
-                    "gearWith": []
-                },
-                {
-                    "shape": {
-                        "id": "K8",
-                        "type": 6,
-                        "radius": 0.2200000137090683,
-                        "tubeRadius": 0.04500000178813934,
-                        "gaps": [],
-                        "flatRatio": 0.5,
-                        "legLength": 0.35,
-                        "arcDegrees": 240,
-                        "flexDepth": 0,
-                        "hook": true,
-                        "points": [],
-                        "gearTeeth": 0,
-                        "gearPhase": 0
-                    },
-                    "position": {
-                        "x": -4.5599,
-                        "y": 2.5625,
-                        "z": 0
-                    },
-                    "eulerAngles": {
-                        "x": 0,
-                        "y": 0,
-                        "z": -29.99999999999998
-                    },
-                    "rotationAxis": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 1
-                    },
-                    "pivot": {
-                        "x": 0,
-                        "y": 0,
-                        "z": 0
-                    },
-                    "startAngle": 0,
-                    "limitAngle": false,
-                    "minAngle": -180,
-                    "maxAngle": 180,
-                    "snapStep": 0,
-                    "colorIndex": 3,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -33590,14 +33602,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 4.6667,
-                        "y": -1.5519,
+                        "x": 2.2791,
+                        "y": 0.4019,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": -160.00000000000003
+                        "z": -160
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33614,7 +33626,7 @@
                     "minAngle": -180,
                     "maxAngle": 180,
                     "snapStep": 0,
-                    "colorIndex": 7,
+                    "colorIndex": 4,
                     "slide": false,
                     "slideAxis": {
                         "x": 0,
@@ -33644,14 +33656,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 0.15,
-                        "y": 2.4,
+                        "x": -2.175,
+                        "y": 0,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 90
+                        "z": 180
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33698,8 +33710,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.5,
-                        "y": 1.4,
+                        "x": 2.175,
+                        "y": 0,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -33752,14 +33764,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 1,
-                        "y": -1.15,
+                        "x": 2.1969,
+                        "y": 2.7113,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 90
+                        "z": 60
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -33791,30 +33803,10 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 210,
+            "timeLimit": 220,
             "jars": [
                 {
-                    "color": 6,
-                    "count": 1
-                },
-                {
-                    "color": 7,
-                    "count": 1
-                },
-                {
-                    "color": 1,
-                    "count": 1
-                },
-                {
                     "color": 4,
-                    "count": 1
-                },
-                {
-                    "color": 5,
-                    "count": 1
-                },
-                {
-                    "color": 1,
                     "count": 1
                 },
                 {
@@ -33822,15 +33814,11 @@
                     "count": 1
                 },
                 {
-                    "color": 6,
+                    "color": 5,
                     "count": 1
                 },
                 {
                     "color": 7,
-                    "count": 1
-                },
-                {
-                    "color": 4,
                     "count": 1
                 },
                 {
@@ -33838,15 +33826,27 @@
                     "count": 1
                 },
                 {
-                    "color": 5,
+                    "color": 4,
                     "count": 1
                 },
                 {
-                    "color": 3,
+                    "color": 6,
                     "count": 1
                 },
                 {
                     "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 1,
                     "count": 1
                 },
                 {
@@ -36362,7 +36362,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 57,
+            "difficulty": 55,
             "seed": 8033,
             "rings": [
                 {
@@ -37556,14 +37556,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 1.3486,
-                        "y": -0.9848,
+                        "x": 0.9161,
+                        "y": -0.9659,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 280
+                        "z": 255
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -37595,7 +37595,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 160,
+            "timeLimit": 155,
             "jars": [
                 {
                     "color": 7,
@@ -38833,7 +38833,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 87.5,
+            "difficulty": 89,
             "seed": 8035,
             "rings": [
                 {
@@ -39810,11 +39810,11 @@
                         "hook": false,
                         "points": [
                             {
-                                "x": -2.8637824638055176,
+                                "x": -1.5909902576697321,
                                 "y": 0
                             },
                             {
-                                "x": 2.8637824638055176,
+                                "x": 1.5909902576697321,
                                 "y": 0
                             }
                         ],
@@ -39822,8 +39822,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -0.525,
-                        "y": 0.525,
+                        "x": -1.425,
+                        "y": 1.425,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -40524,14 +40524,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 3.2364,
-                        "y": -3.2364,
+                        "x": 3.4457,
+                        "y": -2.9078,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 315
+                        "z": 340
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -40686,8 +40686,8 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -1.254,
-                        "y": 1.254,
+                        "x": -1.83,
+                        "y": 1.83,
                         "z": 0
                     },
                     "eulerAngles": {
@@ -40779,14 +40779,30 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 220,
+            "timeLimit": 225,
             "jars": [
                 {
-                    "color": 5,
+                    "color": 3,
                     "count": 1
                 },
                 {
-                    "color": 2,
+                    "color": 6,
+                    "count": 1
+                },
+                {
+                    "color": 4,
+                    "count": 1
+                },
+                {
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 7,
                     "count": 1
                 },
                 {
@@ -40798,39 +40814,15 @@
                     "count": 1
                 },
                 {
-                    "color": 3,
-                    "count": 1
-                },
-                {
-                    "color": 7,
-                    "count": 1
-                },
-                {
-                    "color": 3,
-                    "count": 1
-                },
-                {
-                    "color": 4,
-                    "count": 1
-                },
-                {
-                    "color": 7,
-                    "count": 1
-                },
-                {
-                    "color": 2,
-                    "count": 1
-                },
-                {
-                    "color": 3,
-                    "count": 1
-                },
-                {
                     "color": 6,
                     "count": 1
                 },
                 {
                     "color": 7,
+                    "count": 1
+                },
+                {
+                    "color": 4,
                     "count": 1
                 },
                 {
@@ -40838,11 +40830,19 @@
                     "count": 1
                 },
                 {
-                    "color": 6,
+                    "color": 5,
                     "count": 1
                 },
                 {
-                    "color": 4,
+                    "color": 3,
+                    "count": 1
+                },
+                {
+                    "color": 2,
+                    "count": 1
+                },
+                {
+                    "color": 2,
                     "count": 1
                 },
                 {
@@ -43397,14 +43397,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.3983,
-                        "y": 1.5148,
+                        "x": -2.2781,
+                        "y": 1.6156,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 135
+                        "z": 125
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -43451,14 +43451,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.3983,
-                        "y": 1.5148,
+                        "x": 2.2781,
+                        "y": 1.6156,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 45
+                        "z": 55
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -43602,7 +43602,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 57.5,
+            "difficulty": 60,
             "seed": 8038,
             "rings": [
                 {
@@ -44693,14 +44693,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 1.35,
-                        "y": 0,
+                        "x": 1.3622,
+                        "y": 0.1389,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 180
+                        "z": 170
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -44840,7 +44840,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 160,
+            "timeLimit": 165,
             "jars": [
                 {
                     "color": 1,
@@ -46115,14 +46115,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -2.1712,
-                        "y": -1.0878,
+                        "x": -2.1409,
+                        "y": -0.9161,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 175
+                        "z": 165
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -46266,7 +46266,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 91.5,
+            "difficulty": 95,
             "seed": 8040,
             "rings": [
                 {
@@ -48214,14 +48214,14 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": 2.7,
-                        "y": -1.9544,
+                        "x": 1.6715,
+                        "y": -0.4856,
                         "z": 0
                     },
                     "eulerAngles": {
                         "x": 0,
                         "y": 0,
-                        "z": 300
+                        "z": 130
                     },
                     "rotationAxis": {
                         "x": 0,
@@ -48253,7 +48253,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 230,
+            "timeLimit": 235,
             "jars": [
                 {
                     "color": 6,

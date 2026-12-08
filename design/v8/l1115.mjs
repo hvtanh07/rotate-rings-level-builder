@@ -57,10 +57,11 @@ export const L = {
     b.pinBar(hL, .4, 1).pinBar(hR, .4, -1).pin(Lp, 270).pin(Rp, 270);
     const kL = b.ring(-1.9, y + 1.45, {r: .85, c: C.green, gap: g(o, 0) ?? 90}); b.hookBar(kL, hL, [-1.9, y]);
     const kl = nb(b, kL, 135, {r: .55, c: C.yellow, gap: g(o, 8)}); b.arm(kl, kL);
-    const BL = b.ring(-1.55, y - 1.05, {c: C.orange, gap: g(o, 1) ?? 200}), BR = b.ring(1.55, y - 1.05, {c: C.orange, gap: g(o, 2) ?? 340});
-    const T = b.ring(0, -2.85, {r: 1.05, c: C.red, gap: g(o, 3)}), dc = b.ring(0, -1.1, {r: .35, c: C.cyan, gap: 90}); b.pin(dc, 270);
+    const dy = o.dy ?? 0, BL = b.ring(-1.55, y - 1.05 - dy, {c: C.orange, gap: g(o, 1) ?? 200}), BR = b.ring(1.55, y - 1.05 - dy, {c: C.orange, gap: g(o, 2) ?? 340});
+    const T = b.ring(0, -2.85 - dy, {r: 1.05, c: C.red, gap: g(o, 3)}), dc = b.ring(0, -1.1 - dy, {r: .35, c: C.cyan, gap: 90}); b.pin(dc, 270);
     b.arm(T, BL).arm(T, BR).bomb(BL, o.bl ?? 45).bomb(BR, o.br ?? 135);
-    return {b, trap: T, order: [hR, kl, dc, Rp, hL, kL, Lp, BL, BR, T]};
+    const ord0 = [hR, kl, dc, Rp, hL, kL, Lp, BL, BR, T];
+    return {b, trap: T, order: o.ord ? o.ord.map(k => ord0[k]) : ord0};
   }},
 };
 export function build(n, o = {}) {
