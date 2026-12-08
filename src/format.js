@@ -291,8 +291,8 @@ export function restShape(r) {
     out.push({a: tail, b: head, r: w});
     if (r.shape.hook) out.push({a: head, b: head, r: r.shape.radius * .62 + r.shape.tubeRadius * 1.1});
   } else if (t === TYPE.PIN) {
-    const p = P(r), d = dirOf(r), L = r.shape.legLength * .55, e = {x: p.x + d.x * L, y: p.y + d.y * L};
-    out.push({a: p, b: e, r: .05}, {a: e, b: e, r: r.shape.radius * .75}, {a: p, b: p, r: r.shape.radius * .6});
+    // a pin is one round knob right on its spot, nothing sticks out (designer, 2026-12-08)
+    const p = P(r); out.push({a: p, b: p, r: r.shape.radius * .75});
   } else if (t === TYPE.BAR) {
     const pts = barPoints(r);
     for (let k = 0; k + 1 < pts.length; k++) out.push({a: pts[k], b: pts[k + 1], r: r.shape.tubeRadius});
@@ -376,6 +376,16 @@ export function check(lv) {
         for (let s = 0; s <= n && !hit; s++) { const p = {x: a.x + (e.x - a.x) * s / n, y: a.y + (e.y - a.y) * s / n};
           if (band - Math.abs(dist(p, c) - q.shape.radius) > .02 && !inGap(q, 0, p)) hit = true; } }
       if (hit) add('warn', `${pname(lv, i)} lies on the tube of ${pname(lv, j)}: move it into a gap or away.`, i); }); });
+  // a ring is one piece with at most one gap (designer, 2026-12-08)
+  lv.rings.forEach((r, i) => { if (r.shape.type === TYPE.RING && r.shape.gaps.length > 1) add('warn', `${pname(lv, i)} has ${r.shape.gaps.length} gaps: a ring has at most one gap.`, i); });
+  // two rings must not hook each other (designer, 2026-12-08)
+  { const arms = locks.filter(k => k.kind === 'arm' && owner[k.piece] !== undefined).map(k => [owner[k.piece], k.ring]);
+    arms.forEach(([a, b]) => { if (a < b && arms.some(([c, d]) => c === b && d === a)) add('warn', `${pname(lv, a)} and ${pname(lv, b)} hook each other: their arms block each other.`, a); }); }
+  // a pin keeps clear of rings it does not stand on (designer, 2026-12-08: a pin squeezed next to a ring looks bad)
+  lv.rings.forEach((r, i) => { if (r.shape.type !== TYPE.PIN) return; const k = locks.find(L => L.piece === i), kr = r.shape.radius * .75;
+    lv.rings.forEach((q, j) => { if (!isRing(q) || (k && k.ring === j)) return;
+      const gap = Math.abs(dist(P(r), P(q)) - q.shape.radius) - q.shape.tubeRadius - kr;
+      if (gap < .12) add('warn', `${pname(lv, i)} sits too close to ${pname(lv, j)}: give it some room.`, i); }); });
   const t = lv.tutorialRing;
   if (t !== -1 && (!lv.rings[t] || !isRing(lv.rings[t]))) add('warn', `tutorialRing ${t} is not a ring.`);
   return out;

@@ -14,7 +14,7 @@ const newJar = j => (j = jarOf(j), {c: j.color, need: Math.max(1, j.count || 1),
 export const jarPiece = r => (isRing(r) || r.shape.type === TYPE.BAR) && r.colorIndex >= 0;
 export const slotKey = s => s ? s.c + '/' + s.have + '/' + s.need : '-';
 // JAR_RULE.freeze (prototype 2026-12-02): a freed piece waiting for its jar cannot move until its jar comes
-export const JAR_RULE = {freeze: false, tray: 0, solidWait: true}; // tray > 0: more than this many pieces waiting = lose (prototype)
+export const JAR_RULE = {freeze: false, tray: 0, solidWait: false, ghostWait: true}; // tray > 0: more than this many pieces waiting = lose (prototype)
 export const JAR_SLOTS = 4; // jars on screen at once (GDD 1.2; a 5th slot behind an ad is not part of the level)
 const STEP = 2; // degrees per sweep step; smaller than the narrowest gap in the sample levels (12°)
 
@@ -190,7 +190,7 @@ function barBump(g, i, s0, s1) {
   const t0 = [...g.turn], t1 = [...g.turn]; t0[i] = s0; t1[i] = s1;
   const A0 = shapeAt(g, i, t0), A1 = shapeAt(g, i, t1), pts0 = barPointsAt({...g, turn: t0}, i), pts1 = barPointsAt({...g, turn: t1}, i), tb = R[i].shape.tubeRadius;
   for (let o = 0; o < R.length; o++) {
-    if (o === i || !g.alive[o]) continue;
+    if (o === i || !g.alive[o] || ghost(g, o) || ghost(g, i)) continue;
     const t = R[o].shape.type;
     if (isRing(R[o])) { if (tubeOverlap(pts1, tb, R[o], g.turn[o]) > tubeOverlap(pts0, tb, R[o], g.turn[o]) + 1e-9) return {piece: i, by: o}; continue; }
     if (!SOLID[t] || own.has(o) || t === TYPE.BOMB || g.host[o] === i) continue;
@@ -262,13 +262,20 @@ function waitingHook(g, m, o) {
   const cm = carrierOf(g, m);
   return cm !== undefined && g.parked.includes(cm) && !g.locks.some(L => L.on && L.piece === m && L.ring === o);
 }
+// JAR_RULE.ghostWait (designer, 2026-12-08): a piece that waits for its jar still turns, and it blocks nothing:
+// other rings turn through it and its arms, and it turns through them.
+export function ghost(g, i) {
+  if (!JAR_RULE.ghostWait || !g.jars || !g.parked.length) return false;
+  if (g.parked.includes(i)) return true;
+  const c = carrierOf(g, i); return c !== undefined && g.parked.includes(c);
+}
 function bumpOf(g, moving, turn0, turn1) {
   const R = g.lv.rings;
   // a ring's tube cannot turn into a bar: a bar that runs into a ring keeps it from turning past the bar (designer, 2026-11-26)
   for (const j of moving) {
     if (!g.alive[j]) continue;
     for (let b = 0; b < R.length; b++) {
-      if (!g.alive[b] || R[b].shape.type !== TYPE.BAR) continue;
+      if (!g.alive[b] || R[b].shape.type !== TYPE.BAR || ghost(g, j) || ghost(g, b)) continue;
       const pts = barPointsAt(g, b), tb = R[b].shape.tubeRadius;
       if (tubeOverlap(pts, tb, R[j], turn1[j]) > tubeOverlap(pts, tb, R[j], turn0[j]) + 1e-9) return {piece: j, by: b};
     }
@@ -280,11 +287,11 @@ function bumpOf(g, moving, turn0, turn1) {
   for (let m = 0; m < R.length; m++) {
     if (!g.alive[m]) continue;
     const t = R[m].shape.type;
-    if (t !== TYPE.CONNECTOR && t !== TYPE.PIN) continue;
+    if ((t !== TYPE.CONNECTOR && t !== TYPE.PIN) || ghost(g, m)) continue;
     const cm = carrierOf(g, m), carried = cm !== undefined && moving.has(cm);
     let A0 = null, A1 = null;
     for (const o of carried ? R.keys() : moving) {
-      if (o === cm || !g.alive[o] || !isRing(R[o]) || (lk.has(m + ':' + o) && !waitingHook(g, m, o))) continue;
+      if (o === cm || !g.alive[o] || !isRing(R[o]) || ghost(g, o) || (lk.has(m + ':' + o) && !waitingHook(g, m, o))) continue;
       if (!carried && !moving.has(o)) continue;
       if (!A0) { A0 = shapeAt(g, m, turn0); A1 = shapeAt(g, m, turn1); }
       let d1 = 0, d0 = 0;
@@ -296,12 +303,12 @@ function bumpOf(g, moving, turn0, turn1) {
     }
   }
   for (let m = 0; m < R.length; m++) {
-    if (!g.alive[m] || !SOLID[R[m].shape.type]) continue;
+    if (!g.alive[m] || !SOLID[R[m].shape.type] || ghost(g, m)) continue;
     const cm = carrierOf(g, m); if (cm === undefined || !moving.has(cm)) continue;
     const cand = candidates(g, m); if (!cand.length) continue;
     const A0 = shapeAt(g, m, turn0), A1 = shapeAt(g, m, turn1);
     for (const o of cand) {
-      if (!g.alive[o]) continue;
+      if (!g.alive[o] || ghost(g, o)) continue;
       const co = carrierOf(g, o);
       if (co === cm) continue;
       if (co !== undefined && moving.has(co) && o < m) continue; // pair already checked from the other side
