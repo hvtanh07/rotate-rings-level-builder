@@ -5041,7 +5041,7 @@
                 "z": -1
             },
             "tier": 0,
-            "difficulty": 34,
+            "difficulty": 26.5,
             "seed": 8007,
             "rings": [
                 {
@@ -5471,11 +5471,11 @@
                         "hook": false,
                         "points": [
                             {
-                                "x": -1.6,
+                                "x": -1.15,
                                 "y": 0
                             },
                             {
-                                "x": 1.6,
+                                "x": 1.15,
                                 "y": 0
                             }
                         ],
@@ -5483,7 +5483,7 @@
                         "gearPhase": 0
                     },
                     "position": {
-                        "x": -0.6,
+                        "x": -0.15,
                         "y": 0,
                         "z": 0
                     },
@@ -5900,7 +5900,7 @@
                 }
             ],
             "tutorialRing": -1,
-            "timeLimit": 115,
+            "timeLimit": 100,
             "jars": [
                 {
                     "color": 5,
