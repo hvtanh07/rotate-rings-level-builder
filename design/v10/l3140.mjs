@@ -19,7 +19,7 @@ export const L = {
     const s = b.at(0, 1, C.red); b.link(s, A).link(s, B);
     const a1 = b.at(-3, 0, C.blue), a2 = b.at(-2, 1, C.green), b1 = b.at(3, 0, C.pink), b2 = b.at(2, -1, C.cyan), b3 = b.at(2, 1, C.purple);
     for (const x of [a1, a2]) b.link(x, A); for (const x of [b1, b2, b3]) b.link(x, B);
-    const k = b.at(-1, -2, C.pink), fl = b.at(-2, -3, C.cyan), f = b.at(-3, -2, C.red); b.link(fl, k).link(f, fl); b.R[f].gap = o.fg ?? 270; const t = b.at(0, -1, C.green); b.link(t, k).link(t, B);
+    const k = b.at(-1, -2, C.pink), fl = b.at(-2, -3, C.cyan), f = b.at(-3, -2, C.red); b.link(fl, k).link(f, fl); b.R[f].gap = o.fg ?? 270; const t = b.at(0, -1, C.green); b.link(t, k).link(t, A);
     if (o.d !== 0) { const d1 = b.at(-1, 2, C.orange), d2 = b.at(1, 2, C.blue); b.link(d1, s).link(d2, s); }
     b.poke(A, 120, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); return b; }},
   // L2 + T2: the bar in the left ring is the key of the lock ring under it. The bar slides out to the right, but the crank
@@ -82,7 +82,7 @@ export const L = {
     const K = b.at(-2, -1, C.purple, {closed: true}), k1 = b.at(-3, -2, C.cyan), k2 = b.at(-1, -2, C.green); b.link(k1, K).link(k2, K);
     b.armTo(K, b.on(A, o.ka ?? 100)); if (o.ba !== -1) b.bomb(A, o.ba ?? 150);
     const X = b.at(-3, 0, C.pink), x1 = b.at(-4, 1, C.orange); b.link(X, x1);
-    const a1 = b.at(-2, 1, C.blue), s = b.at(0, 1, C.red); b.link(a1, A).link(s, A).link(s, B); b.link(x1, a1);
+    const a1 = b.at(-2, 1, C.blue), s = b.at(0, 1, C.red); b.link(a1, A).link(s, a1); b.link(x1, a1);
     const t = b.at(0, -1, C.orange), b1 = b.at(3, 0, C.pink), b2 = b.at(2, -1, C.cyan), b3 = b.at(2, 1, C.purple); for (const x of [t, b1, b2, b3]) b.link(x, B);
     if (o.k3 !== 0) b.link(t, k2); return b; }},
   // T2 + J: the top ring must turn far to let its two kids go. It hangs on the lower-left ring; once that lets go, its

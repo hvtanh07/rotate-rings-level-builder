@@ -1,0 +1,2 @@
+{"ba":205,"q":1} solvable: true
+{"ba":-1,"q":1} solvable: false

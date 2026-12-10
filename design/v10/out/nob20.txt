@@ -1,0 +1,2 @@
+{"ba":160} solvable: true
+{"ba":-1} solvable: false

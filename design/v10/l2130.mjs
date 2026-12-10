@@ -33,7 +33,7 @@ export const L = {
     b.link(l1, l).link(l2, l).link(r1, r).link(r2, r);
     const t = b.at(0, -2, C.cyan), u = b.at(0, 2, C.purple); b.link(t, l1).link(t, r1).link(u, l2).link(u, r2);
     const k = b.at(-3, -1, C.yellow), fl = b.at(-5, -1, C.cyan), f = b.at(-6, 0, C.red, {closed: true}); b.link(l1, k).link(fl, k).link(fl, f);
-    const M = b.at(-5, 1, C.orange, {closed: true}), m = b.at(-4, 2, C.green), w = b.at(-6, 2, C.pink); b.link(m, M).link(w, m); b.bomb(M, o.ba ?? 180);
+    const M = b.at(-5, 1, C.orange, {closed: true}), m = b.at(-4, 2, C.green), w = b.at(-6, 2, C.pink); b.link(m, M).link(w, m); if (o.ba !== -1) b.bomb(M, o.ba ?? 180);
     b.poke(l, 180, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); return b; }},
   // G2 + L2 + M1 hard: three gears in a row, each meshed only with the next, turn as one (the middle one the other way).
   // The bar in the left gear is the key of the locked ring below and holds the whole train still until it slides out
@@ -47,7 +47,7 @@ export const L = {
     const k = b.at(-2, -2, C.cyan), fl = b.at(-3, -3, C.purple), f = b.at(-4, -2, C.red); b.link(fl, k).link(f, fl); b.R[f].gap = o.fg ?? 150;
     const h = b.poke(A, 120, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); b.lock(Lk, h);
     const K = b.at(0, -2, C.purple, {closed: true}); b.link(t, K).link(c1, K);
-    const M = b.at(1, -3, C.orange, {closed: true}), z = b.at(2, -2, C.cyan), m = b.at(-1, -3, C.green); b.link(z, c2).link(m, M); b.bomb(M, o.ba ?? 270); return b; }},
+    const M = b.at(1, -3, C.orange, {closed: true}), z = b.at(2, -2, C.cyan), m = b.at(-1, -3, C.green); b.link(z, c2).link(m, M); if (o.ba !== -1) b.bomb(M, o.ba ?? 270); return b; }},
   // T2 + M1: the hub's stub hits a neighbour on the short way round, so it must turn the long way. On the left, a knot
   // (closed ring hooked by two rings) that only the bomb ring below it breaks; nudged the other way it blows up the hub's wing.
   26: {name: 'Crank fuse', params: {s: [0, 30, 150, 210, 270, 330], ba: [25, 30, 35], ka: [85, 95, 105]}, make(o = {}) { const b = new G(), h = b.at(0, 0, C.yellow);
@@ -91,7 +91,7 @@ export const L = {
     b.link(SW, T).link(SE, T).link(E, SE).link(NW, NE).link(W, NW);
     const w1 = b.at(-3, -1, C.cyan), e1 = b.at(3, -1, C.orange); b.link(w1, W).link(e1, E);
     const l1 = b.at(-3, 1, C.green), r1 = b.at(3, 1, C.pink); b.link(l1, DL).link(r1, DR);
-    const K = b.at(4, 0, C.purple, {closed: true}), M = b.at(5, 1, C.orange, {closed: true}), r2 = b.at(4, 2, C.green); b.link(r1, K).link(e1, K).link(r2, M); b.bomb(M, o.ba ?? 150);
+    const K = b.at(4, 0, C.purple, {closed: true}), M = b.at(5, 1, C.orange, {closed: true}), r2 = b.at(4, 2, C.green); b.link(r1, K).link(e1, K).link(r2, M); if (o.ba !== -1) b.bomb(M, o.ba ?? 150);
     if (o.n) { const n = b.at(0, -4, C.orange); b.link(n, NW).link(n, NE); }
     b.poke(W, 0, {in: .75, len: 1.25, t: o.xt ?? .65, c: C.orange}); b.poke(NE, o.ya ?? 250, {in: .75, len: 1.4, t: o.yt ?? .62, c: C.purple}); return b; }},
 };

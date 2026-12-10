@@ -4,12 +4,12 @@ const [N, tries, sd, target] = process.argv.slice(2).map(Number);
 let s = sd || 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const P = L[N].params || {}, base = L[N].make({}), out = [];
 const free = base.R.map((q, i) => i).filter(i => !base.R[i].closed && base.R[i].gap === undefined);
-const ok = (i, a) => { const q = base.R[i], gw = q.gw || GW, h = [...base.holds(i), ...base.tails(i), ...base.bombs.filter(([x]) => x === i).map(([, a]) => a)]; return h.every(x => Math.abs(((a - x) % 360 + 540) % 360 - 180) > gw / 2 + (+process.env.M || 5)); };
+const ok = (i, a) => { const q = base.R[i], gw = q.gw || GW, h = [...base.holds(i), ...base.tails(i), ...base.bombs.filter(([x]) => x === i).map(([, a]) => a), ...base.meshDirs(i)]; return h.every(x => Math.abs(((a - x) % 360 + 540) % 360 - 180) > gw / 2 + (+process.env.M || 5)); };
 const cand = free.map(i => { const c = []; for (let a = 0; a < 360; a += 5) if (ok(i, a)) c.push(a); return c; });
 for (let t = 0; t < tries; t++) {
   const Gs = {}, o = {}; free.forEach((i, k) => { if (t > 0 && cand[k].length) Gs[i] = cand[k][Math.floor(rnd() * cand[k].length)]; });
   for (const [k, v] of Object.entries(P)) o[k] = v[Math.floor(rnd() * v.length)];
-  const b = L[N].make(o), ok2 = free.every(i => Gs[i] === undefined || [...b.holds(i), ...b.tails(i), ...b.bombs.filter(([x]) => x === i).map(([, a]) => a)].every(x => Math.abs(((Gs[i] - x) % 360 + 540) % 360 - 180) > (b.R[i].gw || GW) / 2 + (+process.env.M || 5)));
+  const b = L[N].make(o), ok2 = free.every(i => Gs[i] === undefined || [...b.holds(i), ...b.tails(i), ...b.bombs.filter(([x]) => x === i).map(([, a]) => a), ...b.meshDirs(i)].every(x => Math.abs(((Gs[i] - x) % 360 + 540) % 360 - 180) > (b.R[i].gw || GW) / 2 + (+process.env.M || 5)));
   if (!ok2) continue;
   const lv = finish(b, N, {G: Gs, quick: +(process.env.Q || 3000)}); if (!lv) { if (process.env.V) console.log('x quick'); continue; } const m = measure(lv);
   if (m.w.filter(w => !/ring count/.test(w)).length || !m.line) { if (process.env.V) console.log('x', m.w[0], m.line); continue; }

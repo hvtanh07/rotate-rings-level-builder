@@ -23,9 +23,11 @@ export class G extends Lv {
     return this.ring(+(A.x + a * ux - s * h * uy).toFixed(4), +(A.y + a * uy + s * h * ux).toFixed(4), {r, c: col, gw: o.gw ?? (r > R ? BGW : GW), gap: o.gap, closed: o.closed}); }
   // a ring touching ring i at angle a (world degrees)
   nb(i, a, col, o = {}) { const A = this.R[i], r = o.r ?? R, d = A.r + r + SEP; return this.ring(+(A.x + d * Math.cos(a * Math.PI / 180)).toFixed(4), +(A.y + d * Math.sin(a * Math.PI / 180)).toFixed(4), {r, c: col, gw: o.gw ?? (r > R ? BGW : GW), gap: o.gap, closed: o.closed}); }
+  // directions from ring i to the gears it meshes with: a gap there at the start would leave the pair unmeshed (designer 2026-12-10)
+  meshDirs(i) { return this.gears.filter(p => p.includes(i)).map(([a, b]) => { const o = this.R[a === i ? b : a], q = this.R[i]; return Math.atan2(o.y - q.y, o.x - q.x) * 180 / Math.PI; }); }
   // gap as far as possible from every hook on the ring and every arm it owns (wide gaps leave little room)
   autoGap(i) {
-    const q = this.R[i], gw = q.gw || GW, h = [...this.holds(i), ...this.tails(i), ...this.bombs.filter(([b]) => b === i).map(([, a]) => a)];
+    const q = this.R[i], gw = q.gw || GW, h = [...this.holds(i), ...this.tails(i), ...this.bombs.filter(([b]) => b === i).map(([, a]) => a), ...this.meshDirs(i)];
     if (!h.length) return 90;
     let best = 90, bs = -1;
     for (let a = 0; a < 360; a += 5) { const d = Math.min(...h.map(x => Math.abs(((a - x) % 360 + 540) % 360 - 180))); if (d > bs + 1e-9) { bs = d; best = a; } }
