@@ -1,2 +1,2 @@
-import {L as A} from './l110.mjs'; import {L as B} from './l1120.mjs';
-export const L = {...A, ...B};
+import {L as A} from './l110.mjs'; import {L as B} from './l1120.mjs'; import {L as C2} from './l2130.mjs';
+export const L = {...A, ...B, ...C2};

@@ -1,7 +1,7 @@
 // v10 lattice helpers (designer 2026-12-10: layout like the reference game: triangular lattice, one ring size, wide gaps,
 // connectors where two tubes almost touch; keep one puzzle per level and the difficulty check).
 import {Lv, C} from '../lib.mjs';
-import {jarOrder, searchSolve} from '../../src/engine.js';
+import {jarOrder, searchSolve, newGame, playMove, jarPiece} from '../../src/engine.js';
 import {playtestFast, score} from '../lib.mjs';
 import {strict} from '../v9/lib9.mjs';
 export {C};
@@ -36,8 +36,9 @@ export class G extends Lv {
 export function finish(b, n, o = {}) {
   const lv = b.build({id: `level_${String(n).padStart(3, '0')}`, tier: 0, seed: 10000 + n, G: o.G});
   lv.jars = [];
-  if (o.quick && (strict(lv).w.some(w => /group|frame/.test(w)) || !searchSolve(lv, 'block', o.quick))) return null;
-  lv.jars = jarOrder(lv, {cap: o.cap ?? 2, look: o.look ?? 2});
+  let line = null;
+  if (o.quick && (strict(lv).w.some(w => /group|frame/.test(w)) || !(line = searchSolve(lv, 'block', o.quick)))) return null;
+  lv.jars = line ? jarsFrom(lv, line, o.cap ?? 2, o.look ?? 2) : jarOrder(lv, {cap: o.cap ?? 2, look: o.look ?? 2});
   return lv;
 }
 export function measure(lv, {quick = 0} = {}) {
@@ -45,4 +46,17 @@ export function measure(lv, {quick = 0} = {}) {
   if (quick && !searchSolve(lv, 'block', quick)) return {d: null, line: null, w: st.w, rings: st.rings, frame: st.frame};
   const line = searchSolve(lv, 'block', 40000), t = playtestFast(lv);
   return {d: score(t), min: t.minMoves, stuck: t.stuckRate, rings: st.rings, frame: st.frame, line: line ? line.length : null, w: st.w};
+}
+
+// jar queue from a known winning line (same rule as engine jarOrder, without the slow bot)
+export function jarsFrom(lv, line, cap = 2, look = 2) {
+  const g = newGame(JSON.parse(JSON.stringify({...lv, jars: []}))), ord = [];
+  const take = () => g.alive.forEach((a, i) => { if (!a && jarPiece(lv.rings[i]) && !ord.includes(i)) ord.push(i); });
+  take(); for (const m of line) { playMove(g, m.ring, m.delta); take(); }
+  lv.rings.forEach((q, i) => { if (jarPiece(q) && !ord.includes(i)) ord.push(i); });
+  const order = ord.map(i => lv.rings[i].colorIndex), used = order.map(() => false), out = [];
+  order.forEach((c, k) => { if (used[k]) return; used[k] = true; let n = 1;
+    for (let j = k + 1; j < order.length && j <= k + look && n < cap; j++) if (!used[j] && order[j] === c) { used[j] = true; n++; }
+    out.push({color: c, count: n}); });
+  return out;
 }
