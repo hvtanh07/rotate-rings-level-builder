@@ -74,12 +74,13 @@ export const L = {
   // J + M3: a bar pokes up into the middle ring; the left top ring hooks the bar (a knot), so only the bomb on the right
   // top ring can break it. Then the middle ring must turn far, and its freed arm jams into the left ring: clear the
   // left side from the bottom up first.
-  29: {name: 'Jam fuse', params: {bl: [.35, .4], ba: [120, 130, 140], pt: [.1, .15, .2]}, make(o = {}) { const b = new G();
+  29: {name: 'Jam fuse', params: {bl: [1.45, 1.5], ba: [80, 85, 90], pt: [.55, .6], bra: [98, 100, 102]}, make(o = {}) { const b = new G();
     const T = b.at(0, 0, C.blue), A = b.at(-1, 1, C.red), B = b.at(1, 1, C.yellow); b.link(T, A).link(B, T);
     const DL = b.at(-2, 2, C.green), DR = b.at(2, 2, C.orange), Lf = b.at(-2, 0, C.orange), l1 = b.at(-3, 1, C.cyan), r1 = b.at(3, 1, C.pink);
     b.link(DL, A).link(l1, DL).link(Lf, l1).link(DR, B).link(r1, DR);
-    const NW = b.at(-1, -1, C.pink), NE = b.at(1, -1, C.cyan), Rt = b.at(2, 0, C.purple); b.link(Rt, NE);
-    const h = b.poke(T, 90, {in: .75, len: o.bl ?? .4, t: o.pt ?? .15, c: C.orange}); b.hookBar(NW, h, [b.R[T].x, b.R[T].y + .8 + (o.bl ?? .4) - .08]); if (o.ba !== -1) b.bomb(NE, o.ba ?? 130);
+    const NE = b.at(1, -1, C.cyan), Rt = b.at(2, 0, C.purple), Kt = b.at(0, -2, C.pink); b.link(Rt, NE);
+    const ba = o.bra ?? 100, tip = .8 + (o.bl ?? 1.5), h = b.poke(T, ba, {in: .75, len: o.bl ?? 1.5, t: o.pt ?? .55, c: C.orange});
+    b.hookBar(Kt, h, b.on(T, 0).map((_, k) => k ? b.R[T].y + (tip - .05) * Math.sin(ba * Math.PI / 180) : b.R[T].x + (tip - .05) * Math.cos(ba * Math.PI / 180))); if (o.ba !== -1) b.bomb(NE, o.ba ?? 85);
     if (o.dd !== 0) { const d1 = b.at(-3, 3, C.purple), d2 = b.at(3, 3, C.blue); b.link(d1, DL).link(d2, DR); } return b; }},
   // G2 + T5 + B4 + M1 hard (knot and bomb on the right wing): the big gate gear meshes with both wing gears, so one turn moves all three gaps (the wings turn
   // the same way, the gate the other). Above the gate, a ring of six holds two bars in each other's way: the diagonal
