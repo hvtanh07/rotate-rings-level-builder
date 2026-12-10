@@ -25,15 +25,17 @@ export const L = {
     b.link(SW, Bg).link(SE, Bg).link(E, SE).link(NW, NE).link(W, NW);
     const n = b.at(0, -2, C.orange), e1 = b.at(3, -1, C.yellow), w1 = b.at(-3, 1, C.cyan); b.link(n, NW).link(n, NE).link(e1, E).link(w1, W);
     b.poke(W, 0, {in: .75, len: 1.25, t: o.xt ?? .65, c: C.orange}); b.poke(NE, o.ya ?? 250, {in: .75, len: 1.4, t: o.yt ?? .62, c: C.purple}); return b; }},
-  // M2 aim: two closed bomb rings side by side, a knot beside each. Each bomb can reach its knot one way;
-  // the other way it hits the top ring that both bomb rings need. Big ring hangs under both.
-  14: {name: 'Twin fuses', params: {b1: [205, 210, 215], b2: [325, 330, 335]}, make(o = {}) { const b = new G();
-    const B1 = b.at(-1, -1, C.orange, {closed: true}), B2 = b.at(1, -1, C.orange, {closed: true}), K1 = b.at(-3, -1, C.purple, {closed: true}), K2 = b.at(3, -1, C.purple, {closed: true});
-    b.bomb(B1, o.b1 ?? 210).bomb(B2, o.b2 ?? 330);
-    const h = b.at(-2, 0, C.yellow), j = b.at(2, 0, C.yellow); b.link(h, K1).link(j, K2);
-    const p1 = b.at(-4, -2, C.pink), p2 = b.at(-4, 0, C.green), q1 = b.at(4, -2, C.pink), q2 = b.at(4, 0, C.green); b.link(p1, K1).link(p2, K1).link(q1, K2).link(q2, K2);
-    const Bg = b.at(0, -2, C.red); b.link(Bg, B1).link(Bg, B2);
-    if (o.tails) { const a1 = b.at(-3, -3, C.cyan), a2 = b.at(3, -3, C.cyan); b.link(a1, p1).link(a2, q1); } return b; }},
+  // M2 aim once: one closed bomb ring sits between the knot (closed purple ring) and a pink ring the right side needs.
+  // One nudge toward the knot breaks it; the other way blows up the pink ring and the knot stays forever.
+  // The rest is a slow untangle: the right-hand cluster comes apart in order, the knot's holders each keep a tail.
+  14: {name: 'Aim', params: {ba: [205, 210, 215], q: [1]}, make(o = {}) { const b = new G();
+    const B = b.at(0, 0, C.orange, {closed: true}), K = b.at(-2, 0, C.purple, {closed: true}); b.bomb(B, o.ba ?? 210);
+    const p1 = b.at(-3, -1, C.green), p2 = b.at(-3, 1, C.yellow); b.link(p1, K).link(p2, K);
+    if (o.q) { const q1 = b.at(-4, -2, C.cyan), q2 = b.at(-4, 2, C.blue); b.link(q1, p1).link(q2, p2); }
+    const t = b.at(-1, -1, C.red); b.link(t, B);
+    const h = b.at(-1, 1, C.pink), S = b.at(1, 1, C.cyan), N = b.at(1, -1, C.yellow), E = b.at(2, 0, C.red); b.link(h, S).link(S, E).link(N, E);
+    const n1 = b.at(0, -2, C.blue), s1 = b.at(2, 2, C.green), e1 = b.at(3, -1, C.orange);
+    b.link(n1, N).link(s1, S).link(e1, E); if (o.e2) { const e2 = b.at(3, 1, C.purple); b.link(e2, s1); } return b; }},
   // M3 + T6 hard: a bar pokes into the top ring; the left ring hooks the bar (a knot), so only the bomb on the right
   // ring can break it. Then the top ring turns, and the big closed ring in the middle leaves last.
   15: {name: 'Crown', params: {bl: [.35, .4], ba: [120, 130, 140], pt: [.1, .15, .2]}, make(o = {}) { const b = new G(), Cc = b.bigAt(0, 1, C.red, {closed: true});
@@ -43,7 +45,8 @@ export const L = {
     const q = b.R[NW]; b.hookBar(NW, h, [b.R[T].x, b.R[T].y + .8 + (o.bl ?? .4) - .08]); b.bomb(NE, o.ba ?? 130);
     b.link(Lf, T).link(Rt, T).link(Rt, NE).link(Lf, NW);
     const dl1 = b.at(-3, 3, C.cyan), dl2 = b.at(-3, 1, C.pink), dr1 = b.at(3, 3, C.orange), dr2 = b.at(3, 1, C.blue);
-    b.link(dl1, DL).link(dl2, DL).link(dr1, DR).link(dr2, DR); return b; }},
+    b.link(dl1, DL).link(dl2, DL).link(dr1, DR).link(dr2, DR);
+    if (o.x !== 0) { const x1 = b.at(-4, 2, C.green), x2 = b.at(4, 2, C.yellow); b.link(x1, dl2).link(x2, dr2); } return b; }},
   // B3 pins: two pins stand on the big ring's tube and one on the top ring. A ring leaves only when its gap has passed
   // every pin and hook on it, and freed arms bump into pins on the way: pick the turn order that drops the pins first.
   16: {name: 'Pins', params: {ph: [80, 90, 100], pw: [170, 180, 190]}, make(o = {}) { const b = new G(), h = b.at(0, 0, C.yellow);
@@ -80,5 +83,5 @@ export const L = {
     const M = b.at(4, 2, C.orange, {closed: true}), r2 = b.at(5, 3, C.cyan); b.link(r2, M); b.bomb(M, o.ba ?? 150);
     if (o.rr !== 0) { const rr = b.at(5, -1, C.yellow); b.link(rr, r1); }
     if (o.tt !== 0) { const tt = b.at(0, -2, C.green); b.link(tt, tl).link(tt, tr); }
-    if (o.d2 !== 0) { const d2 = b.at(3, 3, C.blue); b.link(d2, DR); } return b; }},
+    if (o.d2 !== 0) { const d2 = b.at(3, 3, C.blue); b.link(d2, DR); if (o.y !== 0) { const y1 = b.at(-2, 4, C.cyan), y2 = b.at(4, 4, C.pink); b.link(y1, l2).link(y2, d2); } } return b; }},
 };
