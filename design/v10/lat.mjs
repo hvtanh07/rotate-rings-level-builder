@@ -5,6 +5,7 @@ import {jarOrder, searchSolve} from '../../src/engine.js';
 import {playtestFast, score} from '../lib.mjs';
 import {strict} from '../v9/lib9.mjs';
 export {C};
+export const BR = 1.1, BGW = +(process.env.BGW || 100);
 export const R = 0.8, SEP = 0.35, D = 2 * R + SEP, H = D * Math.sqrt(3) / 2, GW = +(process.env.GW || 110);
 // lattice cell (c, r): column c in half steps (x = c * D / 2), row r going down (y = -r * H). c + r even for a true lattice.
 export const xy = (c, r) => [+(c * D / 2).toFixed(4), +(-r * H).toFixed(4)];
@@ -13,6 +14,15 @@ export class G extends Lv {
   // ring at lattice cell; o: c color, gap (deg), closed, gw
   at(c, r, col, o = {}) { const [x, y] = xy(c, r); const i = this.ring(x, y, {r: R, c: col, gw: o.gw ?? GW, ...o, c: col}); this.cell[i] = [c, r]; return i; }
   link(owner, target) { return this.arm(owner, target); }
+  // big ring (accent): r 1.1 at the centroid of a lattice triangle; touches 3 cells. down: vertices (c-1,r),(c+1,r),(c,r+1)
+  // -> touches (c, r-1), (c-2, r+1), (c+2, r+1). up (o.up): vertices (c-1,r),(c+1,r),(c,r-1) -> touches (c, r+1), (c-2, r-1), (c+2, r-1).
+  bigAt(c, r, col, o = {}) { const [x, y] = xy(c, r + (o.up ? -1 : 1) / 3); return this.ring(x, y, {r: o.r ?? BR, c: col, gw: o.gw ?? BGW, gap: o.gap, closed: o.closed}); }
+  // a ring of radius o.r touching rings i and j (side +1 = left of i->j)
+  touch2(i, j, col, o = {}) { const A = this.R[i], B = this.R[j], r = o.r ?? BR, da = A.r + r + SEP, db = B.r + r + SEP, dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
+    const a = (da * da - db * db + d * d) / (2 * d), h = Math.sqrt(Math.max(0, da * da - a * a)), s = o.side ?? 1, ux = dx / d, uy = dy / d;
+    return this.ring(+(A.x + a * ux - s * h * uy).toFixed(4), +(A.y + a * uy + s * h * ux).toFixed(4), {r, c: col, gw: o.gw ?? (r > R ? BGW : GW), gap: o.gap, closed: o.closed}); }
+  // a ring touching ring i at angle a (world degrees)
+  nb(i, a, col, o = {}) { const A = this.R[i], r = o.r ?? R, d = A.r + r + SEP; return this.ring(+(A.x + d * Math.cos(a * Math.PI / 180)).toFixed(4), +(A.y + d * Math.sin(a * Math.PI / 180)).toFixed(4), {r, c: col, gw: o.gw ?? (r > R ? BGW : GW), gap: o.gap, closed: o.closed}); }
   // gap as far as possible from every hook on the ring and every arm it owns (wide gaps leave little room)
   autoGap(i) {
     const q = this.R[i], gw = q.gw || GW, h = [...this.holds(i), ...this.tails(i), ...this.bombs.filter(([b]) => b === i).map(([, a]) => a)];

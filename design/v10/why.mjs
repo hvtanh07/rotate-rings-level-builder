@@ -1,5 +1,5 @@
 // node why.mjs N ['{"o":{},"G":{}}'] -> the reachable state with fewest pieces left, and the links still on
-import {L} from './l110.mjs'; import {finish} from './lat.mjs'; import {moves} from '../lib.mjs'; import {newGame} from '../../src/engine.js';
+import {L} from './lv.mjs'; import {finish} from './lat.mjs'; import {moves} from '../lib.mjs'; import {newGame} from '../../src/engine.js';
 const N = +process.argv[2], a = JSON.parse(process.argv[3] || '{}'), lv = finish(L[N].make(a.o || {}), N, {G: a.G});
 const key = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map(t => Math.round(t)).join(',');
 let best = null, seen = new Set(), q = [{g: newGame(lv), path: []}];

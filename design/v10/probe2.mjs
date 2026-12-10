@@ -1,3 +1,3 @@
-import {L} from './l110.mjs'; import {finish} from './lat.mjs'; import {newGame, canTurn, turnRing} from '../../src/engine.js';
+import {L} from './lv.mjs'; import {finish} from './lat.mjs'; import {newGame, canTurn, turnRing} from '../../src/engine.js';
 const lv = finish(L[10].make({}), 10, {}); const R = lv.rings, i = R.findIndex(r => r.shape.id === 'L0');
 for (const d of [1, -1]) { const g = newGame(JSON.parse(JSON.stringify(lv))); console.log(JSON.stringify(canTurn(g, i))); let tot = 0; for (let k = 0; k < 40; k++) { const t0 = g.turn[i]; turnRing(g, i, d * 0.05, {count: false}); const e = g.events.find(e => e.type === 'bump'); if (e) { console.log(d, 'bump at', g.turn[i].toFixed(2), JSON.stringify(e)); break; } } console.log(d, 'turn', g.turn[i]); }
