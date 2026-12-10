@@ -35,26 +35,27 @@ export const L = {
     const k = b.at(-3, -1, C.yellow), fl = b.at(-5, -1, C.cyan), f = b.at(-6, 0, C.red, {closed: true}); b.link(l1, k).link(fl, k).link(fl, f);
     const M = b.at(-5, 1, C.orange, {closed: true}), m = b.at(-4, 2, C.green), w = b.at(-6, 2, C.pink); b.link(m, M).link(w, m); b.bomb(M, o.ba ?? 180);
     b.poke(l, 180, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); return b; }},
-  // G2 + L2 + M1 hard: three gears in a V turn as one (the middle one the other way). The bar in the left gear is the
-  // key of the locked ring below and holds the whole train still until it slides out past the far red ring.
-  // On top, a knot (closed ring hooked by two rings) that only the bomb ring above can break, if nudged the right way.
-  25: {name: 'Gear lock', params: {pt: [.4, .5], ln: [1.5, 1.65], fg: [150, 180, 210, 240], ba: [265, 270, 275]}, make(o = {}) { const b = new G();
-    const A = b.at(-2, 0, C.yellow), B = b.at(-1, 1, C.orange), Cg = b.at(0, 0, C.yellow); b.gear(A, B).gear(B, Cg);
-    const Lk = b.at(0, 2, C.blue); b.link(Lk, B); const l1 = b.at(-1, 3, C.pink), l2 = b.at(1, 3, C.cyan); b.link(l1, Lk).link(l2, Lk);
-    const c1 = b.at(1, -1, C.green), c2 = b.at(2, 0, C.purple); b.link(c1, Cg).link(c2, Cg); if (o.c3 !== 0) { const c3 = b.at(1, 1, C.red); b.link(c3, Cg); }
-    const t = b.at(-1, -1, C.pink); b.link(t, A).link(t, Cg);
-    const k = b.at(-3, -1, C.cyan), fl = b.at(-5, -1, C.purple), f = b.at(-6, 0, C.red); b.link(fl, k).link(f, fl); b.R[f].gap = o.fg ?? 210;
-    const h = b.poke(A, 180, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); b.lock(Lk, h);
+  // G2 + L2 + M1 hard: three gears in a row, each meshed only with the next, turn as one (the middle one the other way).
+  // The bar in the left gear is the key of the locked ring below and holds the whole train still until it slides out
+  // past the far red ring. On top, a knot (closed ring hooked by two rings) that only the bomb ring above can break.
+  25: {name: 'Gear lock', params: {pt: [.4, .5], ln: [1.5, 1.65], fg: [60, 90, 150, 180], ba: [265, 270, 275]}, make(o = {}) { const b = new G();
+    const A = b.at(-2, 0, C.yellow), B = b.at(0, 0, C.orange), Cg = b.at(2, 0, C.yellow); b.gear(A, B).gear(B, Cg);
+    const Lk = b.at(-1, 1, C.blue); b.link(Lk, B); const l1 = b.at(-2, 2, C.pink), l2 = b.at(0, 2, C.cyan); b.link(l1, Lk).link(l2, Lk);
+    const a1 = b.at(-3, 1, C.green); b.link(a1, A);
+    const c1 = b.at(1, -1, C.green), c2 = b.at(3, -1, C.purple), c3 = b.at(3, 1, C.red); b.link(c1, Cg).link(c2, Cg).link(c3, Cg);
+    const t = b.at(-1, -1, C.pink); b.link(t, B);
+    const k = b.at(-2, -2, C.cyan), fl = b.at(-3, -3, C.purple), f = b.at(-4, -2, C.red); b.link(fl, k).link(f, fl); b.R[f].gap = o.fg ?? 150;
+    const h = b.poke(A, 120, {in: .55, len: o.ln ?? 1.65, t: o.pt ?? .5, c: C.orange}); b.lock(Lk, h);
     const K = b.at(0, -2, C.purple, {closed: true}); b.link(t, K).link(c1, K);
-    const M = b.at(1, -3, C.orange, {closed: true}), z = b.at(2, -2, C.cyan), m = b.at(-1, -3, C.green); b.link(z, c1).link(m, M); b.bomb(M, o.ba ?? 270);
-    if (o.k2 !== 0) { const k2 = b.at(-4, -2, C.yellow); b.link(k2, k); } return b; }},
+    const M = b.at(1, -3, C.orange, {closed: true}), z = b.at(2, -2, C.cyan), m = b.at(-1, -3, C.green); b.link(z, c2).link(m, M); b.bomb(M, o.ba ?? 270); return b; }},
   // T2 + M1: the hub's stub hits a neighbour on the short way round, so it must turn the long way. On the left, a knot
   // (closed ring hooked by two rings) that only the bomb ring below it breaks; nudged the other way it blows up the hub's wing.
-  26: {name: 'Crank fuse', params: {s: [0, 30, 150, 210, 270, 330], ba: [25, 30, 35]}, make(o = {}) { const b = new G(), h = b.at(0, 0, C.yellow);
+  26: {name: 'Crank fuse', params: {s: [0, 30, 150, 210, 270, 330], ba: [25, 30, 35], ka: [85, 95, 105]}, make(o = {}) { const b = new G(), h = b.at(0, 0, C.yellow);
     const W = b.at(-2, 0, C.blue), NE = b.at(1, -1, C.green), SE = b.at(1, 1, C.pink); for (const k of [W, NE, SE]) b.link(k, h);
     const n1 = b.at(2, -2, C.cyan), s1 = b.at(2, 2, C.purple); b.link(n1, NE).link(s1, SE);
     const K = b.at(-3, -1, C.purple, {closed: true}), w2 = b.at(-4, -2, C.orange); b.link(W, K).link(w2, K);
-    const M = b.at(-4, 0, C.orange, {closed: true}), m = b.at(-5, 1, C.green); b.link(m, M); b.bomb(M, o.ba ?? 30);
+    const M = b.at(-4, 0, C.orange, {closed: true}); b.armTo(K, b.on(M, o.ka ?? 95)); if (o.ba !== -1) b.bomb(M, o.ba ?? 30);
+    if (o.m) { const m = b.at(-5, 1, C.green); b.link(m, M); }
     if (o.s !== -1) b.stub(h, o.s ?? 270, o.sl ?? .3); return b; }},
   // G1 + T6: the big closed core hangs on three rings by its own arms and leaves last. The top ring is a gear meshed
   // with its neighbour, and that neighbour is hooked on the right ring, so neither gear turns until that ring lets go.
@@ -78,7 +79,7 @@ export const L = {
     const DL = b.at(-2, 2, C.green), DR = b.at(2, 2, C.orange), Lf = b.at(-2, 0, C.orange), l1 = b.at(-3, 1, C.cyan), r1 = b.at(3, 1, C.pink);
     b.link(DL, A).link(l1, DL).link(Lf, l1).link(DR, B).link(r1, DR);
     const NW = b.at(-1, -1, C.pink), NE = b.at(1, -1, C.cyan), Rt = b.at(2, 0, C.purple); b.link(Rt, NE);
-    const h = b.poke(T, 90, {in: .75, len: o.bl ?? .4, t: o.pt ?? .15, c: C.orange}); b.hookBar(NW, h, [b.R[T].x, b.R[T].y + .8 + (o.bl ?? .4) - .08]); b.bomb(NE, o.ba ?? 130);
+    const h = b.poke(T, 90, {in: .75, len: o.bl ?? .4, t: o.pt ?? .15, c: C.orange}); b.hookBar(NW, h, [b.R[T].x, b.R[T].y + .8 + (o.bl ?? .4) - .08]); if (o.ba !== -1) b.bomb(NE, o.ba ?? 130);
     if (o.dd !== 0) { const d1 = b.at(-3, 3, C.purple), d2 = b.at(3, 3, C.blue); b.link(d1, DL).link(d2, DR); } return b; }},
   // G2 + T5 + B4 + M1 hard (knot and bomb on the right wing): the big gate gear meshes with both wing gears, so one turn moves all three gaps (the wings turn
   // the same way, the gate the other). Above the gate, a ring of six holds two bars in each other's way: the diagonal
