@@ -51,13 +51,19 @@ const locksOn = (g, i) => g.locks.filter(L => L.on && L.ring === i);
 export const won = g => g.alive.every(a => !a);
 export const left = g => g.alive.filter(Boolean).length;
 
+// Two meshed gears drive each other only while their teeth touch: neither ring may have its gap at the contact point
+// (designer, 2026-12-10). A gap passing the contact point lets the other gear stand still.
+export function meshOn(g, a, b) {
+  const ra = g.lv.rings[a], rb = g.lv.rings[b];
+  return !inGap(ra, g.turn[a], P(rb)) && !inGap(rb, g.turn[b], P(ra));
+}
 // Rings that turn together: meshed gears turn the other way, by the tooth ratio (same teeth: same angle).
 export function gearGroup(g, i) {
   const out = [{i, k: 1}], seen = new Set([i]);
   for (let q = 0; q < out.length; q++) {
     const {i: a, k} = out[q], ra = g.lv.rings[a];
     for (const b of ra.gearWith) {
-      if (seen.has(b) || !g.lv.rings[b] || !g.alive[b]) continue;
+      if (seen.has(b) || !g.lv.rings[b] || !g.alive[b] || !meshOn(g, a, b)) continue;
       const rb = g.lv.rings[b], ta = ra.shape.gearTeeth || 1, tb = rb.shape.gearTeeth || 1;
       seen.add(b); out.push({i: b, k: -k * ta / tb});
     }
@@ -89,9 +95,10 @@ export function turnRing(g, i, delta, {count = true} = {}) {
   if (!delta) return true;
   if (count) { g.history.push(snapshot(g)); g.moves++; }
   if (g.lv.rings[i].shape.type === TYPE.BAR) return slideBar(g, i, delta);
-  const grp = gearGroup(g, i), n = Math.max(1, Math.ceil(Math.abs(delta) / STEP));
+  const n = Math.max(1, Math.ceil(Math.abs(delta) / STEP));
   for (let s = 1; s <= n; s++) {
-    const d = delta / n;
+    const d = delta / n, grp = gearGroup(g, i); // the mesh can open or close mid-turn as gaps pass the contact point
+    if (s > 1 && grp.some(({i: j}) => !g.open[j] || (g.rule === 'block' && armsOf(g, j).length))) break;
     let blocked = false;
     for (const {i: j, k} of grp) { const r = g.lv.rings[j]; if (r.limitAngle) { const t = g.turn[j] + d * k; if (t < r.minAngle - 1e-6 || t > r.maxAngle + 1e-6) blocked = true; } }
     if (blocked) break;
