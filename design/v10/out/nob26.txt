@@ -1,0 +1,2 @@
+{"s":150,"ba":25,"ka":95} solvable: true
+{"s":150,"ba":-1,"ka":95} solvable: false

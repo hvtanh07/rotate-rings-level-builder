@@ -1,0 +1,1 @@
+40 Grand gate {"d":99,"min":12,"stuck":0.775,"rings":19,"frame":[9.7,12],"line":21,"w":["ring count 19"]}

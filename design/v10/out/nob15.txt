@@ -1,0 +1,2 @@
+{"bl":0.4,"ba":120,"pt":0.15} solvable: true
+{"bl":0.4,"ba":-1,"pt":0.15} solvable: false

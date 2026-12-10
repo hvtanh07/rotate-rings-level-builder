@@ -1,0 +1,2 @@
+{"xt":0.63,"yt":0.64,"ya":250,"ba":150} solvable: true
+{"xt":0.63,"yt":0.64,"ya":250,"ba":-1} solvable: false

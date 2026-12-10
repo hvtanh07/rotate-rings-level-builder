@@ -1,0 +1,1 @@
+30 Clockwork gate {"d":79.5,"min":11,"stuck":0.45,"rings":17,"frame":[9.7,10.3],"line":35,"w":["ring count 17"]}

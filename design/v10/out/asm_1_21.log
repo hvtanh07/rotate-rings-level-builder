@@ -1,0 +1,21 @@
+1 Clip d 6.5 t 60 line 1
+2 Chain d 11 t 65 line 2
+3 Steps d 13 t 70 line 3
+4 Pyramid d 27 t 100 line 6
+5 Tower d 31 t 105 line 7
+6 Crank d 24.5 t 95 line 5
+7 Latch d 26.5 t 100 line 7
+8 Heart d 30 t 105 line 10
+9 Fan d 40 t 125 line 12
+10 Gate d 54 t 155 line 14
+11 Jam d 42 t 130 line 10
+12 Fuse d 32.5 t 110 line 5
+13 Crossbars d 45 t 135 line 11
+14 Aim d 69.5 t 185 line 9
+15 Crown d 75 t 195 line 13
+16 Pins d 37 t 120 line 13
+17 Keyhole d 31 t 105 line 7
+18 Cascade d 42.5 t 130 line 11
+19 Bolt d 50.5 t 145 line 13
+20 Gatehouse d 79.5 t 205 line 24
+21 Jammed lock d 53 t 150 line 14
