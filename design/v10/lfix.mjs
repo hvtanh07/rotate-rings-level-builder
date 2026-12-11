@@ -57,18 +57,16 @@ export const L = {
     const tl = b.at(-1, -1, C.pink), tr = b.at(1, -1, C.cyan), fe = b.at(3, -1, C.purple), f = b.at(4, 0, C.red); b.link(tl, T).link(T, tr).link(fe, tr).link(f, fe); b.R[f].gap = o.fg ?? 0;
     const h = b.poke(T, 0, {in: .55, len: o.ln ?? 1.5, t: o.pt ?? .4, c: C.orange}); b.lock(Lk, h);
     const d1 = b.at(-3, 3, C.purple), d2 = b.at(2, 2, C.pink); b.link(DL, d1).link(DR, d2); return b; }},
-  // M2 + T6 (hard): the knot is the top ring's hook on the long bar that pokes into T. Only the bomb on NE clears it.
-  // (designer 2026-12-11: the old short pink clip on the bar tip looked odd; the hook now meets the bar straight on)
-  15: {name: 'Crown', params: {bl: [1.45, 1.5], bra: [98, 100, 102], pt: [.55, .6], ba: [110, 115, 120, 125]}, make(o = {}) { const b = new G(), Cc = b.bigAt(0, 1, C.red, {closed: true});
+  // M2 + T6 (hard). No hook on a bar (designer 2026-12-11). The knot: the top-left ring hooks the closed pink ring on top
+  // and the hub. The hub can't leave that hook and the big core's at once, so only the bomb on the top-right ring helps:
+  // turned toward the pink ring it breaks it; the other way it blows up the hub and the knot stays forever.
+  15: {name: 'Crown', params: {ba: [165, 170, 175, 180, 185, 190]}, make(o = {}) { const b = new G(), Cc = b.bigAt(0, 1, C.red, {closed: true});
     const T = b.at(0, 0, C.blue), DL = b.at(-2, 2, C.yellow), DR = b.at(2, 2, C.green); b.link(Cc, T).link(Cc, DL).link(Cc, DR);
-    const Kt = b.at(0, -2, C.pink), NE = b.at(1, -1, C.cyan), Lf = b.at(-2, 0, C.orange), Rt = b.at(2, 0, C.purple);
-    const ba = o.bra ?? 100, tip = .8 + (o.bl ?? 1.5), h = b.poke(T, ba, {in: .75, len: o.bl ?? 1.5, t: o.pt ?? .55, c: C.orange});
-    b.hookBar(Kt, h, [b.R[T].x + (tip - .05) * Math.cos(ba * Math.PI / 180), b.R[T].y + (tip - .05) * Math.sin(ba * Math.PI / 180)]);
-    if (o.ba !== -1) b.bomb(NE, o.ba ?? 120);
-    b.link(Lf, T).link(Rt, T).link(Rt, NE);
+    const Kt = b.at(0, -2, C.pink, {closed: true}), NW = b.at(-1, -1, C.purple), NE = b.at(1, -1, C.cyan), Lf = b.at(-2, 0, C.orange), Rt = b.at(2, 0, C.purple);
+    b.link(Lf, T).link(Rt, T).link(NW, T).link(NW, Kt).link(Rt, NE); if (o.ba !== -1) b.bomb(NE, o.ba ?? 180);
     const dl1 = b.at(-3, 3, C.cyan), dl2 = b.at(-3, 1, C.pink), dr1 = b.at(3, 3, C.orange), dr2 = b.at(3, 1, C.blue);
     b.link(DL, dl1).link(DL, dl2).link(DR, dr1).link(DR, dr2);
-    if (o.x !== 0) { const x1 = b.at(-4, 2, C.green), x2 = b.at(4, 2, C.yellow); b.link(dl2, x1).link(dr2, x2); } return b; }},
+    if (o.x) { const x1 = b.at(-4, 2, C.green), x2 = b.at(4, 2, C.yellow); b.link(dl2, x1).link(dr2, x2); } return b; }},
   // L1 lock tutorial (designer 2026-12-11): the big ring would free everything in one turn, but it is locked (tap: it
   // shakes). Its own clip holds the pink key ring on top: turn the pink ring, it breaks, the key opens the lock.
   // L lock tutorial (designer 2026-12-11): the locked ring is free at once (both its hooks fit in its gap), so the
@@ -126,4 +124,13 @@ export const L = {
     b.armTo(KL, b.on(ML, o.kl ?? 95)); b.armTo(KR, b.on(MR, o.kr ?? 85)); if (o.ba !== -1) { b.bomb(ML, o.bl ?? 30); b.bomb(MR, o.br ?? 150); }
     if (o.u !== 0) { const u1 = b.at(-3, 3, C.yellow), u2 = b.at(3, 3, C.cyan); b.link(u1, ML).link(u2, MR); if (o.uf) b.link(DL, u1).link(DR, u2); else b.link(u1, DL).link(u2, DR); }
     if (o.d) { const b1 = b.at(-1, 3, C.cyan), b2 = b.at(1, 3, C.yellow); b.link(b1, DL).link(b2, DR); } return b; }},
+  // Gate fuse (plays as level 39, see lv.mjs). No hook on a bar (designer 2026-12-11): the knot is the closed purple ring
+  // top-left. It holds the gate and is hooked by the red ring on top. The bomb on the top-right ring breaks it when turned
+  // toward it; the other way it blows up the red ring and the closed ring keeps the gate forever.
+  37: {name: 'Gate fuse', params: {ba: [140, 145, 150, 155, 160]}, make(o = {}) { const b = new G(), Gt = b.at(0, 0, C.yellow);
+    const W = b.at(-2, 0, C.blue), E = b.at(2, 0, C.green), SW = b.at(-1, 1, C.pink), SE = b.at(1, 1, C.cyan); for (const x of [W, E, SW, SE]) b.link(x, Gt);
+    const NW = b.at(-1, -1, C.purple, {closed: true}), NE = b.at(1, -1, C.orange), N = b.at(0, -2, C.red); b.link(NW, Gt).link(N, NW).link(E, NE);
+    if (o.ba !== -1) b.bomb(NE, o.ba ?? 150);
+    const w1 = b.at(-3, -1, C.cyan), w2 = b.at(-3, 1, C.orange), e1 = b.at(3, -1, C.pink), e2 = b.at(3, 1, C.purple), d0 = b.at(0, 2, C.green);
+    b.link(w1, W).link(w2, W).link(e1, E).link(e2, E).link(d0, SW).link(d0, SE); return b; }},
 };
