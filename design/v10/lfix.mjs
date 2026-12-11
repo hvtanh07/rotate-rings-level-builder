@@ -133,4 +133,14 @@ export const L = {
     if (o.ba !== -1) b.bomb(NE, o.ba ?? 150);
     const w1 = b.at(-3, -1, C.cyan), w2 = b.at(-3, 1, C.orange), e1 = b.at(3, -1, C.pink), e2 = b.at(3, 1, C.purple), d0 = b.at(0, 2, C.green);
     b.link(w1, W).link(w2, W).link(e1, E).link(e2, E).link(d0, SW).link(d0, SE); return b; }},
+  // 29 Jam fuse, no hook on a bar (designer 2026-12-11): the knot is the top-left ring, hooked on the closed pink ring and
+  // on the middle ring. The middle ring can't leave that hook and the lower-right ring's at once, so only the bomb on the
+  // top-right ring helps: toward the pink ring it breaks it; the other way it blows up the middle ring and the knot stays.
+  29: {name: 'Jam fuse', params: {ba: [165, 170, 175, 180, 185, 190]}, make(o = {}) { const b = new G();
+    const T = b.at(0, 0, C.blue), A = b.at(-1, 1, C.red), B = b.at(1, 1, C.yellow); b.link(T, A).link(B, T);
+    const DL = b.at(-2, 2, C.green), DR = b.at(2, 2, C.orange), Lf = b.at(-2, 0, C.orange), l1 = b.at(-3, 1, C.cyan), r1 = b.at(3, 1, C.pink);
+    b.link(DL, A).link(Lf, l1).link(DR, B); if (o.fl) b.link(DL, l1).link(DR, r1); else b.link(l1, DL).link(r1, DR);
+    const NE = b.at(1, -1, C.cyan), Rt = b.at(2, 0, C.purple), Kt = b.at(0, -2, C.pink, {closed: true}), NW = b.at(-1, -1, C.purple); b.link(Rt, NE);
+    b.link(NW, T).link(NW, Kt); if (o.ba !== -1) b.bomb(NE, o.ba ?? 180);
+    if (o.dd !== 0) { const d1 = b.at(-3, 3, C.purple), d2 = b.at(3, 3, C.blue); if (o.fl) b.link(DL, d1).link(DR, d2); else b.link(d1, DL).link(d2, DR); } return b; }},
 };
