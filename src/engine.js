@@ -15,6 +15,12 @@ export const jarPiece = r => (isRing(r) || r.shape.type === TYPE.BAR) && r.color
 export const slotKey = s => s ? s.c + '/' + s.have + '/' + s.need : '-';
 // JAR_RULE.freeze (prototype 2026-12-02): a freed piece waiting for its jar cannot move until its jar comes
 export const JAR_RULE = {freeze: false, tray: 0, solidWait: false, ghostWait: true}; // tray > 0: more than this many pieces waiting = lose (prototype)
+// HOOK_RULE.rehook (designer, 2026-12-11, real game): a hook let go by a gap stays where it is while its ring does not turn.
+// If the hooked ring turns on and its tube comes back over that spot, the hook catches it again. So a ring held by
+// several hooks gets out only when its gap covers them all at once, or when each freed ring turns its hook away.
+export const HOOK_RULE = {rehook: true};
+// a let-go hook still sits where it slid out (its ring has not turned since), so it can catch the hooked ring again
+const lying = (g, L, turn = g.turn) => !L.on && L.kind === 'arm' && L.at !== undefined && g.alive[L.owner] && Math.abs(turn[L.owner] - L.at) < 1e-6;
 export const JAR_SLOTS = 4; // jars on screen at once (GDD 1.2; a 5th slot behind an ad is not part of the level)
 const STEP = 2; // degrees per sweep step; smaller than the narrowest gap in the sample levels (12°)
 
@@ -35,17 +41,17 @@ export function newGame(lv, opts = {}) {
   resolve(g);
   return g;
 }
-const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch, js: g.slots, jn: g.next, jp: g.parked});
+const snapshot = g => JSON.stringify({l: g.locks.map(L => L.on), la: g.locks.map(L => L.at ?? null), t: g.turn, a: g.alive, o: g.open, m: g.moves, s: g.score, h: g.touch, js: g.slots, jn: g.next, jp: g.parked});
 export function undoMove(g) {
   const s = g.history.pop(); if (!s) return false;
-  const d = JSON.parse(s); g.locks.forEach((L, k) => L.on = d.l[k]); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.slots = d.js || []; g.next = d.jn || 0; g.parked = d.jp || []; g.events = [];
+  const d = JSON.parse(s); g.locks.forEach((L, k) => { L.on = d.l[k]; L.at = d.la && d.la[k] !== null ? d.la[k] : undefined; }); g.turn = d.t; g.alive = d.a; g.open = d.o; g.moves = d.m; g.score = d.s; g.touch = d.h; g.slots = d.js || []; g.next = d.jn || 0; g.parked = d.jp || []; g.events = [];
   return true;
 }
 
 // Starts one player move (a drag); the drag then turns the ring with turnRing(..., {count:false}).
 export function beginMove(g) { g.history.push(snapshot(g)); g.moves++; }
 
-function release(g, L, why) { if (!L.on) return; L.on = false; g.events.push({type: 'release', lock: L.id, why}); }
+function release(g, L, why) { if (!L.on) return; L.on = false; if (L.kind === 'arm') L.at = g.turn[L.owner]; g.events.push({type: 'release', lock: L.id, why}); }
 const armsOf = (g, i) => g.locks.filter(L => L.on && L.kind === 'arm' && L.owner === i);
 const locksOn = (g, i) => g.locks.filter(L => L.on && L.ring === i);
 export const won = g => g.alive.every(a => !a);
@@ -96,6 +102,7 @@ export function turnRing(g, i, delta, {count = true} = {}) {
   if (count) { g.history.push(snapshot(g)); g.moves++; }
   if (g.lv.rings[i].shape.type === TYPE.BAR) return slideBar(g, i, delta);
   const n = Math.max(1, Math.ceil(Math.abs(delta) / STEP));
+  let ev0 = g.events.length;
   for (let s = 1; s <= n; s++) {
     const d = delta / n, grp = gearGroup(g, i); // the mesh can open or close mid-turn as gaps pass the contact point
     if (s > 1 && grp.some(({i: j}) => !g.open[j] || (g.rule === 'block' && armsOf(g, j).length))) break;
@@ -109,9 +116,12 @@ export function turnRing(g, i, delta, {count = true} = {}) {
       g.turn[j] += d * k;
       const r = g.lv.rings[j];
       for (const L of locksOn(g, j)) if (inGap(r, g.turn[j], L.point)) release(g, L, 'gap');
+      if (HOOK_RULE.rehook && !ghost(g, j)) for (const L of g.locks) if (L.ring === j && lying(g, L) && !ghost(g, L.owner) && !inGap(r, g.turn[j], L.point)) { L.on = true; g.events.push({type: 'rehook', lock: L.id}); }
       if (g.rule === 'swing') for (const L of armsOf(g, j)) release(g, L, 'swing');
     }
     checkBombs(g);
+    // a ring breaks the moment no hook holds it (designer, 2026-12-11): it does not turn on and catch its hooks again
+    if (HOOK_RULE.rehook && g.events.length > ev0) { ev0 = g.events.length; resolve(g); if (!g.alive[i] || ghost(g, i)) break; }
   }
   resolve(g);
   return true;
@@ -298,7 +308,7 @@ function bumpOf(g, moving, turn0, turn1) {
     const cm = carrierOf(g, m), carried = cm !== undefined && moving.has(cm);
     let A0 = null, A1 = null;
     for (const o of carried ? R.keys() : moving) {
-      if (o === cm || !g.alive[o] || !isRing(R[o]) || ghost(g, o) || (lk.has(m + ':' + o) && !waitingHook(g, m, o))) continue;
+      if (o === cm || !g.alive[o] || !isRing(R[o]) || ghost(g, o) || (lk.has(m + ':' + o) && !waitingHook(g, m, o) && (!HOOK_RULE.rehook || g.locks.some(L => L.piece === m && L.ring === o && (L.on || L.at === undefined || lying(g, L, turn0)))))) continue;
       if (!carried && !moving.has(o)) continue;
       if (!A0) { A0 = shapeAt(g, m, turn0); A1 = shapeAt(g, m, turn1); }
       let d1 = 0, d0 = 0;
@@ -485,7 +495,7 @@ export function eventMoves(g) {
   });
   return out;
 }
-const stateKey = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.map(slotKey).join('.') + ':' + g.parked.filter(e => e < 0).join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
+const stateKey = g => g.alive.map(a => a ? 1 : 0).join('') + '|' + (g.jars ? g.next + ':' + g.slots.map(slotKey).join('.') + ':' + g.parked.filter(e => e < 0).join('.') + '|' : '') + g.locks.map(L => L.on ? 1 : lying(g, L) ? 2 : 0).join('') + '|' + g.turn.map((t, i) => g.lv.rings[i].shape.type === TYPE.BAR ? Math.round(t * 20) : Math.round(((t % 360) + 360) % 360)).join(',');
 // Full search for a winning line (used when the greedy bot gets stuck: a bomb on the wrong ring, or parts that bump). null if none.
 // Moves are tried best first: the ones that clear most pieces, then the ones that let go of most hooks, bumps last.
 const progress = g => g.alive.filter(Boolean).length * 100 + g.locks.filter(L => L.on).length;

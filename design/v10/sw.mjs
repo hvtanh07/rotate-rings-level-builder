@@ -1,5 +1,5 @@
 // node sw.mjs N tries seed [target] -> JSON lines {d, min, stuck, line, G}: random valid gaps (away from hooks/arms) for level N
-import {L} from './lv.mjs'; import {finish, measure, GW} from './lat.mjs';
+import {L} from './lv.mjs'; import {shortest} from './nudge.mjs'; import {finish, measure, GW} from './lat.mjs';
 const [N, tries, sd, target] = process.argv.slice(2).map(Number);
 let s = sd || 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const P = L[N].params || {}, base = L[N].make({}), out = [];
@@ -13,8 +13,9 @@ for (let t = 0; t < tries; t++) {
   if (!ok2) continue;
   const lv = finish(b, N, {G: Gs, quick: +(process.env.Q || 3000)}); if (!lv) { if (process.env.V) console.log('x quick'); continue; } const m = measure(lv);
   if (m.w.filter(w => !/ring count/.test(w)).length || !m.line) { if (process.env.V) console.log('x', m.w[0], m.line); continue; }
+  let nn; if (process.env.NN) { const q = shortest(lv, true); if (!q) { if (process.env.V) console.log('x needs nudge'); continue; } nn = q.length; }
   let cost;
   if (process.env.FEAT) { const o2 = {...o, [process.env.FEAT]: -1}, m2 = measure(finish(L[N].make(o2), N, {G: Gs})); cost = m2.line ? m.min - m2.min : 'x'; }
-  const r = {cost, d: m.d, min: m.min, stuck: m.stuck, line: m.line, rings: m.rings, frame: m.frame, o, G: Gs}; out.push(r); console.log(JSON.stringify(r));
+  const r = {nn, cost, d: m.d, min: m.min, stuck: m.stuck, line: m.line, rings: m.rings, frame: m.frame, o, G: Gs}; out.push(r); console.log(JSON.stringify(r));
 }
 if (target) { out.sort((a, b) => Math.abs(a.d - target) - Math.abs(b.d - target)); console.log('best', JSON.stringify(out[0])); }
